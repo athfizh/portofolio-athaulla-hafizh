@@ -7,15 +7,16 @@ let clockInterval = null;
 
 export function renderFooter(year, ui, lang) {
   const uLang = ui[lang] || ui.en;
-  const pLang = lang === 'id' ? 'Teknik Informatika · Polinema' : 'Informatics Engineering · Polinema';
+  const subtext = lang === 'id'
+    ? 'Koordinasi Proyek · Polinema'
+    : 'Project Coordination · Polinema';
 
   const subEl = qs('#footer-subtext');
-  if (subEl) subEl.textContent = pLang;
+  if (subEl) subEl.textContent = subtext;
 
   const rightEl = qs('#footer-right-text');
   if (rightEl) rightEl.textContent = `© ${year} · ${uLang.actions.allRights}`;
 
-  // Start Real-Time Live Clock (Malang, Indonesia - WIB / UTC+7)
   const timeEl = qs('#footer-live-time');
   if (!timeEl) return;
 

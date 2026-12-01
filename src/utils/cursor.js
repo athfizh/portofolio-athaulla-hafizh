@@ -4,7 +4,8 @@
 import { qs, qsa } from './dom.js';
 
 export function initCursor() {
-  if (window.matchMedia('(pointer: coarse)').matches) {
+  if (window.matchMedia('(pointer: coarse)').matches ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     [qs('#cursor-dot'), qs('#cursor-ring')].forEach((el) => {
       if (el) el.style.display = 'none';
     });

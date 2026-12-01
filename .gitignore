@@ -27,3 +27,8 @@ Thumbs.db
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Local career assets — never published
+CV/
+CAREER/
+foto almet 3x4 (2).jpg

@@ -4,7 +4,13 @@
 import { qs } from './dom.js';
 import { showToast } from './clipboard.js';
 
-let currentLang = localStorage.getItem('portfolio_lang') || 'en';
+function initialLang() {
+  const fromUrl = new URLSearchParams(window.location.search).get('lang');
+  if (fromUrl === 'en' || fromUrl === 'id') return fromUrl;
+  return localStorage.getItem('portfolio_lang') || 'en';
+}
+
+let currentLang = initialLang();
 const listeners = [];
 
 export function getLang() {

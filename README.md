@@ -1,72 +1,78 @@
-# Athaulla Hafizh – Personal Portfolio
+# Athaulla Hafizh — Portfolio
 
-A minimalist, professional personal portfolio website built with **Vite**, **Tailwind CSS v3**, and **Vanilla JavaScript**.
-Deployed to **GitHub Pages** as a fully static site.
+Personal site for project coordination work: case studies, delivery roles, and the technical background behind them.
 
-## 🚀 Quick Start
+Built with **Vite**, **Tailwind CSS v3**, and **Vanilla JavaScript**. Deployed to **GitHub Pages** as a static site. Bilingual: English by default, Bahasa Indonesia via the toggle.
 
-```bash
-# 1. Install dependencies
-npm install
+Live: https://athfizh.github.io/portofolio-athaulla-hafizh/
 
-# 2. Start development server (http://localhost:3000)
-npm run dev
-
-# 3. Build for production
-npm run build
-
-# 4. Preview production build
-npm run preview
-```
-
-## 📦 Deploy to GitHub Pages
+## Quick start
 
 ```bash
-# One-time setup — install gh-pages (already in devDependencies)
 npm install
-
-# Deploy (runs build automatically via predeploy script)
-npm run deploy
+npm run dev      # http://localhost:3000
+npm run build    # production build to dist/
+npm run preview  # preview the build
 ```
 
-> **Note:** Before deploying, ensure `vite.config.js` has the correct `base` path matching your GitHub repository name.
-
-## 🗂️ Project Structure
+## Structure
 
 ```
 portofolio-athaulla-hafizh/
-├── index.html                 # HTML skeleton (IDs only, no hardcoded content)
-├── vite.config.js             # Vite config with GitHub Pages base path
-├── tailwind.config.js         # Tailwind theme + custom tokens
-├── postcss.config.js          # PostCSS (Tailwind + Autoprefixer)
-├── package.json
-├── .gitignore
+├── index.html                 # Section shells, meta, JSON-LD
+├── vite.config.js             # GitHub Pages base path
+├── tailwind.config.js
 ├── public/
-│   └── favicon.svg            # SVG favicon
+│   ├── favicon.svg
+│   └── og-image.jpg           # 1200x630 social card
 └── src/
-    ├── style.css              # Tailwind directives + component classes
-    ├── main.js                # Controller — reads data, renders DOM
-    ├── assets/
-    │   └── profile.jpg        # ← Place your photo here
-    └── data/
-        └── portfolioData.js   # ← All content lives here
+    ├── style.css              # Tokens, layout, components, print, reduced motion
+    ├── main.js                # Orchestrator: render + init controllers
+    ├── assets/                # Profile photo, experience and award images
+    ├── data/
+    │   └── portfolioData.js   # All content, both languages
+    ├── components/
+    │   ├── about.js           # Hero: name, role, tagline, bio, education, languages
+    │   ├── impact.js          # Metric band
+    │   ├── experience.js      # Roles with highlights and galleries
+    │   ├── caseStudies.js     # Context, scope, approach, risks, results, reflection
+    │   ├── awards.js
+    │   ├── projects.js        # Technical delivery evidence
+    │   ├── skills.js          # PM competencies, tools, technical literacy, certifications
+    │   ├── contact.js
+    │   ├── navbar.js
+    │   ├── footer.js
+    │   ├── lightbox.js
+    │   ├── commandPalette.js
+    │   └── preloader.js       # Counter bound to real load milestones
+    └── utils/
+        ├── assets.js          # Deterministic asset map
+        ├── clipboard.js
+        ├── cursor.js
+        ├── dom.js
+        ├── i18n.js
+        ├── scroll.js
+        └── theme.js
 ```
 
-## ✏️ Customizing Content
+## Editing content
 
-Edit **`src/data/portfolioData.js`** only — no HTML changes needed.
+Everything lives in `src/data/portfolioData.js`. No HTML changes needed for copy edits.
 
-## 📸 Adding Your Photo
+Sections: `profile`, `ui`, `about`, `impact`, `experiences`, `caseStudies`, `projects`, `capabilities`, `certifications`, `awards`, `languages`, `footer`.
 
-Place your photo at `src/assets/profile.jpg`.
-If the image is missing, an initials avatar fallback is shown automatically.
+Each text field carries `en` and `id`. Keep both in sync when editing.
 
-## 🛠️ Tech Stack
+## Deploy
 
-| Tool | Version |
-|------|---------|
-| Vite | ^5.4 |
-| Tailwind CSS | ^3.4 |
-| PostCSS | ^8.4 |
-| gh-pages | ^6.1 |
-| JavaScript | ES2022+ (Vanilla) |
+```bash
+npm run deploy   # builds and pushes dist/ to gh-pages
+```
+
+The GitHub Actions workflow at `.github/workflows/deploy.yml` also deploys on push to `main`. Ensure `base` in `vite.config.js` matches the repository name.
+
+## Notes
+
+- The preloader percentage tracks settled load milestones (hero image, window load) and releases at 1.8s regardless, so a slow asset cannot trap the page.
+- Motion and the custom cursor are disabled under `prefers-reduced-motion`.
+- `CV/` and `CAREER/` are gitignored: local working documents, not published content.

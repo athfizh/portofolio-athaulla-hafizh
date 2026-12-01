@@ -14,27 +14,30 @@ export function initCommandPalette(portfolioData) {
 
   if (!backdrop || !input || !list) return;
 
+  function resumeHref(lang) {
+    const r = portfolioData.profile.resume;
+    return typeof r === 'string' ? r : (r[lang] || r.en);
+  }
+
   function buildActions() {
     const lang = getLang();
     const isId = lang === 'id';
 
     return [
-      // Sections
-      { label: isId ? 'Tentang (Profil & Filosofi)' : 'Go to: About', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#about') },
-      { label: isId ? 'Pengalaman & Organisasi' : 'Go to: Experience', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#experience') },
-      { label: isId ? 'Prestasi & Penghargaan' : 'Go to: Awards', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#awards') },
-      { label: isId ? 'Proyek Terpilih' : 'Go to: Projects', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#projects') },
-      { label: isId ? 'Keahlian & Sertifikasi' : 'Go to: Skills', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#skills') },
-      { label: isId ? 'Kontak & Kolaborasi' : 'Go to: Contact', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#contact') },
+      { label: isId ? 'Tentang (Profil)' : 'Go to: About', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#about') },
+      { label: isId ? 'Pengalaman & Delivery' : 'Go to: Experience', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#experience') },
+      { label: isId ? 'Studi Kasus' : 'Go to: Case Studies', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#case-studies') },
+      { label: isId ? 'Perangkat & Sertifikasi' : 'Go to: Toolkit', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#skills') },
+      { label: isId ? 'Penghargaan' : 'Go to: Recognition', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#awards') },
+      { label: isId ? 'Kontak' : 'Go to: Contact', badge: isId ? 'Navigasi' : 'Section', action: () => scrollTo('#contact') },
 
-      // Quick Actions
       { label: isId ? 'Ganti Bahasa (English / Indonesia)' : 'Switch Language (EN / ID)', badge: isId ? 'Bahasa' : 'Language', action: () => setLang(getLang() === 'en' ? 'id' : 'en', true) },
       { label: isId ? 'Ubah Mode Tema Gelap / Terang' : 'Toggle Dark / Light Mode', badge: isId ? 'Tema' : 'Theme', action: () => toggleTheme() },
       { label: isId ? 'Salin Alamat Email' : 'Copy Email Address', badge: 'Email', action: () => copyToClipboard(portfolioData.profile.email) },
-      { label: isId ? 'Unduh CV / Resume' : 'Download CV / Resume', badge: isId ? 'Tautan' : 'Link', action: () => window.open(portfolioData.profile.resume, '_blank') },
+      { label: isId ? 'Unduh CV' : 'Download CV', badge: isId ? 'Tautan' : 'Link', action: () => window.open(resumeHref(getLang()), '_blank') },
       { label: isId ? 'Kunjungi Profil LinkedIn' : 'Open LinkedIn Profile', badge: isId ? 'Sosial' : 'Social', action: () => window.open(portfolioData.profile.social.linkedin, '_blank') },
       { label: isId ? 'Kunjungi Profil GitHub' : 'Open GitHub Profile', badge: isId ? 'Sosial' : 'Social', action: () => window.open(portfolioData.profile.social.github, '_blank') },
-      { label: isId ? 'Cetak Halaman (PDF Resume)' : 'Print / Save as PDF Resume', badge: isId ? 'Cetak' : 'Print', action: () => window.print() },
+      { label: isId ? 'Cetak Halaman' : 'Print / Save as PDF', badge: isId ? 'Cetak' : 'Print', action: () => window.print() },
     ];
   }
 
@@ -53,9 +56,7 @@ export function initCommandPalette(portfolioData) {
       const isActive = i === activeIndex;
       el.classList.toggle('active', isActive);
       el.setAttribute('aria-selected', String(isActive));
-      if (isActive) {
-        el.scrollIntoView({ block: 'nearest' });
-      }
+      if (isActive) el.scrollIntoView({ block: 'nearest' });
     });
   }
 
@@ -72,9 +73,7 @@ export function initCommandPalette(portfolioData) {
 
     list.innerHTML = currentFiltered.map((item, i) => `
       <div class="cmd-item ${i === 0 ? 'active' : ''}" role="option" aria-selected="${i === 0}" data-index="${i}">
-        <div class="cmd-item-left">
-          <span>${esc(item.label)}</span>
-        </div>
+        <div class="cmd-item-left"><span>${esc(item.label)}</span></div>
         <span class="cmd-badge">${esc(item.badge)}</span>
       </div>
     `).join('');
@@ -100,7 +99,7 @@ export function initCommandPalette(portfolioData) {
     document.body.style.overflow = 'hidden';
 
     const currentLang = getLang();
-    const placeholder = portfolioData.ui[currentLang]?.actions?.cmdPlaceholder || 'Type a command or search section...';
+    const placeholder = portfolioData.ui[currentLang]?.actions?.cmdPlaceholder || 'Type a command or search a section';
     input.placeholder = placeholder;
     input.value = '';
     renderList();
@@ -118,7 +117,6 @@ export function initCommandPalette(portfolioData) {
     }
   }
 
-  // Keyboard Navigation
   window.addEventListener('keydown', (e) => {
     const isOpen = backdrop.classList.contains('open');
 

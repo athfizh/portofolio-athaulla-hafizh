@@ -1,70 +1,50 @@
 /**
- * Capabilities & Certifications Component with Bilingual Support
+ * Toolkit & Certifications Component with Bilingual Support
+ * Three capability groups: PM competencies, PM tools, technical literacy.
  */
 import { qs, esc, ARROW } from '../utils/dom.js';
 
 export function renderSkills(capabilities, certifications, ui, lang) {
-  const labelEl = qs('#skills-label');
-  if (labelEl && ui[lang]?.sections?.skillsLabel) {
-    labelEl.textContent = ui[lang].sections.skillsLabel;
-  }
-
-  const titleEl = qs('#skills-title');
-  if (titleEl && ui[lang]?.sections?.skillsTitle) {
-    titleEl.textContent = ui[lang].sections.skillsTitle;
-  }
-
-  const capHeader = qs('#capabilities-header');
-  if (capHeader && ui[lang]?.sections?.capabilities) {
-    capHeader.textContent = ui[lang].sections.capabilities;
-  }
-
-  const certHeader = qs('#certifications-header');
-  if (certHeader && ui[lang]?.sections?.certifications) {
-    certHeader.textContent = ui[lang].sections.certifications;
-  }
-
   const uLang = ui[lang] || ui.en;
 
-  // Capabilities List
+  const labelEl = qs('#skills-label');
+  if (labelEl) labelEl.textContent = uLang.sections.skillsLabel;
+
+  const titleEl = qs('#skills-title');
+  if (titleEl) titleEl.textContent = uLang.sections.skillsTitle;
+
+  const certHeader = qs('#certifications-header');
+  if (certHeader) certHeader.textContent = uLang.sections.certifications;
+
   const capList = qs('#capabilities-list');
   if (capList) {
     capList.innerHTML = capabilities.map((c) => {
       const area = c.area[lang] || c.area.en;
       return `
-      <div class="capability-group" style="margin-bottom:1.5rem;">
-        <p style="font-family:'DM Serif Display',serif;font-size:1.0625rem;color:var(--charcoal);margin-bottom:0.75rem;">
-          ${esc(area)}
-        </p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
-          ${c.items.map((item) => `
-            <span class="tag-badge">${esc(item)}</span>
-          `).join('')}
+      <div class="capability-group">
+        <p class="capability-title">${esc(area)}</p>
+        <div class="tag-row">
+          ${c.items.map((item) => `<span class="tag-badge">${esc(item)}</span>`).join('')}
         </div>
-      </div>
-      `;
+      </div>`;
     }).join('');
   }
 
-  // Certifications List
   const certList = qs('#certifications-list');
   if (certList) {
     certList.innerHTML = certifications.map((cert) => `
-      <div class="cert-row">
+      <div class="cert-row${cert.status === 'in-progress' ? ' cert-row-progress' : ''}">
         <div>
-          <p style="font-family:'DM Serif Display',serif;font-size:1.0625rem;color:var(--charcoal);line-height:1.2;margin-bottom:0.25rem;">
-            ${esc(cert.title)}
-          </p>
-          <p style="font-size:0.8125rem;color:var(--muted);">
+          <p class="cert-title">${esc(cert.title)}</p>
+          <p class="cert-meta">
             ${esc(cert.issuer)} &middot; ${esc(cert.year)}
-            ${cert.credentialId ? `&middot; <span style="font-family:monospace;font-size:0.75rem;">ID: ${esc(cert.credentialId)}</span>` : ''}
+            ${cert.status === 'in-progress' ? `&middot; <span class="cert-status">${esc(uLang.sections.inProgress)}</span>` : ''}
+            ${cert.credentialId ? `&middot; <span class="cert-id">ID: ${esc(cert.credentialId)}</span>` : ''}
           </p>
         </div>
-
         ${cert.verify ? `
           <a href="${esc(cert.verify)}" target="_blank" rel="noopener noreferrer"
-             class="link-underline"
-             style="font-size:0.75rem;color:var(--charcoal);flex-shrink:0;white-space:nowrap;">
+             class="link-underline" style="font-size:0.75rem;flex-shrink:0;white-space:nowrap;">
             ${esc(uLang.actions.verify)} ${ARROW}
           </a>` : ''}
       </div>

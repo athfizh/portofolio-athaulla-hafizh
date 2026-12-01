@@ -7,7 +7,9 @@ import { portfolioData } from './data/portfolioData.js';
 // Components (View Layer)
 import { renderNavbar, initNavbar, initMobileMenu } from './components/navbar.js';
 import { renderAbout } from './components/about.js';
+import { renderImpact } from './components/impact.js';
 import { renderExperience } from './components/experience.js';
+import { renderCaseStudies } from './components/caseStudies.js';
 import { renderAwards } from './components/awards.js';
 import { renderProjects } from './components/projects.js';
 import { renderSkills } from './components/skills.js';
@@ -24,17 +26,21 @@ import { initLangToggle, getLang, onLangChange } from './utils/i18n.js';
 import { initBackToTop, initScrollReveal } from './utils/scroll.js';
 import { initCursor } from './utils/cursor.js';
 
-/**
- * Render all views with active language
- */
+const META_DESC = {
+  en: 'Informatics Engineering student at Polinema and Chairman of HMTI 2026/2027. Runs program delivery for 11 programs across 5 departments and 60+ members. Open for Project Coordinator and PM internship roles.',
+  id: 'Mahasiswa Teknik Informatika Polinema dan Ketua Umum HMTI 2026/2027. Menjalankan delivery 11 program kerja di 5 departemen dengan 60+ anggota. Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek.',
+};
+
 function renderAll(lang = getLang()) {
-  const { profile, ui, about, experiences, awards, projects, capabilities, certifications, footer } = portfolioData;
+  const { profile, ui, about, languages, impact, experiences, caseStudies, awards, projects, capabilities, certifications, footer } = portfolioData;
 
   const navItems = ui[lang]?.nav || ui.en.nav;
 
   renderNavbar(profile.name, navItems);
-  renderAbout({ profile, about, ui, lang });
+  renderAbout({ profile, about, languages, ui, lang });
+  renderImpact(impact, ui, lang);
   renderExperience(experiences, ui, lang);
+  renderCaseStudies(caseStudies, ui, lang);
   renderAwards(awards, ui, lang);
   renderProjects(projects, ui, lang);
   renderSkills(capabilities, certifications, ui, lang);
@@ -42,24 +48,16 @@ function renderAll(lang = getLang()) {
   renderFooter(footer.year, ui, lang);
 }
 
-/**
- * Bootstrap the entire Portfolio Web App
- */
 function bootstrap() {
   const { profile } = portfolioData;
   const initialLang = getLang();
 
-  // C4/C5 fix: sync <html lang> and meta description from stored preference before first render
   document.documentElement.setAttribute('lang', initialLang);
   const metaDesc = document.querySelector('meta[name="description"]');
-  if (metaDesc && initialLang === 'id') {
-    metaDesc.content = 'Mahasiswa Teknik Informatika, Ketua HMTI Polinema, dan pengembang yang membangun pengalaman digital terstruktur pada web, mobile, dan AI terapan.';
-  }
+  if (metaDesc) metaDesc.content = META_DESC[initialLang] || META_DESC.en;
 
-  // 1. Initial Render
   renderAll(initialLang);
 
-  // 2. Initialize Controllers
   initPreloader();
   initNavbar();
   initMobileMenu();
@@ -69,30 +67,21 @@ function bootstrap() {
   initLangToggle();
   initCommandPalette(portfolioData);
 
-  // M5/M6 fix: register click-delegation listeners only once at bootstrap,
-  // not on every language switch inside renderAll
   initGalleryListeners();
   initCopyListeners(profile.email);
 
-  // 3. Subscribe to Language Change
   onLangChange((newLang) => {
     renderAll(newLang);
     document.documentElement.setAttribute('lang', newLang);
-    if (metaDesc) {
-      metaDesc.content = newLang === 'id'
-        ? 'Mahasiswa Teknik Informatika, Ketua HMTI Polinema, dan pengembang yang membangun pengalaman digital terstruktur pada web, mobile, dan AI terapan.'
-        : 'Informatics Engineering student, Chairman of HMTI Polinema, and developer building clean, purposeful digital experiences across web, mobile, and applied AI.';
-    }
+    if (metaDesc) metaDesc.content = META_DESC[newLang] || META_DESC.en;
   });
 
-  // 4. Initialize Visual Enhancements
   requestAnimationFrame(() => {
     initCursor();
     setTimeout(initScrollReveal, 60);
   });
 }
 
-// Ensure execution after DOM is ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', bootstrap);
 } else {

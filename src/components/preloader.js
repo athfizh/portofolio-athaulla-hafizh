@@ -1,5 +1,6 @@
 /**
- * Editorial Monogram & Counter Preloader Component (Concept 1)
+ * Preloader: the displayed percentage eases toward the ratio of real load
+ * milestones that have settled (hero image, window load). Capped at 1.8s.
  */
 import { qs } from '../utils/dom.js';
 
@@ -9,58 +10,92 @@ export function initPreloader() {
   const barEl     = qs('#preloader-bar');
   const contentEl = qs('#preloader-content');
 
-  if (!preloader || !counterEl || !barEl) return;
+  if (!preloader) return;
 
-  // Prevent background scrolling while loading
+  const finish = () => {
+    document.body.style.overflow = '';
+    preloader.remove();
+  };
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    finish();
+    return;
+  }
+
   document.body.style.overflow = 'hidden';
 
-  let current = 0;
-  const target = 100;
-  const startTime = performance.now();
-  const duration = 1100; // ~1.1s total counter animation
+  const MIN_MS = 400;
+  const CAP_MS = 1800;
+  const startedAt = performance.now();
 
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
+  let target = 0;
+  let shown = 0;
+  let done = false;
+
+  const milestones = [];
+
+  const photo = qs('#about-photo');
+  if (photo && !photo.complete) {
+    milestones.push(new Promise((resolve) => {
+      photo.addEventListener('load', resolve, { once: true });
+      photo.addEventListener('error', resolve, { once: true });
+    }));
   }
 
-  function update(now) {
-    const elapsed = now - startTime;
-    const progress = Math.min(elapsed / duration, 1);
-    const easedProgress = easeOutCubic(progress);
+  milestones.push(new Promise((resolve) => {
+    if (document.readyState === 'complete') resolve();
+    else window.addEventListener('load', resolve, { once: true });
+  }));
 
-    current = Math.floor(easedProgress * target);
-    counterEl.textContent = `${String(current).padStart(2, '0')}%`;
-    barEl.style.width = `${easedProgress * 100}%`;
+  const total = milestones.length;
+  let settled = 0;
 
-    if (progress < 1) {
-      requestAnimationFrame(update);
-    } else {
-      counterEl.textContent = '100%';
-      barEl.style.width = '100%';
+  milestones.forEach((m) => {
+    Promise.resolve(m)
+      .catch(() => {})
+      .then(() => {
+        settled += 1;
+        target = settled / total;
+      });
+  });
 
-      // Hold briefly at 100% for impact, then reveal
-      setTimeout(() => {
-        if (contentEl) {
-          contentEl.style.opacity = '0';
-          contentEl.style.transform = 'translateY(-16px)';
-          contentEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-        }
+  const forceId = setTimeout(() => { target = 1; }, CAP_MS);
 
-        setTimeout(() => {
-          preloader.classList.add('curtain-up');
-
-          // Restore normal document scrolling
-          document.body.style.overflow = '';
-
-          // Cleanup after curtain animation ends
-          setTimeout(() => {
-            preloader.style.display = 'none';
-            preloader.remove();
-          }, 900);
-        }, 120);
-      }, 140);
+  function reveal() {
+    if (done) return;
+    done = true;
+    clearTimeout(forceId);
+    if (contentEl) {
+      contentEl.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+      contentEl.style.opacity = '0';
+      contentEl.style.transform = 'translateY(-12px)';
     }
+    setTimeout(() => {
+      preloader.classList.add('curtain-up');
+      document.body.style.overflow = '';
+      setTimeout(finish, 850);
+    }, 120);
   }
 
-  requestAnimationFrame(update);
+  function frame() {
+    if (done) return;
+
+    shown += (target - shown) * 0.14;
+    if (target === 1 && 1 - shown < 0.01) shown = 1;
+
+    const pct = Math.round(shown * 100);
+    if (counterEl) counterEl.textContent = `${String(pct).padStart(2, '0')}%`;
+    if (barEl) barEl.style.width = `${shown * 100}%`;
+
+    const elapsed = performance.now() - startedAt;
+    if (shown >= 1 && elapsed >= MIN_MS) {
+      reveal();
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+  // Hard stop: never leave the page behind the curtain if rAF is throttled.
+  setTimeout(reveal, CAP_MS + 400);
 }
