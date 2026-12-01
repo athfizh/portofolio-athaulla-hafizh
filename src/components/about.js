@@ -4,11 +4,11 @@
 import { qs, esc, ARROW } from '../utils/dom.js';
 import { resolveAsset } from '../utils/assets.js';
 
-function heroTitle(tagline, lang) {
+function heroTitle(lang) {
   if (lang === 'id') {
-    return `Sebelas program.<span class="dim">Satu proses delivery.</span>`;
+    return `Saya rencanakan.<span class="dim">Lalu saya pastikan terkirim.</span>`;
   }
-  return `Eleven programs.<span class="dim">One delivery process.</span>`;
+  return `I plan the work.<span class="dim">Then I check it shipped.</span>`;
 }
 
 export function renderAbout({ profile, about, panel, languages, ui, lang }) {
@@ -33,7 +33,7 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
         <span class="kicker-loc">${esc(location)}</span>
       </p>
 
-      <h1 class="hero-title" data-reveal data-reveal-delay="60">${heroTitle(pLang.tagline, lang)}</h1>
+      <h1 class="hero-title" data-reveal data-reveal-delay="60">${heroTitle(lang)}</h1>
 
       <p class="hero-lede" data-reveal data-reveal-delay="120">${esc(pLang.tagline)}</p>
 

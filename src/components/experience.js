@@ -8,10 +8,17 @@ export function renderExperience(experiences, ui, lang) {
   const uLang = ui[lang] || ui.en;
 
   const labelEl = qs('#experience-label');
-  if (labelEl) labelEl.textContent = uLang.sections.experienceLabel;
+  if (labelEl) {
+    labelEl.textContent = uLang.sections.experienceLabel;
+    labelEl.setAttribute('data-reveal', '');
+  }
 
   const titleEl = qs('#experience-title');
-  if (titleEl) titleEl.textContent = uLang.sections.experienceTitle;
+  if (titleEl) {
+    titleEl.textContent = uLang.sections.experienceTitle;
+    titleEl.setAttribute('data-reveal', '');
+    titleEl.setAttribute('data-reveal-delay', '60');
+  }
 
   const list = qs('#experience-list');
   if (!list) return;

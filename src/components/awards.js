@@ -8,10 +8,17 @@ export function renderAwards(awards, ui, lang) {
   const uLang = ui[lang] || ui.en;
 
   const labelEl = qs('#awards-label');
-  if (labelEl) labelEl.textContent = uLang.sections.awardsLabel;
+  if (labelEl) {
+    labelEl.textContent = uLang.sections.awardsLabel;
+    labelEl.setAttribute('data-reveal', '');
+  }
 
   const titleEl = qs('#awards-title');
-  if (titleEl) titleEl.textContent = uLang.sections.awardsTitle;
+  if (titleEl) {
+    titleEl.textContent = uLang.sections.awardsTitle;
+    titleEl.setAttribute('data-reveal', '');
+    titleEl.setAttribute('data-reveal-delay', '60');
+  }
 
   const list = qs('#awards-list');
   if (!list) return;

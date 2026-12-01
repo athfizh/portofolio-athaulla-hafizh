@@ -22,12 +22,12 @@ export const portfolioData = {
     en: {
       role:         'Project Coordination & Technical Delivery',
       availability: 'Open for Project Coordinator and PM internship roles',
-      tagline:      'I run the proposal, monitoring, and evaluation process for 11 programs across 5 departments and 60+ members at HMTI Polinema.',
+      tagline:      'I coordinate delivery for 11 programs a year, and I build the web modules myself. One side plans the work, the other checks that it shipped.',
     },
     id: {
       role:         'Koordinasi Proyek & Delivery Teknis',
       availability: 'Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek',
-      tagline:      'Saya menjalankan proses proposal, monitoring, dan evaluasi untuk 11 program kerja di 5 departemen dengan 60+ anggota di HMTI Polinema.',
+      tagline:      'Saya mengoordinasikan delivery 11 program kerja per tahun, dan membangun modul webnya sendiri. Satu sisi merencanakan kerja, sisi lain memastikan hasilnya terkirim.',
     },
   },
 
@@ -148,13 +148,13 @@ export const portfolioData = {
     philosophy: 'Wong Liyo Ngerti Opo.',
     en: {
       bio: [
-        'I am an Informatics Engineering student at Politeknik Negeri Malang (GPA 3.86/4.00). As Chairman of HMTI Polinema 2026/2027, I lead five departments and 60+ members. The association runs 11 programs a year. I own the process that moves each one from proposal to evaluation: weekly alignment, a monitoring tracker, a document SOP, and a retrospective template.',
-        'I also build software. I built modules for the Tulusbesar village information system, shipped front-end work for MAGANGIN, and co-developed SehatSync, which placed third in the Smart City category at INTERKOM 2025. That background is why I can read a technical plan and ask whether it will actually ship. Next on my list is the Google Project Management Certificate.',
+        'I work on delivery: deciding what is in scope, tracking what is actually moving, and keeping the documents in order so nothing stalls at a signature. Most of that practice came from running the HMTI program cycle as Chairman for 2026/2027, where I built the process for 11 programs across 5 departments and 60+ members.',
+        'I build as well. Modules for the Tulusbesar village system, the front end of MAGANGIN, and SehatSync, which placed third in Smart City at INTERKOM 2025. That is why I can read a technical plan and say whether it will ship, instead of trusting the estimate. Next on the list is the Google Project Management Certificate.',
       ],
       philosophyTranslation: 'A Javanese proverb about staying humble and keeping focus.',
       currentFocus: [
-        'Running HMTI program delivery for the 2026/2027 term',
-        'Building a public PM portfolio: case studies, charters, WBS, RACI, risk registers',
+        'Publishing case studies, charters, WBS, and risk registers',
+        'Shipping Kenali Batikmu, an Android batik recognition app',
         'Planning the Google Project Management Certificate for 2027',
       ],
       education: {
@@ -166,13 +166,13 @@ export const portfolioData = {
     },
     id: {
       bio: [
-        'Saya mahasiswa D-IV Teknik Informatika di Politeknik Negeri Malang (IPK 3,86/4,00). Sebagai Ketua Umum HMTI Polinema 2026/2027, saya memimpin lima departemen dan 60+ anggota. Himpunan menjalankan 11 program kerja per tahun. Saya memegang proses yang menggerakkan tiap program dari proposal sampai evaluasi: penyelarasan mingguan, tracker monitoring, SOP dokumen, dan template retrospektif.',
-        'Saya juga membangun perangkat lunak. Saya membangun modul sistem informasi Desa Tulusbesar, mengerjakan front-end MAGANGIN, dan ikut mengembangkan SehatSync yang meraih Juara 3 kategori Smart City di INTERKOM 2025. Latar itu yang membuat saya bisa membaca rencana teknis dan menanyakan apakah benar-benar akan terkirim. Berikutnya dalam rencana saya adalah sertifikasi Google Project Management.',
+        'Saya bekerja di sisi delivery: menentukan apa yang masuk cakupan, memantau apa yang benar-benar bergerak, dan menjaga dokumen tetap rapi supaya tidak macet di meja tanda tangan. Sebagian besar latihannya datang dari menjalankan siklus program HMTI sebagai Ketua Umum 2026/2027, tempat saya membangun proses untuk 11 program di 5 departemen dengan 60+ anggota.',
+        'Saya juga membangun. Modul untuk sistem Desa Tulusbesar, front-end MAGANGIN, dan SehatSync yang meraih Juara 3 kategori Smart City di INTERKOM 2025. Karena itu saya bisa membaca rencana teknis dan menilai apakah akan terkirim, tanpa harus percaya pada estimasi. Berikutnya dalam rencana saya adalah sertifikasi Google Project Management.',
       ],
       philosophyTranslation: 'Pepatah Jawa tentang rendah hati dan menjaga fokus.',
       currentFocus: [
-        'Menjalankan delivery program kerja HMTI periode 2026/2027',
-        'Menyusun portofolio PM publik: studi kasus, charter, WBS, RACI, risk register',
+        'Menerbitkan studi kasus, charter, WBS, dan risk register',
+        'Menyelesaikan Kenali Batikmu, aplikasi Android pengenal motif batik',
         'Merencanakan sertifikasi Google Project Management pada 2027',
       ],
       education: {
@@ -186,56 +186,56 @@ export const portfolioData = {
 
   impact: {
     en: [
-      { value: '60+',  label: 'Members coordinated' },
-      { value: '5',    label: 'Departments led' },
-      { value: '11',   label: 'Programs governed' },
+      { value: '11',   label: 'Programs coordinated' },
+      { value: '3',    label: 'Products shipped' },
+      { value: '2',    label: 'Competition awards' },
       { value: '3.86', label: 'GPA / 4.00' },
     ],
     id: [
-      { value: '60+',  label: 'Anggota dikoordinasikan' },
-      { value: '5',    label: 'Departemen dipimpin' },
-      { value: '11',   label: 'Program dikelola' },
+      { value: '11',   label: 'Program dikoordinasikan' },
+      { value: '3',    label: 'Produk terkirim' },
+      { value: '2',    label: 'Penghargaan kompetisi' },
       { value: '3,86', label: 'IPK / 4,00' },
     ],
   },
 
   panel: {
     en: {
-      title: 'delivery.process',
-      status: 'Active',
+      title: 'how.i.work',
+      status: 'Open',
       rows: [
-        { key: 'gates',    val: 'proposal, execution, evaluation' },
-        { key: 'programs', val: '11 across 5 departments' },
-        { key: 'members',  val: '60+ active' },
-        { key: 'cadence',  val: '5 sessions per project' },
-        { key: 'tracker',  val: 'one sheet, status per document' },
-        { key: 'funding',  val: 'DIPA, reserve, self-funded' },
+        { key: 'scope',    val: 'write it down, then freeze it' },
+        { key: 'cadence',  val: 'fixed meeting rhythm, minutes required' },
+        { key: 'tracking', val: 'one tracker, status per item' },
+        { key: 'risk',     val: 'name it, assign an owner' },
+        { key: 'handover', val: 'a deliverable, not the last hour' },
+        { key: 'next',     val: 'Google PM Certificate, 2027' },
       ],
-      foot: 'HMTI Polinema, term 2026/2027',
+      foot: 'Malang, Indonesia',
     },
     id: {
-      title: 'proses.delivery',
-      status: 'Aktif',
+      title: 'cara.saya.kerja',
+      status: 'Terbuka',
       rows: [
-        { key: 'gate',     val: 'proposal, eksekusi, evaluasi' },
-        { key: 'program',  val: '11 di 5 departemen' },
-        { key: 'anggota',  val: '60+ aktif' },
-        { key: 'cadence',  val: '5 sesi per proyek' },
-        { key: 'tracker',  val: 'satu sheet, status per dokumen' },
-        { key: 'dana',     val: 'DIPA, dana abadi, swadana' },
+        { key: 'cakupan',  val: 'tulis dulu, lalu bekukan' },
+        { key: 'cadence',  val: 'irama rapat tetap, notulen wajib' },
+        { key: 'tracking', val: 'satu tracker, status per item' },
+        { key: 'risiko',   val: 'sebut namanya, tunjuk pemiliknya' },
+        { key: 'serah',    val: 'deliverable, bukan jam terakhir' },
+        { key: 'berikut',  val: 'Sertifikasi Google PM, 2027' },
       ],
-      foot: 'HMTI Polinema, periode 2026/2027',
+      foot: 'Malang, Indonesia',
     },
   },
   experiences: [
     {
       id: 'exp-1',
-      category: { en: 'Program & Operations', id: 'Program & Operasional' },
+      category: { en: 'Program Delivery', id: 'Delivery Program' },
       period: { en: 'Feb 2026 to Present', id: 'Feb 2026 - Sekarang' },
       en: {
         role:         'Chairman',
         organization: 'Student Association of Information Technology (HMTI) - Polinema',
-        description:  'Owns program delivery for a 60+ member organization: 11 programs across 5 departments, with the process that moves each one from proposal to evaluation.',
+        description:  'Built and ran the delivery process for 11 programs across 5 departments: stage gates, one tracker, a document SOP, and a fixed coordination cadence.',
         highlights: [
           'Lead 5 departments and 60+ active members, covering 11 programs and 30+ agendas.',
           'Built the association delivery process: proposal-LPJ stage gates, a live monitoring tracker, a document-control SOP, and a standardized retrospective format.',
@@ -248,7 +248,7 @@ export const portfolioData = {
       idLang: {
         role:         'Ketua Umum',
         organization: 'Himpunan Mahasiswa Teknologi Informasi (HMTI) - Polinema',
-        description:  'Memegang delivery program untuk organisasi 60+ anggota: 11 program di 5 departemen, dengan proses yang menggerakkan tiap program dari proposal sampai evaluasi.',
+        description:  'Membangun dan menjalankan proses delivery untuk 11 program di 5 departemen: stage gate, satu tracker, SOP dokumen, dan irama koordinasi tetap.',
         highlights: [
           'Memimpin 5 departemen dan 60+ anggota aktif, mencakup 11 program kerja dan 30+ agenda.',
           'Membangun proses delivery himpunan: stage gate proposal-LPJ, tracker monitoring, SOP kendali dokumen, dan format retrospektif baku.',
@@ -391,14 +391,14 @@ export const portfolioData = {
   caseStudies: [
     {
       id: 'cs-1',
-      slug: 'hmti-program-delivery',
+      slug: 'delivery-process',
       period: { en: 'Feb 2026 to Present', id: 'Feb 2026 - Sekarang' },
       role:   { en: 'Chairman (program owner)', id: 'Ketua Umum (pemilik program)' },
-      focus:  ['Program management', 'Stage-gate control', 'Document control', 'Stakeholder communication'],
+      focus:  ['Process design', 'Stage gates', 'Document control', 'Status reporting'],
       link:   '',
       en: {
-        title:   'HMTI Program Delivery & Governance',
-        context: 'An association of 60+ members runs 11 programs a year across 5 departments, with three funding streams and no single place to track status. Proposals, letters, certificates, and evaluation reports moved through separate chats and folders.',
+        title:   'Building a Delivery Process from Scratch',
+        context: 'Eleven programs a year, five departments, 60+ members, and no single place to check status. Proposals, letters, certificates, and evaluation reports moved through separate chats and folders, so "where is this" needed three people to answer.',
         scope:   '11 programs, 5 departments, 30+ agendas, one annual term.',
         approach: [
           'Defined stage gates: proposal, execution, evaluation (LPJ).',
@@ -418,8 +418,8 @@ export const portfolioData = {
           'Status visible in one tracker instead of separate chats.',
         ],      },
       idLang: {
-        title:   'Delivery & Tata Kelola Program HMTI',
-        context: 'Himpunan dengan 60+ anggota menjalankan 11 program kerja per tahun di 5 departemen, dengan tiga jalur pendanaan dan tanpa satu tempat untuk memantau status. Proposal, surat, sertifikat, dan laporan evaluasi berpindah lewat chat dan folder terpisah.',
+        title:   'Membangun Proses Delivery dari Nol',
+        context: 'Sebelas program per tahun, lima departemen, 60+ anggota, dan tidak ada satu tempat untuk mengecek status. Proposal, surat, sertifikat, dan laporan evaluasi berpindah lewat chat dan folder terpisah, sehingga pertanyaan "ini sudah sampai mana" butuh tiga orang untuk dijawab.',
         scope:   '11 program, 5 departemen, 30+ agenda, satu periode kepengurusan.',
         approach: [
           'Menetapkan stage gate: proposal, eksekusi, evaluasi (LPJ).',

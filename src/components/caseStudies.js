@@ -7,10 +7,17 @@ export function renderCaseStudies(caseStudies, ui, lang) {
   const uLang = ui[lang] || ui.en;
 
   const labelEl = qs('#case-label');
-  if (labelEl) labelEl.textContent = uLang.sections.caseLabel;
+  if (labelEl) {
+    labelEl.textContent = uLang.sections.caseLabel;
+    labelEl.setAttribute('data-reveal', '');
+  }
 
   const titleEl = qs('#case-title');
-  if (titleEl) titleEl.textContent = uLang.sections.caseTitle;
+  if (titleEl) {
+    titleEl.textContent = uLang.sections.caseTitle;
+    titleEl.setAttribute('data-reveal', '');
+    titleEl.setAttribute('data-reveal-delay', '60');
+  }
 
   const list = qs('#case-list');
   if (!list) return;

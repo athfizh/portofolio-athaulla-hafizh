@@ -8,10 +8,17 @@ export function renderSkills(capabilities, certifications, ui, lang) {
   const uLang = ui[lang] || ui.en;
 
   const labelEl = qs('#skills-label');
-  if (labelEl) labelEl.textContent = uLang.sections.skillsLabel;
+  if (labelEl) {
+    labelEl.textContent = uLang.sections.skillsLabel;
+    labelEl.setAttribute('data-reveal', '');
+  }
 
   const titleEl = qs('#skills-title');
-  if (titleEl) titleEl.textContent = uLang.sections.skillsTitle;
+  if (titleEl) {
+    titleEl.textContent = uLang.sections.skillsTitle;
+    titleEl.setAttribute('data-reveal', '');
+    titleEl.setAttribute('data-reveal-delay', '60');
+  }
 
   const certHeader = qs('#certifications-header');
   if (certHeader) certHeader.textContent = uLang.sections.certifications;
