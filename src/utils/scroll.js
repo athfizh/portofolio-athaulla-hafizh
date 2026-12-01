@@ -75,56 +75,94 @@ export function initScrollProgress() {
   update();
 }
 
+/* ─── Reveal ────────────────────────────────────────────────── */
+
+function reveal(el) {
+  const delay = Number(el.dataset.revealDelay || 0);
+  if (delay) el.style.transitionDelay = `${delay}ms`;
+  el.classList.add('is-visible');
+}
+
+/**
+ * True when the element has entered the viewport, measured directly.
+ * The reveal starts from this instead of relying only on IntersectionObserver,
+ * because anything already on screen when the preloader lifts must animate
+ * after the curtain, not behind it.
+ */
+function isInView(el) {
+  const rect = el.getBoundingClientRect();
+  const height = window.innerHeight || document.documentElement.clientHeight;
+  return rect.bottom > 0 && rect.top < height * 0.92;
+}
+
+function whenAppReady(fn) {
+  if (document.documentElement.classList.contains('app-ready')) { fn(); return; }
+  window.addEventListener('app:ready', fn, { once: true });
+}
+
+/**
+ * Reveals what is on screen now, and hands the rest to an observer.
+ * Falls back to revealing everything if the observer is unavailable.
+ */
+function startReveal(targets) {
+  const pending = [];
+
+  targets.forEach((el) => {
+    if (el.classList.contains('is-visible')) return;
+    if (isInView(el)) reveal(el);
+    else pending.push(el);
+  });
+
+  if (!pending.length) return;
+
+  if (!('IntersectionObserver' in window)) {
+    pending.forEach(reveal);
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      reveal(entry.target);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  pending.forEach((el) => io.observe(el));
+}
+
 export function initScrollReveal() {
   const targets = qsa('[data-reveal]');
   if (!targets.length) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) {
+  if (reduced) {
     targets.forEach((el) => el.classList.add('is-visible'));
     return;
   }
 
+  // Hide immediately so there is no flash of unanimated content.
   document.documentElement.classList.add('reveal-ready');
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const delay = Number(el.dataset.revealDelay || 0);
-      if (delay) el.style.transitionDelay = `${delay}ms`;
-      el.classList.add('is-visible');
-      io.unobserve(el);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-  targets.forEach((el) => io.observe(el));
+  whenAppReady(() => {
+    // Let the curtain clear the top of the viewport before the first reveal.
+    setTimeout(() => startReveal(targets), 140);
+  });
 }
 
 /**
- * Re-observes nodes rendered after a language switch, so newly built
- * elements get the same staged entrance instead of appearing abruptly.
+ * Re-runs for nodes rebuilt on a language switch, so they get the same
+ * staged entrance instead of appearing abruptly.
  */
 export function refreshReveal() {
   const targets = qsa('[data-reveal]:not(.is-visible)');
   if (!targets.length) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) {
+  if (reduced) {
     targets.forEach((el) => el.classList.add('is-visible'));
     return;
   }
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      const el = entry.target;
-      const delay = Number(el.dataset.revealDelay || 0);
-      if (delay) el.style.transitionDelay = `${delay}ms`;
-      el.classList.add('is-visible');
-      io.unobserve(el);
-    });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-  targets.forEach((el) => io.observe(el));
+  whenAppReady(() => startReveal(targets));
 }

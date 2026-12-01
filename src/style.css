@@ -104,12 +104,16 @@ img { max-width: 100%; height: auto; }
   width: 100%;
   max-width: 74rem;
   margin: 0 auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.75rem;
+  padding-right: 1.75rem;
+}
+
+@media (min-width: 420px) {
+  .container-xl { padding-left: 2rem; padding-right: 2rem; }
 }
 
 @media (min-width: 640px) {
-  .container-xl { padding-left: 2rem; padding-right: 2rem; }
+  .container-xl { padding-left: 2.25rem; padding-right: 2.25rem; }
 }
 @media (min-width: 1024px) {
   .container-xl { padding-left: 3rem; padding-right: 3rem; }

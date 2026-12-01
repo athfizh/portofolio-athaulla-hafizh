@@ -81,9 +81,6 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
     photoImg.alt = name;
   }
 
-  const caption = qs('#about-photo-caption');
-  if (caption) caption.textContent = '';
-
   /* ── Bio block ───────────────────────────────────────────── */
   const bioEl = qs('#about-bio');
   if (!bioEl) return;
