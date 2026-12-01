@@ -4,6 +4,11 @@
 import { qs } from './dom.js';
 import { showToast } from './clipboard.js';
 
+function syncThemeColor(theme) {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#121210' : '#F6F4EF');
+}
+
 export function applyTheme(theme, showFeedback = false) {
   const icon = qs('#theme-icon');
   if (theme === 'dark') {
@@ -18,6 +23,7 @@ export function applyTheme(theme, showFeedback = false) {
     }
   }
   localStorage.setItem('theme', theme);
+  syncThemeColor(theme);
   if (showFeedback) {
     showToast(theme === 'dark' ? 'Dark theme enabled' : 'Light theme enabled', '🌓');
   }

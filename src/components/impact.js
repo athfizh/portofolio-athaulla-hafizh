@@ -1,26 +1,18 @@
 /**
- * Impact Band Component with Bilingual Support
+ * Stat row under the hero. Bilingual.
  */
 import { qs, esc } from '../utils/dom.js';
 
 export function renderImpact(impact, ui, lang) {
-  const uLang = ui[lang] || ui.en;
-
-  const labelEl = qs('#impact-label');
-  if (labelEl) labelEl.textContent = uLang.sections.impactLabel;
-
-  const titleEl = qs('#impact-title');
-  if (titleEl) titleEl.textContent = uLang.sections.impactTitle;
-
   const list = qs('#impact-list');
   if (!list) return;
 
   const items = impact[lang] || impact.en;
 
-  list.innerHTML = items.map((s) => `
-    <div class="impact-cell">
-      <p class="impact-value">${esc(s.value)}</p>
-      <p class="impact-label-text">${esc(s.label)}</p>
+  list.innerHTML = items.map((s, i) => `
+    <div class="stat-cell" data-reveal data-reveal-delay="${i * 70}">
+      <p class="stat-value">${esc(s.value)}</p>
+      <p class="stat-label">${esc(s.label)}</p>
     </div>
   `).join('');
 }

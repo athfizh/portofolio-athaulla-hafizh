@@ -73,9 +73,7 @@ export function initNavbar() {
   const navbar = qs('#navbar');
 
   const onScroll = () => {
-    if (navbar) {
-      navbar.style.borderBottomColor = window.scrollY > 10 ? 'var(--border)' : 'transparent';
-    }
+    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 10);
     updateActiveNav();
   };
 

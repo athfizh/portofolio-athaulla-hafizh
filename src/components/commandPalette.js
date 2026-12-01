@@ -34,9 +34,9 @@ export function initCommandPalette(portfolioData) {
       { label: isId ? 'Ganti Bahasa (English / Indonesia)' : 'Switch Language (EN / ID)', badge: isId ? 'Bahasa' : 'Language', action: () => setLang(getLang() === 'en' ? 'id' : 'en', true) },
       { label: isId ? 'Ubah Mode Tema Gelap / Terang' : 'Toggle Dark / Light Mode', badge: isId ? 'Tema' : 'Theme', action: () => toggleTheme() },
       { label: isId ? 'Salin Alamat Email' : 'Copy Email Address', badge: 'Email', action: () => copyToClipboard(portfolioData.profile.email) },
-      { label: isId ? 'Unduh CV' : 'Download CV', badge: isId ? 'Tautan' : 'Link', action: () => window.open(resumeHref(getLang()), '_blank') },
-      { label: isId ? 'Kunjungi Profil LinkedIn' : 'Open LinkedIn Profile', badge: isId ? 'Sosial' : 'Social', action: () => window.open(portfolioData.profile.social.linkedin, '_blank') },
-      { label: isId ? 'Kunjungi Profil GitHub' : 'Open GitHub Profile', badge: isId ? 'Sosial' : 'Social', action: () => window.open(portfolioData.profile.social.github, '_blank') },
+      { label: isId ? 'Unduh CV' : 'Download CV', badge: isId ? 'Tautan' : 'Link', action: () => window.open(resumeHref(getLang()), '_blank', 'noopener,noreferrer') },
+      { label: isId ? 'Kunjungi Profil LinkedIn' : 'Open LinkedIn Profile', badge: isId ? 'Sosial' : 'Social', action: () => window.open(portfolioData.profile.social.linkedin, '_blank', 'noopener,noreferrer') },
+      { label: isId ? 'Kunjungi Profil GitHub' : 'Open GitHub Profile', badge: isId ? 'Sosial' : 'Social', action: () => window.open(portfolioData.profile.social.github, '_blank', 'noopener,noreferrer') },
       { label: isId ? 'Cetak Halaman' : 'Print / Save as PDF', badge: isId ? 'Cetak' : 'Print', action: () => window.print() },
     ];
   }

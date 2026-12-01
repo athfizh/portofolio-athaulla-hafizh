@@ -1,10 +1,10 @@
 /**
- * Application Entry Point & Module Orchestrator with Bilingual Support
+ * Application entry point and module orchestrator.
  */
 import './style.css';
 import { portfolioData } from './data/portfolioData.js';
 
-// Components (View Layer)
+// Views
 import { renderNavbar, initNavbar, initMobileMenu } from './components/navbar.js';
 import { renderAbout } from './components/about.js';
 import { renderImpact } from './components/impact.js';
@@ -19,11 +19,11 @@ import { initLightbox, initGalleryListeners } from './components/lightbox.js';
 import { initCommandPalette } from './components/commandPalette.js';
 import { initPreloader } from './components/preloader.js';
 
-// Utilities & Controllers
+// Controllers
 import { initCopyListeners } from './utils/clipboard.js';
 import { initThemeToggle } from './utils/theme.js';
 import { initLangToggle, getLang, onLangChange } from './utils/i18n.js';
-import { initBackToTop, initScrollReveal } from './utils/scroll.js';
+import { initBackToTop, initScrollProgress, initScrollReveal, refreshReveal } from './utils/scroll.js';
 import { initCursor } from './utils/cursor.js';
 
 const META_DESC = {
@@ -32,18 +32,21 @@ const META_DESC = {
 };
 
 function renderAll(lang = getLang()) {
-  const { profile, ui, about, languages, impact, experiences, caseStudies, awards, projects, capabilities, certifications, footer } = portfolioData;
+  const {
+    profile, ui, about, panel, languages, impact, experiences,
+    caseStudies, awards, projects, capabilities, certifications, footer,
+  } = portfolioData;
 
   const navItems = ui[lang]?.nav || ui.en.nav;
 
   renderNavbar(profile.name, navItems);
-  renderAbout({ profile, about, languages, ui, lang });
+  renderAbout({ profile, about, panel, languages, ui, lang });
   renderImpact(impact, ui, lang);
   renderExperience(experiences, ui, lang);
   renderCaseStudies(caseStudies, ui, lang);
-  renderAwards(awards, ui, lang);
   renderProjects(projects, ui, lang);
   renderSkills(capabilities, certifications, ui, lang);
+  renderAwards(awards, ui, lang);
   renderContact(profile, ui, lang);
   renderFooter(footer.year, ui, lang);
 }
@@ -62,6 +65,7 @@ function bootstrap() {
   initNavbar();
   initMobileMenu();
   initBackToTop();
+  initScrollProgress();
   initLightbox();
   initThemeToggle();
   initLangToggle();
@@ -74,6 +78,7 @@ function bootstrap() {
     renderAll(newLang);
     document.documentElement.setAttribute('lang', newLang);
     if (metaDesc) metaDesc.content = META_DESC[newLang] || META_DESC.en;
+    requestAnimationFrame(refreshReveal);
   });
 
   requestAnimationFrame(() => {

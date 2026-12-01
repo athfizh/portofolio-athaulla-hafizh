@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://athfizh.github.io/portofolio-athaulla-hafizh/sitemap.xml

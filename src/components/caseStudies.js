@@ -1,6 +1,5 @@
 /**
- * Case Studies Component with Bilingual Support
- * Layout: context, scope, approach, risks, results, reflection, artifacts.
+ * Case studies: context, scope, approach, risks, results. Bilingual.
  */
 import { qs, esc, ARROW } from '../utils/dom.js';
 
@@ -22,7 +21,7 @@ export function renderCaseStudies(caseStudies, ui, lang) {
     const role = cs.role[lang] || cs.role.en;
     const s = uLang.sections;
 
-    const listBlock = (heading, items, cls) => items && items.length ? `
+    const points = (heading, items, cls) => items && items.length ? `
       <div class="case-block">
         <p class="case-block-title">${esc(heading)}</p>
         <ul class="${cls}">
@@ -31,7 +30,7 @@ export function renderCaseStudies(caseStudies, ui, lang) {
       </div>` : '';
 
     return `
-    <article class="case-card">
+    <article class="case-card" data-reveal data-reveal-delay="${Math.min(index * 60, 120)}">
       <header class="case-head">
         <span class="case-index">${String(index + 1).padStart(2, '0')}</span>
         <div>
@@ -54,26 +53,17 @@ export function renderCaseStudies(caseStudies, ui, lang) {
           <p class="case-text">${esc(data.scope)}</p>
         </div>
 
-        ${listBlock(s.approach, data.approach, 'case-points')}
-        ${listBlock(s.risks, data.risks, 'case-points case-points-risk')}
-        ${listBlock(s.results, data.results, 'case-points case-points-result')}
-
-        <div class="case-block case-block-wide">
-          <p class="case-block-title">${esc(s.reflection)}</p>
-          <p class="case-text case-text-muted">${esc(data.reflection)}</p>
-        </div>
+        ${points(s.approach, data.approach, 'case-points')}
+        ${points(s.risks, data.risks, 'case-points case-points-risk')}
+        ${points(s.results, data.results, 'case-points case-points-result')}
       </div>
 
+      ${cs.link ? `
       <footer class="case-foot">
-        <div class="case-artifacts">
-          <span class="case-artifacts-label">${esc(s.artifacts)}</span>
-          ${cs.artifacts.map((a) => `<span class="tag-badge">${esc(a[lang] || a.en)}</span>`).join('')}
-        </div>
-        ${cs.link ? `
-          <a href="${esc(cs.link)}" target="_blank" rel="noopener noreferrer" class="link-underline" style="font-size:0.75rem;">
-            ${esc(uLang.actions.viewLive)} ${ARROW}
-          </a>` : ''}
-      </footer>
+        <a href="${esc(cs.link)}" target="_blank" rel="noopener noreferrer" class="link-quiet" style="font-size:0.75rem;">
+          ${esc(uLang.actions.viewLive)} ${ARROW}
+        </a>
+      </footer>` : ''}
     </article>`;
   }).join('');
 }

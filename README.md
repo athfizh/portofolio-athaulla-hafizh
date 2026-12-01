@@ -74,5 +74,7 @@ The GitHub Actions workflow at `.github/workflows/deploy.yml` also deploys on pu
 ## Notes
 
 - The preloader percentage tracks settled load milestones (hero image, window load) and releases at 1.8s regardless, so a slow asset cannot trap the page.
+- A Content-Security-Policy meta tag is injected at build time (hash for the inline JSON-LD, no unsafe-inline for scripts).
+- Reveal animations are progressive enhancement: content is visible without JS and under prefers-reduced-motion.
 - Motion and the custom cursor are disabled under `prefers-reduced-motion`.
 - `CV/` and `CAREER/` are gitignored: local working documents, not published content.

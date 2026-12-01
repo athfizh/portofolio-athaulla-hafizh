@@ -1,6 +1,6 @@
 /**
- * Toolkit & Certifications Component with Bilingual Support
- * Three capability groups: PM competencies, PM tools, technical literacy.
+ * Capability matrix and certifications. Bilingual.
+ * Planned credentials render as a separate, forward-looking block.
  */
 import { qs, esc, ARROW } from '../utils/dom.js';
 
@@ -18,10 +18,10 @@ export function renderSkills(capabilities, certifications, ui, lang) {
 
   const capList = qs('#capabilities-list');
   if (capList) {
-    capList.innerHTML = capabilities.map((c) => {
+    capList.innerHTML = capabilities.map((c, i) => {
       const area = c.area[lang] || c.area.en;
       return `
-      <div class="capability-group">
+      <div class="capability-group" data-reveal data-reveal-delay="${i * 70}">
         <p class="capability-title">${esc(area)}</p>
         <div class="tag-row">
           ${c.items.map((item) => `<span class="tag-badge">${esc(item)}</span>`).join('')}
@@ -31,23 +31,40 @@ export function renderSkills(capabilities, certifications, ui, lang) {
   }
 
   const certList = qs('#certifications-list');
-  if (certList) {
-    certList.innerHTML = certifications.map((cert) => `
-      <div class="cert-row${cert.status === 'in-progress' ? ' cert-row-progress' : ''}">
+  if (!certList) return;
+
+  const earned = certifications.filter((c) => c.status !== 'planned');
+  const planned = certifications.filter((c) => c.status === 'planned');
+
+  certList.innerHTML = `
+    ${earned.map((cert) => `
+      <div class="cert-row">
         <div>
           <p class="cert-title">${esc(cert.title)}</p>
           <p class="cert-meta">
             ${esc(cert.issuer)} &middot; ${esc(cert.year)}
-            ${cert.status === 'in-progress' ? `&middot; <span class="cert-status">${esc(uLang.sections.inProgress)}</span>` : ''}
-            ${cert.credentialId ? `&middot; <span class="cert-id">ID: ${esc(cert.credentialId)}</span>` : ''}
+            ${cert.credentialId ? ` &middot; <span class="cert-id">${esc(cert.credentialId)}</span>` : ''}
           </p>
         </div>
         ${cert.verify ? `
           <a href="${esc(cert.verify)}" target="_blank" rel="noopener noreferrer"
-             class="link-underline" style="font-size:0.75rem;flex-shrink:0;white-space:nowrap;">
+             class="link-quiet" style="font-size:0.6875rem;white-space:nowrap;flex-shrink:0;">
             ${esc(uLang.actions.verify)} ${ARROW}
           </a>` : ''}
       </div>
-    `).join('');
-  }
+    `).join('')}
+
+    ${planned.length ? `
+      <p class="eyebrow" style="margin-top:1.75rem;margin-bottom:0.5rem;">${esc(uLang.sections.nextUp)}</p>
+      ${planned.map((cert) => `
+        <div class="cert-row cert-row-planned">
+          <div>
+            <p class="cert-title">${esc(cert.title)}</p>
+            <p class="cert-meta">${esc(cert.issuer)} &middot; ${esc(cert.year)}</p>
+          </div>
+          <span class="cert-status">${esc(uLang.sections.inProgress)}</span>
+        </div>
+      `).join('')}
+    ` : ''}
+  `;
 }

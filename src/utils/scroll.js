@@ -1,5 +1,6 @@
 /**
- * Smooth Scroll and Reveal Effects
+ * Scroll behaviour: back-to-top, scroll progress, and staged reveal.
+ * Reveal is progressive enhancement: content stays visible without JS.
  */
 import { qs, qsa } from './dom.js';
 
@@ -37,8 +38,7 @@ export function initBackToTop() {
   window.addEventListener('scroll', () => {
     if (!ticking) {
       window.requestAnimationFrame(() => {
-        const isPastThreshold = window.scrollY > 350;
-        btn.classList.toggle('visible', isPastThreshold);
+        btn.classList.toggle('visible', window.scrollY > 350);
         ticking = false;
       });
       ticking = true;
@@ -51,15 +51,80 @@ export function initBackToTop() {
   });
 }
 
-export function initScrollReveal() {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+export function initScrollProgress() {
+  const bar = qs('#scroll-progress span');
+  if (!bar) return;
 
-  qsa('.reveal').forEach((el) => io.observe(el));
+  let ticking = false;
+  const update = () => {
+    const doc = document.documentElement;
+    const scrollable = doc.scrollHeight - window.innerHeight;
+    const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+    bar.style.transform = `scaleX(${Math.min(Math.max(ratio, 0), 1)})`;
+    ticking = false;
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', update, { passive: true });
+  update();
+}
+
+export function initScrollReveal() {
+  const targets = qsa('[data-reveal]');
+  if (!targets.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  document.documentElement.classList.add('reveal-ready');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const delay = Number(el.dataset.revealDelay || 0);
+      if (delay) el.style.transitionDelay = `${delay}ms`;
+      el.classList.add('is-visible');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  targets.forEach((el) => io.observe(el));
+}
+
+/**
+ * Re-observes nodes rendered after a language switch, so newly built
+ * elements get the same staged entrance instead of appearing abruptly.
+ */
+export function refreshReveal() {
+  const targets = qsa('[data-reveal]:not(.is-visible)');
+  if (!targets.length) return;
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduced || !('IntersectionObserver' in window)) {
+    targets.forEach((el) => el.classList.add('is-visible'));
+    return;
+  }
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      const delay = Number(el.dataset.revealDelay || 0);
+      if (delay) el.style.transitionDelay = `${delay}ms`;
+      el.classList.add('is-visible');
+      io.unobserve(el);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  targets.forEach((el) => io.observe(el));
 }

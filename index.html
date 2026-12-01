@@ -6,6 +6,10 @@
   <title>Athaulla Hafizh | Project Coordination & Technical Delivery</title>
   <meta name="description" content="Informatics Engineering student at Polinema and Chairman of HMTI 2026/2027. Runs program delivery for 11 programs across 5 departments and 60+ members. Open for Project Coordinator and PM internship roles." />
   <meta name="author" content="Athaulla Hafizh" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)" />
+  <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://athfizh.github.io/portofolio-athaulla-hafizh/" />
 
   <!-- Open Graph / Facebook / WhatsApp / LinkedIn -->
@@ -56,25 +60,17 @@
 
 <body>
 
-  <!-- PRELOADER (Concept 1: Editorial Counter & Curtain Reveal) -->
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- PRELOADER -->
   <div id="preloader" class="preloader" aria-hidden="true">
     <div id="preloader-content" class="preloader-inner">
-      <p class="preloader-title">
-        Athaulla Hafizh
-      </p>
-      <p class="preloader-sub">
-        Project Coordination · Polinema
-      </p>
-
+      <p class="preloader-title">Athaulla Hafizh</p>
+      <p class="preloader-sub">Project Coordination · Polinema</p>
       <div class="preloader-counter-row">
-        <span class="preloader-label">
-          Loading
-        </span>
-        <span id="preloader-counter" class="preloader-counter">
-          00%
-        </span>
+        <span class="preloader-label">Loading</span>
+        <span id="preloader-counter" class="preloader-counter">00%</span>
       </div>
-
       <div class="preloader-track">
         <div id="preloader-bar" class="preloader-bar"></div>
       </div>
@@ -86,45 +82,26 @@
   <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
   <!-- NAVBAR -->
-  <header id="navbar"
-          style="position:fixed;top:0;left:0;right:0;z-index:100;
-                 background:var(--nav-bg);backdrop-filter:blur(12px);
-                 -webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;
-                 transition:border-color 0.3s ease, background-color 0.3s ease;">
-    <div class="container-xl" style="height:60px;display:flex;align-items:center;justify-content:space-between;">
+  <header id="navbar">
+    <div class="container-xl nav-inner">
+      <a id="nav-logo" href="#about" class="nav-logo"></a>
 
-      <a id="nav-logo" href="#about"
-         style="font-family:'DM Serif Display',serif;font-size:1.0625rem;color:var(--charcoal);
-                text-decoration:none;letter-spacing:-0.01em;"></a>
+      <div class="nav-right">
+        <nav id="nav-desktop" class="nav-desktop"></nav>
 
-      <div style="display:flex;align-items:center;gap:1.5rem;">
-        <nav id="nav-desktop" style="display:flex;align-items:center;gap:0.35rem;"></nav>
-
-        <!-- Language toggle, Command palette shortcut & Theme toggle -->
-        <div style="display:flex;align-items:center;gap:0.4rem;">
-          <button id="lang-toggle-btn" aria-label="Switch Language" title="Switch Language (EN / ID)"
-                  style="background:var(--cream);border:1px solid var(--border);border-radius:6px;
-                         height:30px;padding:0 0.5rem;font-size:0.6875rem;cursor:pointer;
-                         display:inline-flex;align-items:center;gap:0.25rem;font-family:'Inter',sans-serif;
-                         transition:background 0.2s,border-color 0.2s;">
+        <div class="nav-tools">
+          <button id="lang-toggle-btn" class="tool-btn tool-btn-text" aria-label="Switch Language" title="Switch Language (EN / ID)">
             <span style="font-weight:700;">EN</span>
-            <span style="color:var(--border);">/</span>
+            <span class="tool-sep">/</span>
             <span style="color:var(--muted);">ID</span>
           </button>
 
-          <button id="cmd-trigger-btn" aria-label="Command Menu (Ctrl+K)" title="Quick Actions (Ctrl+K)"
-                  style="background:var(--cream);border:1px solid var(--border);border-radius:6px;
-                         height:30px;padding:0 0.5rem;font-size:0.6875rem;color:var(--muted);cursor:pointer;
-                         display:inline-flex;align-items:center;gap:0.25rem;font-family:'Inter',monospace;
-                         transition:border-color 0.2s,color 0.2s;">
+          <button id="cmd-trigger-btn" class="tool-btn tool-btn-text tool-btn-mono" aria-label="Command Menu (Ctrl+K)" title="Quick Actions (Ctrl+K)">
             <span>⌘K</span>
           </button>
 
-          <button id="theme-toggle-btn" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"
-                  style="background:var(--cream);border:1px solid var(--border);border-radius:6px;
-                         width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;
-                         color:var(--charcoal);cursor:pointer;transition:background 0.2s,border-color 0.2s;">
-            <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button id="theme-toggle-btn" class="tool-btn tool-btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+            <svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
             </svg>
           </button>
@@ -136,190 +113,162 @@
       </div>
     </div>
 
-    <div id="mobile-menu" style="display:none;border-top:1px solid var(--border);background:var(--paper);">
-      <nav id="nav-mobile" class="container-xl"
-           style="padding-top:1rem;padding-bottom:1rem;display:flex;flex-direction:column;gap:0.125rem;"></nav>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <div id="mobile-menu" class="mobile-menu">
+      <nav id="nav-mobile" class="container-xl mobile-nav"></nav>
     </div>
   </header>
 
+  <main id="main">
 
-  <!-- ABOUT (Hero replacement) -->
-  <section id="about"
-           style="background:var(--paper);padding-top:calc(60px + 2.5rem);padding-bottom:4rem;">
-    <div class="container-xl">
+    <!-- ABOUT / HERO -->
+    <section id="about">
+      <div class="container-xl">
 
-      <!-- The one complex card -->
-      <div id="about-card" class="about-card-wrap">
-
-        <!-- Left: photo fills column entirely -->
-        <div id="about-photo-col" class="about-photo-wrap">
-          <img id="about-photo" alt="Athaulla Hafizh" />
+        <div class="hero-grid">
+          <div id="about-content" class="hero-copy"></div>
+          <div id="about-panel" class="hero-panel"></div>
         </div>
 
-        <!-- Right: all text content -->
-        <div id="about-content" class="about-content-wrap">
-          <!-- Rendered by JS -->
+        <div id="impact-list" class="stat-row"></div>
+
+        <div class="profile-grid">
+          <figure class="profile-figure">
+            <img id="about-photo" alt="Athaulla Hafizh" width="720" height="900" decoding="async" />
+            <figcaption id="about-photo-caption" class="profile-caption"></figcaption>
+          </figure>
+          <div id="about-bio" class="profile-body"></div>
         </div>
 
       </div>
-    </div>
-  </section>
+    </section>
 
-
-  <!-- IMPACT -->
-  <section id="impact"
-           style="background:var(--impact-bg);border-top:1px solid var(--border);">
-    <div class="container-xl section-tight">
-      <div class="impact-head">
-        <p id="impact-label" class="label label-invert">Impact</p>
-        <h2 id="impact-title" class="impact-title">Scale I work at</h2>
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="container-xl section">
+        <div class="section-head">
+          <p id="experience-label" class="eyebrow">Experience</p>
+          <h2 id="experience-title" class="section-title">Roles & Delivery</h2>
+        </div>
+        <div id="experience-list" class="exp-list"></div>
       </div>
-      <div id="impact-list" class="impact-grid"></div>
-    </div>
-  </section>
+    </section>
 
-
-  <!-- EXPERIENCE -->
-  <section id="experience"
-           style="background:var(--cream);border-top:1px solid var(--border);">
-    <div class="container-xl section">
-      <p id="experience-label" class="label">Experience</p>
-      <h2 id="experience-title" class="heading-section" style="margin-bottom:2.5rem;">Roles & Delivery</h2>
-      <div id="experience-list"></div>
-    </div>
-  </section>
-
-
-  <!-- CASE STUDIES -->
-  <section id="case-studies"
-           style="background:var(--paper);border-top:1px solid var(--border);">
-    <div class="container-xl section">
-      <p id="case-label" class="label">Case Studies</p>
-      <h2 id="case-title" class="heading-section" style="margin-bottom:2.5rem;">How I deliver</h2>
-      <div id="case-list" class="case-list"></div>
-    </div>
-  </section>
-
-
-  <!-- AWARDS -->
-  <section id="awards"
-           style="background:var(--paper);border-top:1px solid var(--border);">
-    <div class="container-xl section">
-      <p id="awards-label" class="label">Recognition</p>
-      <h2 id="awards-title" class="heading-section" style="margin-bottom:2.5rem;">Honors & Awards</h2>
-      <div id="awards-list" style="display:flex;flex-direction:column;gap:1.75rem;"></div>
-    </div>
-  </section>
-
-  <!-- PROJECTS (technical evidence) -->
-  <section id="projects"
-           style="background:var(--cream);border-top:1px solid var(--border);">
-    <div class="container-xl section">
-      <p id="projects-label" class="label">Technical</p>
-      <h2 id="projects-title" class="heading-section" style="margin-bottom:2.5rem;">Technical Delivery Evidence</h2>
-      <div id="projects-list"></div>
-    </div>
-  </section>
-
-
-  <!-- TOOLKIT & CERTIFICATIONS -->
-  <section id="skills"
-           style="background:var(--paper);border-top:1px solid var(--border);">
-    <div class="container-xl section">
-      <p id="skills-label" class="label">Toolkit</p>
-      <h2 id="skills-title" class="heading-section" style="margin-bottom:2.5rem;">Competencies, Tools & Technical Literacy</h2>
-
-      <div id="capabilities-list" class="capability-matrix"></div>
-
-      <div class="cert-section">
-        <p id="certifications-header" class="meta-tag">Certifications</p>
-        <div id="certifications-list"></div>
+    <!-- CASE STUDIES -->
+    <section id="case-studies">
+      <div class="container-xl section">
+        <div class="section-head">
+          <p id="case-label" class="eyebrow">Case Studies</p>
+          <h2 id="case-title" class="section-title">How I deliver</h2>
+        </div>
+        <div id="case-list" class="case-list"></div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <!-- TOOLKIT -->
+    <section id="skills">
+      <div class="container-xl section">
+        <div class="section-head">
+          <p id="skills-label" class="eyebrow">Toolkit</p>
+          <h2 id="skills-title" class="section-title">Competencies, tools, technical literacy</h2>
+        </div>
 
-  <!-- CONTACT -->
-  <section id="contact"
-           style="background:var(--contact-bg);border-top:1px solid var(--border);">
-    <div class="container-xl section" style="text-align:center;">
-      <h2 id="contact-heading" class="heading-section"
-          style="color:var(--contact-text);margin-bottom:1rem;max-width:24ch;margin-left:auto;margin-right:auto;"></h2>
-      <p id="contact-tagline" class="body-md"
-         style="color:var(--muted);max-width:44ch;margin-left:auto;margin-right:auto;margin-bottom:2.5rem;"></p>
-      <div id="contact-links"
-           style="display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:1.25rem;"></div>
-    </div>
-  </section>
+        <div id="capabilities-list" class="capability-matrix"></div>
 
+        <div class="evidence-block">
+          <p id="projects-label" class="eyebrow">Technical</p>
+          <h3 id="projects-title" class="sub-title">Delivery evidence</h3>
+          <div id="projects-list" class="evidence-list"></div>
+        </div>
+
+        <div class="cert-block">
+          <h3 id="certifications-header" class="sub-title">Certifications</h3>
+          <div id="certifications-list" class="cert-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOGNITION -->
+    <section id="awards">
+      <div class="container-xl section">
+        <div class="section-head">
+          <p id="awards-label" class="eyebrow">Recognition</p>
+          <h2 id="awards-title" class="section-title">Awards</h2>
+        </div>
+        <div id="awards-list" class="award-list"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container-xl section">
+        <div class="contact-grid">
+          <div class="contact-main">
+            <p class="eyebrow eyebrow-invert">Contact</p>
+            <h2 id="contact-heading" class="contact-heading"></h2>
+            <p id="contact-tagline" class="contact-tagline"></p>
+          </div>
+          <div id="contact-links" class="contact-links"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer-wrap">
     <div class="container-xl footer-inner">
-      <div>
-        <p style="color:var(--footer-text);font-size:0.875rem;font-weight:500;letter-spacing:-0.01em;margin-bottom:0.15rem;">Athaulla Hafizh</p>
-        <p id="footer-subtext" style="color:var(--footer-subtext);font-size:0.75rem;">Project Coordination · Polinema</p>
+      <div class="footer-id">
+        <p class="footer-name">Athaulla Hafizh</p>
+        <p id="footer-subtext" class="footer-sub">Project Coordination · Polinema</p>
       </div>
 
-      <div style="display:flex;align-items:center;gap:0.5rem;">
-        <span style="width:6px;height:6px;border-radius:50%;background:#4caf50;display:inline-block;box-shadow:0 0 0 2px rgba(76,175,80,0.2);"></span>
-        <p id="footer-live-time" style="color:var(--footer-subtext);font-size:0.8125rem;font-variant-numeric:tabular-nums;font-family:'Inter',monospace;"></p>
+      <div class="footer-clock">
+        <span class="clock-dot"></span>
+        <p id="footer-live-time"></p>
       </div>
 
-      <div>
-        <p id="footer-right-text" style="color:var(--footer-subtext);font-size:0.8125rem;">© 2026 · All rights reserved</p>
-      </div>
+      <p id="footer-right-text" class="footer-right">© 2026 · All rights reserved</p>
     </div>
   </footer>
 
-  <!-- LIGHTBOX MODAL FOR IMAGES -->
+  <!-- LIGHTBOX -->
   <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview" aria-hidden="true">
     <div class="lightbox-content-wrap">
       <button id="lightbox-close" class="lightbox-close-btn" aria-label="Close modal">✕</button>
-      <img id="lightbox-img" class="lightbox-img-el" src="" alt="Documentation Preview" />
+      <img id="lightbox-img" class="lightbox-img-el" src="" alt="Documentation preview" />
       <p id="lightbox-caption" class="lightbox-caption-el"></p>
     </div>
   </div>
 
-  <!-- Back to top button -->
   <button id="back-to-top" class="btn-back-to-top" aria-label="Scroll back to top">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="12" y1="19" x2="12" y2="5"></line>
       <polyline points="5 12 12 5 19 12"></polyline>
     </svg>
   </button>
 
-  <!-- Toast Notification Container -->
   <div id="toast" class="toast-container" role="status" aria-live="polite">
     <span id="toast-icon" style="color:#4caf50;">✓</span>
-    <span id="toast-message">Email copied to clipboard!</span>
+    <span id="toast-message">Email copied to clipboard</span>
   </div>
 
-  <!-- Command Palette Modal (Ctrl+K) -->
+  <!-- COMMAND PALETTE -->
   <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Command Menu" aria-hidden="true">
     <div class="cmd-modal">
       <div class="cmd-input-wrap">
-        <label for="cmd-input" class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">Type a command or search section</label>
+        <label for="cmd-input" class="sr-only">Type a command or search a section</label>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command or search section..." autocomplete="off" spellcheck="false" />
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Type a command or search a section" autocomplete="off" spellcheck="false" />
         <span class="cmd-badge" aria-hidden="true">ESC</span>
       </div>
       <div id="cmd-list" class="cmd-list" role="listbox"></div>
     </div>
   </div>
-
-  <style>
-    @media (max-width: 768px) {
-      #about-card    { grid-template-columns: 1fr !important; }
-      #about-card > div:first-child { min-height: 300px !important; position: relative !important; }
-      #about-card > div:last-child  { border-left: none !important; border-top: 1px solid var(--border) !important; padding: 1.75rem !important; }
-      .skills-grid   { grid-template-columns: 1fr !important; gap: 3rem !important; }
-      .exp-row       { grid-template-columns: 1fr !important; }
-    }
-  </style>
 
   <script type="module" src="/src/main.js"></script>
 </body>
