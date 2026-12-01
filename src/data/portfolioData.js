@@ -22,12 +22,12 @@ export const portfolioData = {
     en: {
       role:         'Project Coordination & Technical Delivery',
       availability: 'Open for Project Coordinator and PM internship roles',
-      tagline:      'I coordinate delivery for 11 programs a year, and I build the web modules myself. One side plans the work, the other checks that it shipped.',
+      tagline:      'I run delivery for 11 programs a year and build the web modules myself, so I know what it takes to move a project from plan to launch.',
     },
     id: {
       role:         'Koordinasi Proyek & Delivery Teknis',
       availability: 'Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek',
-      tagline:      'Saya mengoordinasikan delivery 11 program kerja per tahun, dan membangun modul webnya sendiri. Satu sisi merencanakan kerja, sisi lain memastikan hasilnya terkirim.',
+      tagline:      'Saya menjalankan delivery 11 program kerja per tahun sekaligus membangun modul webnya. Jadi saya tahu apa yang dibutuhkan untuk membawa proyek dari rencana sampai benar-benar rilis.',
     },
   },
 
@@ -148,8 +148,8 @@ export const portfolioData = {
     philosophy: 'Wong Liyo Ngerti Opo.',
     en: {
       bio: [
-        'I work on delivery: deciding what is in scope, tracking what is actually moving, and keeping the documents in order so nothing stalls at a signature. Most of that practice came from running the HMTI program cycle as Chairman for 2026/2027, where I built the process for 11 programs across 5 departments and 60+ members.',
-        'I build as well. Modules for the Tulusbesar village system, the front end of MAGANGIN, and SehatSync, which placed third in Smart City at INTERKOM 2025. That is why I can read a technical plan and say whether it will ship, instead of trusting the estimate. Next on the list is the Google Project Management Certificate.',
+        'Most of my time goes into delivery. I decide what goes into scope, track what is actually moving, and keep the documents in order so nothing gets stuck at a signature. I learned this by running the HMTI program cycle as Chairman in 2026/2027, where I set up the process for 11 programs across 5 departments and 60+ members.',
+        'I also build. I wrote modules for the Tulusbesar village system, worked on the front end of MAGANGIN, and helped build SehatSync, which took third place in the Smart City category at INTERKOM 2025. That is why I can read a technical plan and tell whether it will actually ship, instead of just trusting the estimate. Next on my list is the Google Project Management Certificate.',
       ],
       philosophyTranslation: 'A Javanese proverb about staying humble and keeping focus.',
       currentFocus: [
@@ -166,8 +166,8 @@ export const portfolioData = {
     },
     id: {
       bio: [
-        'Saya bekerja di sisi delivery: menentukan apa yang masuk cakupan, memantau apa yang benar-benar bergerak, dan menjaga dokumen tetap rapi supaya tidak macet di meja tanda tangan. Sebagian besar latihannya datang dari menjalankan siklus program HMTI sebagai Ketua Umum 2026/2027, tempat saya membangun proses untuk 11 program di 5 departemen dengan 60+ anggota.',
-        'Saya juga membangun. Modul untuk sistem Desa Tulusbesar, front-end MAGANGIN, dan SehatSync yang meraih Juara 3 kategori Smart City di INTERKOM 2025. Karena itu saya bisa membaca rencana teknis dan menilai apakah akan terkirim, tanpa harus percaya pada estimasi. Berikutnya dalam rencana saya adalah sertifikasi Google Project Management.',
+        'Sebagian besar waktu saya habis di sisi delivery. Saya menentukan apa yang masuk cakupan, memantau apa yang benar-benar berjalan, dan menjaga dokumen tetap rapi supaya tidak macet di meja tanda tangan. Saya belajar ini saat menjalankan siklus program HMTI sebagai Ketua Umum 2026/2027, di mana saya menyusun proses untuk 11 program di 5 departemen dengan 60+ anggota.',
+        'Saya juga ikut membangun. Saya menulis modul untuk sistem Desa Tulusbesar, mengerjakan front end MAGANGIN, dan membantu membangun SehatSync yang meraih Juara 3 kategori Smart City di INTERKOM 2025. Dari situ saya bisa membaca rencana teknis dan menilai apakah proyeknya benar-benar akan rilis, tanpa langsung percaya pada estimasi. Berikutnya, saya berencana mengambil sertifikasi Google Project Management.',
       ],
       philosophyTranslation: 'Pepatah Jawa tentang rendah hati dan menjaga fokus.',
       currentFocus: [
@@ -201,28 +201,28 @@ export const portfolioData = {
 
   panel: {
     en: {
-      title: 'how.i.work',
+      title: 'How I run a project',
       status: 'Open',
       rows: [
-        { key: 'scope',    val: 'write it down, then freeze it' },
-        { key: 'cadence',  val: 'fixed meeting rhythm, minutes required' },
-        { key: 'tracking', val: 'one tracker, status per item' },
-        { key: 'risk',     val: 'name it, assign an owner' },
-        { key: 'handover', val: 'a deliverable, not the last hour' },
-        { key: 'next',     val: 'Google PM Certificate, 2027' },
+        { key: 'plan',     val: 'Agree on the scope, write it down, then lock it' },
+        { key: 'meetings', val: 'Same rhythm every week, with minutes' },
+        { key: 'status',   val: 'One tracker, updated by whoever owns the item' },
+        { key: 'risk',     val: 'Name the risk and give it an owner' },
+        { key: 'handover', val: 'Planned from day one, not the last week' },
+        { key: 'next',     val: 'Google PM Certificate, target 2027' },
       ],
       foot: 'Malang, Indonesia',
     },
     id: {
-      title: 'cara.saya.kerja',
+      title: 'Cara saya jalankan proyek',
       status: 'Terbuka',
       rows: [
-        { key: 'cakupan',  val: 'tulis dulu, lalu bekukan' },
-        { key: 'cadence',  val: 'irama rapat tetap, notulen wajib' },
-        { key: 'tracking', val: 'satu tracker, status per item' },
-        { key: 'risiko',   val: 'sebut namanya, tunjuk pemiliknya' },
-        { key: 'serah',    val: 'deliverable, bukan jam terakhir' },
-        { key: 'berikut',  val: 'Sertifikasi Google PM, 2027' },
+        { key: 'rencana', val: 'Sepakati cakupan, tulis, lalu kunci' },
+        { key: 'rapat',   val: 'Ritme sama tiap minggu, lengkap dengan notulen' },
+        { key: 'status',  val: 'Satu tracker, diperbarui oleh pemiliknya' },
+        { key: 'risiko',  val: 'Sebut risikonya dan tunjuk penanggung jawabnya' },
+        { key: 'serah',   val: 'Direncanakan sejak awal, bukan minggu terakhir' },
+        { key: 'berikut', val: 'Sertifikasi Google PM, target 2027' },
       ],
       foot: 'Malang, Indonesia',
     },
@@ -235,27 +235,27 @@ export const portfolioData = {
       en: {
         role:         'Chairman',
         organization: 'Student Association of Information Technology (HMTI) - Polinema',
-        description:  'Built and ran the delivery process for 11 programs across 5 departments: stage gates, one tracker, a document SOP, and a fixed coordination cadence.',
+        description:  'Set up and ran the delivery process for 11 programs across 5 departments, using stage gates, one tracker, a document SOP, and a fixed coordination rhythm.',
         highlights: [
-          'Lead 5 departments and 60+ active members, covering 11 programs and 30+ agendas.',
-          'Built the association delivery process: proposal-LPJ stage gates, a live monitoring tracker, a document-control SOP, and a standardized retrospective format.',
-          'Completed the proposal stage for all 11 programs; early-cycle programs delivered, with evaluation reports in progress.',
-          'Manage three funding streams: campus DIPA, reserve fund, and self-funded contributions.',
-          'Run a fixed coordination cadence (Rakor 1-3 and Sharing 1-2) covering scope, schedule, progress, and evaluation.',
-          'Coordinate multi-stakeholder events with 60+ members, class delegates, partner communities WRI and ITDEC, and alumni.',
+          'Led 5 departments and 60+ active members, covering 11 programs and 30+ agendas.',
+          'Built the delivery process: proposal and LPJ stage gates, one monitoring tracker, a document SOP, and a standard retrospective format.',
+          'Finished the proposal stage for all 11 programs. Early-cycle programs are delivered, and evaluation reports are in progress.',
+          'Managed three funding streams: campus DIPA, reserve fund, and self-funded contributions.',
+          'Ran a fixed coordination rhythm (three planning meetings and two evaluation sessions) covering scope, schedule, progress, and results.',
+          'Coordinated events for 60+ members, class delegates, partner communities WRI and ITDEC, and alumni.',
         ],
       },
       idLang: {
         role:         'Ketua Umum',
         organization: 'Himpunan Mahasiswa Teknologi Informasi (HMTI) - Polinema',
-        description:  'Membangun dan menjalankan proses delivery untuk 11 program di 5 departemen: stage gate, satu tracker, SOP dokumen, dan irama koordinasi tetap.',
+        description:  'Menyusun dan menjalankan proses delivery untuk 11 program di 5 departemen, memakai stage gate, satu tracker, SOP dokumen, dan ritme koordinasi yang tetap.',
         highlights: [
           'Memimpin 5 departemen dan 60+ anggota aktif, mencakup 11 program kerja dan 30+ agenda.',
-          'Membangun proses delivery himpunan: stage gate proposal-LPJ, tracker monitoring, SOP kendali dokumen, dan format retrospektif baku.',
-          'Menyelesaikan tahap proposal untuk seluruh 11 program; program siklus awal telah terlaksana, laporan pertanggungjawaban masih berjalan.',
+          'Membangun proses delivery: stage gate proposal dan LPJ, satu tracker monitoring, SOP dokumen, dan format retrospektif baku.',
+          'Menyelesaikan tahap proposal untuk seluruh 11 program. Program siklus awal sudah terlaksana, dan laporan pertanggungjawaban masih berjalan.',
           'Mengelola tiga jalur pendanaan: DIPA kampus, dana abadi, dan swadana.',
-          'Menjalankan cadence koordinasi tetap (Rakor 1-3 dan Sharing 1-2) yang mencakup cakupan, jadwal, progres, dan evaluasi.',
-          'Mengoordinasikan acara multi-pemangku kepentingan dengan 60+ anggota, delegasi kelas, komunitas mitra WRI dan ITDEC, serta demisioner.',
+          'Menjalankan ritme koordinasi tetap (tiga rapat perencanaan dan dua sesi evaluasi) yang mencakup cakupan, jadwal, progres, dan hasil.',
+          'Mengoordinasikan acara untuk 60+ anggota, delegasi kelas, komunitas mitra WRI dan ITDEC, serta demisioner.',
         ],
       },
       images: [
@@ -275,19 +275,19 @@ export const portfolioData = {
       en: {
         role:         'Event Project Lead',
         organization: 'OSIS SMA Negeri 1 Malang',
-        description:  'Ran student programs and the school-side coordination that kept them moving.',
+        description:  'Ran student programs and handled the coordination with the school that kept them moving.',
         highlights: [
-          'Delivered "KTS Sinau Nang Desa 2022" as Event Executive Chairman, from planning to execution.',
-          'Primary liaison between student leaders and school administration, resolving operational bottlenecks.',
+          'Delivered "KTS Sinau Nang Desa 2022" as Event Executive Chairman, from planning through execution.',
+          'Acted as the main link between student leaders and school administration, clearing operational bottlenecks.',
         ],
       },
       idLang: {
         role:         'Ketua Pelaksana Acara',
         organization: 'OSIS SMA Negeri 1 Malang',
-        description:  'Menjalankan program siswa dan koordinasi dengan pihak sekolah agar tetap berjalan.',
+        description:  'Menjalankan program siswa dan mengurus koordinasi dengan pihak sekolah supaya semuanya tetap berjalan.',
         highlights: [
           'Menyelesaikan "KTS Sinau Nang Desa 2022" sebagai Ketua Pelaksana, dari perencanaan sampai eksekusi.',
-          'Penghubung utama antara pengurus siswa dan administrasi sekolah untuk menyelesaikan hambatan operasional.',
+          'Menjadi penghubung utama antara pengurus siswa dan pihak sekolah untuk menyelesaikan hambatan operasional.',
         ],
       },
       images: [
@@ -307,7 +307,7 @@ export const portfolioData = {
       en: {
         role:         'Full-Stack Developer',
         organization: 'Tulusbesar Village Information System (KKN)',
-        description:  'Built modules for a village information system during a one-month community service program, inside a shared team repository.',
+        description:  'Built modules for a village information system during a one-month community service program, working inside a shared team repository.',
         highlights: [
           'Implemented village data resources in Filament on top of an existing Laravel application.',
           'Built map-based location input, Google sign-in, and QR, PDF, and Word document generation.',
@@ -318,7 +318,7 @@ export const portfolioData = {
       idLang: {
         role:         'Pengembang Full-Stack',
         organization: 'Sistem Informasi Desa Tulusbesar (KKN)',
-        description:  'Membangun modul sistem informasi desa selama program pengabdian satu bulan, di dalam repositori tim.',
+        description:  'Membangun modul sistem informasi desa selama program pengabdian satu bulan, bekerja di dalam repositori tim.',
         highlights: [
           'Membangun resource data desa di Filament pada aplikasi Laravel yang sudah ada.',
           'Membuat input lokasi berbasis peta, login Google, serta pembuatan dokumen QR, PDF, dan Word.',
@@ -335,7 +335,7 @@ export const portfolioData = {
       en: {
         role:         'Front-End Developer',
         organization: 'MAGANGIN Internship Platform',
-        description:  'Delivered the front end of a student internship platform and kept integration dependencies moving with the back-end team.',
+        description:  'Built the front end of a student internship platform and kept the integration work in step with the back-end team.',
         highlights: [
           'Built the interface for Polinema IT students to apply to partner companies.',
           'Coordinated API integration dependencies with the Laravel and Filament back end.',
@@ -344,7 +344,7 @@ export const portfolioData = {
       idLang: {
         role:         'Pengembang Front-End',
         organization: 'Platform Magang MAGANGIN',
-        description:  'Menyelesaikan front-end platform magang mahasiswa dan menjaga dependensi integrasi dengan tim back-end.',
+        description:  'Membangun front end platform magang mahasiswa dan menjaga pekerjaan integrasi tetap sejalan dengan tim back-end.',
         highlights: [
           'Membangun antarmuka bagi mahasiswa TI Polinema untuk melamar ke perusahaan mitra.',
           'Mengoordinasikan dependensi integrasi API dengan back-end Laravel dan Filament.',
@@ -359,21 +359,21 @@ export const portfolioData = {
       en: {
         role:         'Project Researcher',
         organization: 'SehatSync (3rd Place, Smart City)',
-        description:  'Delivered a health-referral concept under a competition deadline, covering QR data transfer, UU PDP compliance, and SATUSEHAT interoperability.',
+        description:  'Built a health-referral concept against a competition deadline, covering QR data transfer, UU PDP compliance, and SATUSEHAT interoperability.',
         highlights: [
           'Framed the referral-delay problem with Kabupaten Malang health data constraints.',
           'Mapped compliance against UU PDP and interoperability against SATUSEHAT.',
-          'Presented the solution to an academic judging panel; placed third in the Smart City category.',
+          'Presented the solution to an academic judging panel and took third place in the Smart City category.',
         ],
       },
       idLang: {
         role:         'Peneliti Proyek',
         organization: 'SehatSync (Juara 3, Smart City)',
-        description:  'Menyelesaikan konsep rujukan kesehatan di bawah tenggat kompetisi, mencakup transfer data QR, kepatuhan UU PDP, dan interoperabilitas SATUSEHAT.',
+        description:  'Menyusun konsep rujukan kesehatan dengan tenggat kompetisi, mencakup transfer data QR, kepatuhan UU PDP, dan interoperabilitas SATUSEHAT.',
         highlights: [
           'Merumuskan masalah keterlambatan rujukan dengan batasan data kesehatan Kabupaten Malang.',
           'Memetakan kepatuhan terhadap UU PDP dan interoperabilitas terhadap SATUSEHAT.',
-          'Mempresentasikan solusi di depan dewan juri akademisi; meraih Juara 3 kategori Smart City.',
+          'Mempresentasikan solusi di depan dewan juri akademisi dan meraih Juara 3 kategori Smart City.',
         ],
       },
       images: [
@@ -401,11 +401,11 @@ export const portfolioData = {
         context: 'Eleven programs a year, five departments, 60+ members, and no single place to check status. Proposals, letters, certificates, and evaluation reports moved through separate chats and folders, so "where is this" needed three people to answer.',
         scope:   '11 programs, 5 departments, 30+ agendas, one annual term.',
         approach: [
-          'Defined stage gates: proposal, execution, evaluation (LPJ).',
-          'Built a monitoring tracker with status per program and per document.',
-          'Wrote a document-control SOP for proposals, letters, certificates, and archiving.',
-          'Set a fixed coordination cadence: Rakor 1-3 for scope and schedule, Sharing 1-2 for progress and evaluation.',
-          'Standardized the retrospective format: job description, constraint, current fix, future fix.',
+          'Set the approval stages: proposal, execution, then evaluation (LPJ).',
+          'Built one tracker for the status of every program and every document.',
+          'Wrote a document SOP for proposals, letters, certificates, and archiving.',
+          'Fixed the coordination rhythm: three planning meetings for scope and schedule, two sessions for progress and evaluation.',
+          'Standardized the evaluation format: task, constraint, current fix, and future fix.',
         ],
         risks: [
           'Funding disbursement delays from campus DIPA and reserve fund.',
@@ -414,7 +414,7 @@ export const portfolioData = {
         ],
         results: [
           'Proposal stage completed for all 11 programs.',
-          'Early-cycle programs delivered; evaluation reports in progress.',
+          'Early-cycle programs are delivered. Evaluation reports are still in progress.',
           'Status visible in one tracker instead of separate chats.',
         ],      },
       idLang: {
@@ -422,20 +422,20 @@ export const portfolioData = {
         context: 'Sebelas program per tahun, lima departemen, 60+ anggota, dan tidak ada satu tempat untuk mengecek status. Proposal, surat, sertifikat, dan laporan evaluasi berpindah lewat chat dan folder terpisah, sehingga pertanyaan "ini sudah sampai mana" butuh tiga orang untuk dijawab.',
         scope:   '11 program, 5 departemen, 30+ agenda, satu periode kepengurusan.',
         approach: [
-          'Menetapkan stage gate: proposal, eksekusi, evaluasi (LPJ).',
-          'Membangun tracker monitoring dengan status per program dan per dokumen.',
-          'Menyusun SOP kendali dokumen untuk proposal, surat, sertifikat, dan arsip.',
-          'Menetapkan cadence koordinasi tetap: Rakor 1-3 untuk cakupan dan jadwal, Sharing 1-2 untuk progres dan evaluasi.',
-          'Membakukan format retrospektif: job desc, kendala, solusi saat ini, solusi ke depan.',
+          'Menetapkan tahap persetujuan: proposal, eksekusi, lalu evaluasi (LPJ).',
+          'Membuat satu tracker untuk memantau status tiap program dan tiap dokumen.',
+          'Menyusun SOP dokumen untuk proposal, surat, sertifikat, dan pengarsipan.',
+          'Menetapkan ritme koordinasi tetap: Rakor 1-3 untuk cakupan dan jadwal, Sharing 1-2 untuk progres dan evaluasi.',
+          'Membakukan format evaluasi: uraian tugas, kendala, solusi saat ini, dan solusi ke depan.',
         ],
         risks: [
           'Keterlambatan pencairan dana dari DIPA kampus dan dana abadi.',
-          'Gap kepatuhan dokumen yang menahan persetujuan dan pengarsipan.',
+          'Celah kepatuhan dokumen yang menahan persetujuan dan pengarsipan.',
           'Jadwal bergeser saat departemen bergerak dengan kecepatan berbeda.',
         ],
         results: [
           'Tahap proposal selesai untuk seluruh 11 program.',
-          'Program siklus awal terlaksana; laporan evaluasi masih berjalan.',
+          'Program siklus awal sudah terlaksana. Laporan evaluasi masih berjalan.',
           'Status terlihat di satu tracker, bukan di chat terpisah.',
         ],      },
     },
@@ -513,7 +513,7 @@ export const portfolioData = {
         ],      },
       idLang: {
         title:   'SehatSync: Integrasi Rujukan Kesehatan',
-        context: 'Rujukan antara faskes tingkat pertama dan rumah sakit di Kabupaten Malang tertunda oleh berkas manual. Brief kompetisi meminta solusi Smart City dengan tenggat tetap.',
+        context: 'Rujukan antara faskes tingkat pertama dan rumah sakit di Kabupaten Malang tertunda karena berkas masih manual. Ketentuan lomba meminta solusi Smart City dengan tenggat tetap.',
         scope:   'Transfer data pasien berbasis QR, kepatuhan UU PDP, interoperabilitas SATUSEHAT, pitch kompetisi.',
         approach: [
           'Merumuskan masalah keterlambatan sebelum mengusulkan teknologi.',
