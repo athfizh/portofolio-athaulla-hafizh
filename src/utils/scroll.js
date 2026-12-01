@@ -113,35 +113,42 @@ function startReveal(targets) {
     else pending.push(el);
   });
 
+  // Nothing below the fold: done.
   if (!pending.length) return;
 
-  if (!('IntersectionObserver' in window)) {
-    pending.forEach(reveal);
-    return;
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    pending.forEach((el) => io.observe(el));
   }
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      reveal(entry.target);
-      io.unobserve(entry.target);
+  // Guarantee: never leave content invisible if the observer is throttled,
+  // unsupported, or simply does not fire. Everything is revealed by the time
+  // the visitor can scroll to it.
+  const safety = () => {
+    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach((el) => {
+      if (isInView(el) || window.scrollY > 0) reveal(el);
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-
-  pending.forEach((el) => io.observe(el));
+  };
+  window.addEventListener('scroll', safety, { passive: true });
+  setTimeout(safety, 1200);
+  setTimeout(() => {
+    document.querySelectorAll('[data-reveal]:not(.is-visible)').forEach(reveal);
+  }, 4000);
 }
 
 export function initScrollReveal() {
   const targets = qsa('[data-reveal]');
   if (!targets.length) return;
 
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
-
-  // Hide immediately so there is no flash of unanimated content.
+  // Reveal runs regardless of the motion preference. The CSS shortens it to a
+  // plain fade there, so the page still has an entrance instead of appearing dead.
   document.documentElement.classList.add('reveal-ready');
 
   whenAppReady(() => {
@@ -157,12 +164,6 @@ export function initScrollReveal() {
 export function refreshReveal() {
   const targets = qsa('[data-reveal]:not(.is-visible)');
   if (!targets.length) return;
-
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    targets.forEach((el) => el.classList.add('is-visible'));
-    return;
-  }
 
   whenAppReady(() => startReveal(targets));
 }

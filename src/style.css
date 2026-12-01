@@ -104,23 +104,28 @@ img { max-width: 100%; height: auto; }
   width: 100%;
   max-width: 74rem;
   margin: 0 auto;
-  padding-left: 1.75rem;
-  padding-right: 1.75rem;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
 }
 
-@media (min-width: 420px) {
+/* Most phones report 360 to 430 CSS pixels. Give them a real gutter so text
+   never sits against the bezel. */
+@media (min-width: 380px) {
   .container-xl { padding-left: 2rem; padding-right: 2rem; }
 }
 
 @media (min-width: 640px) {
   .container-xl { padding-left: 2.25rem; padding-right: 2.25rem; }
 }
+
 @media (min-width: 1024px) {
   .container-xl { padding-left: 3rem; padding-right: 3rem; }
 }
-
-.section { padding: 3.5rem 0; }
-@media (min-width: 768px) { .section { padding: 5.5rem 0; } }
+/* Vertical rhythm only. Using the padding shorthand here would zero the
+   horizontal padding of .container-xl, because both classes sit on the
+   same element and this rule comes later. */
+.section { padding-block: 3.5rem; }
+@media (min-width: 768px) { .section { padding-block: 5.5rem; } }
 
 section[id] { scroll-margin-top: 80px; }
 
@@ -1817,14 +1822,22 @@ button:focus-visible,
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  /* Continuous and decorative motion is removed. One-shot entrances stay,
+     shortened, so the page still reads as intended instead of appearing dead. */
+  .cursor-dot, .cursor-ring { display: none !important; }
+
+  html.reveal-ready [data-reveal] {
+    transform: none !important;
+    transition: opacity 0.18s linear !important;
   }
 
-  .cursor-dot, .cursor-ring { display: none !important; }
-  .preloader { transition: none; }
+  html.reveal-ready .hero-title .hero-line > span { transform: none !important; }
+
+  .preloader { transition-duration: 0.3s; }
+
+  .case-card:hover,
+  .award-card:hover,
+  .doc-thumb-btn:hover { transform: none; }
 }
 
 /* ─── Print ─────────────────────────────────────────────────── */

@@ -1,6 +1,8 @@
 /**
  * Preloader: the displayed percentage eases toward the ratio of real load
- * milestones that have settled (hero image, window load). Capped at 1.8s.
+ * milestones that have settled (hero image, window load). Capped at 2.2s.
+ * The counter is a loading indicator, so it runs even when the visitor has
+ * asked the system to reduce motion. Only the curtain is shortened there.
  */
 import { qs } from '../utils/dom.js';
 
@@ -23,16 +25,14 @@ export function initPreloader() {
     window.dispatchEvent(new CustomEvent('app:ready'));
   };
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    finish();
-    signalReady();
-    return;
-  }
+  // The counter is a loading indicator, not decoration, so it runs regardless
+  // of the motion preference. Only the curtain slide is shortened there.
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.body.style.overflow = 'hidden';
 
-  const MIN_MS = 400;
-  const CAP_MS = 1800;
+  const MIN_MS = 900;
+  const CAP_MS = 2200;
   const startedAt = performance.now();
 
   let target = 0;
@@ -73,16 +73,18 @@ export function initPreloader() {
     done = true;
     clearTimeout(forceId);
     if (contentEl) {
-      contentEl.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+      contentEl.style.transition = reduced
+        ? 'opacity 0.18s linear'
+        : 'opacity 0.35s ease, transform 0.35s ease';
       contentEl.style.opacity = '0';
-      contentEl.style.transform = 'translateY(-12px)';
+      if (!reduced) contentEl.style.transform = 'translateY(-12px)';
     }
     setTimeout(() => {
       preloader.classList.add('curtain-up');
       document.body.style.overflow = '';
       signalReady();
-      setTimeout(finish, 850);
-    }, 120);
+      setTimeout(finish, reduced ? 350 : 850);
+    }, reduced ? 60 : 120);
   }
 
   function frame() {

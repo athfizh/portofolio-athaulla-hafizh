@@ -17,7 +17,7 @@ function whenReady(fn) {
   window.addEventListener('app:ready', fn, { once: true });
 }
 
-function animate(el) {
+function animate(el, duration = DURATION) {
   if (el.dataset.counted === '1') return;
 
   const raw = el.dataset.count || '';
@@ -32,6 +32,7 @@ function animate(el) {
   const decSep = m[2] ? m[2][0] : '.';
   const plus = m[3] || '';
   const start = performance.now();
+  let finished = false;
 
   const render = (value) => {
     el.textContent = places
@@ -39,30 +40,44 @@ function animate(el) {
       : String(Math.round(value)) + plus;
   };
 
+  const settle = () => {
+    if (finished) return;
+    finished = true;
+    el.textContent = raw;
+  };
+
   render(0);
 
   const tick = (now) => {
-    const t = Math.min((now - start) / DURATION, 1);
+    if (finished) return;
+    // Clamp both ends: an rAF timestamp can be earlier than the start time we
+    // captured, which would make the eased value negative.
+    const t = Math.min(Math.max((now - start) / duration, 0), 1);
     const eased = 1 - Math.pow(1 - t, 3);
     render(target * eased);
     if (t < 1) requestAnimationFrame(tick);
-    else el.textContent = raw;
+    else settle();
   };
   requestAnimationFrame(tick);
+
+  // Safety net: if frames are throttled (background tab, battery saver), the
+  // number still lands on its real value instead of sitting at zero.
+  setTimeout(settle, duration + 200);
 }
 
 function initCountUp(root) {
   const nodes = qsa('[data-count]', root);
   if (!nodes.length) return;
 
+  // Count-up is a number change, not movement, so it runs either way.
+  // Reduced motion only makes it quicker.
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced) {
-    nodes.forEach((el) => { el.dataset.counted = '1'; });
-    return;
-  }
+  const duration = reduced ? 600 : DURATION;
+
+  const run = () => whenReady(() => nodes.forEach((el) => animate(el, duration)));
 
   if (!('IntersectionObserver' in window)) {
-    whenReady(() => nodes.forEach(animate));
+    run();
     return;
   }
 
@@ -70,11 +85,18 @@ function initCountUp(root) {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       io.unobserve(entry.target);
-      whenReady(() => animate(entry.target));
+      whenReady(() => animate(entry.target, duration));
     });
   }, { threshold: 0.35 });
 
   nodes.forEach((el) => io.observe(el));
+
+  // Observers do not always fire for elements already on screen, and a
+  // throttled tab can skip the first callback. Run the animation anyway if
+  // nothing has started shortly after the page becomes interactive.
+  whenReady(() => setTimeout(() => {
+    if (nodes.some((el) => el.dataset.counted !== '1')) run();
+  }, 900));
 }
 
 export function renderImpact(impact, ui, lang) {
