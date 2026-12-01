@@ -26,19 +26,25 @@ function animate(el) {
 
   el.dataset.counted = '1';
 
-  const whole = Number(m[1]);
-  const decSep = m[2] ? m[2][0] : '';
-  const dec = m[2] ? m[2].slice(1) : '';
+  // "3.86" is the number 3.86 shown with 2 decimals, not the number 3.
+  const target = Number(m[1] + (m[2] || '').replace(',', '.'));
+  const places = m[2] ? m[2].length - 1 : 0;
+  const decSep = m[2] ? m[2][0] : '.';
   const plus = m[3] || '';
   const start = performance.now();
+
+  const render = (value) => {
+    el.textContent = places
+      ? value.toFixed(places).replace('.', decSep) + plus
+      : String(Math.round(value)) + plus;
+  };
+
+  render(0);
 
   const tick = (now) => {
     const t = Math.min((now - start) / DURATION, 1);
     const eased = 1 - Math.pow(1 - t, 3);
-    const value = whole * eased;
-    el.textContent = dec
-      ? value.toFixed(dec.length).replace('.', decSep) + plus
-      : String(Math.round(value)) + plus;
+    render(target * eased);
     if (t < 1) requestAnimationFrame(tick);
     else el.textContent = raw;
   };
