@@ -10,14 +10,11 @@ export function renderProjects(projects, ui, lang) {
   const labelEl = qs('#projects-label');
   if (labelEl) {
     labelEl.textContent = uLang.sections.projectsLabel;
-    labelEl.setAttribute('data-reveal', '');
   }
 
   const titleEl = qs('#projects-title');
   if (titleEl) {
     titleEl.textContent = uLang.sections.projectsTitle;
-    titleEl.setAttribute('data-reveal', '');
-    titleEl.setAttribute('data-reveal-delay', '60');
   }
 
   const list = qs('#projects-list');

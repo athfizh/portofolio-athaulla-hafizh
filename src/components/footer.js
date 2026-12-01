@@ -30,9 +30,9 @@ export function renderFooter(year, ui, lang) {
         minute: '2-digit',
         second: '2-digit',
       }).format(new Date());
-      timeEl.textContent = `Malang · ${timeString} WIB`;
+      timeEl.textContent = `${timeString} WIB`;
     } catch {
-      timeEl.textContent = 'Malang · WIB';
+      timeEl.textContent = 'WIB';
     }
   }
 

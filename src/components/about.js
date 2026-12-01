@@ -5,10 +5,16 @@ import { qs, esc, ARROW } from '../utils/dom.js';
 import { resolveAsset } from '../utils/assets.js';
 
 function heroTitle(lang) {
-  if (lang === 'id') {
-    return `Saya rencanakan.<span class="dim">Lalu saya pastikan terkirim.</span>`;
-  }
-  return `I plan the work.<span class="dim">Then I check it shipped.</span>`;
+  const lines = lang === 'id'
+    ? ['Saya rencanakan.', 'Lalu saya pastikan terkirim.']
+    : ['I plan the work.', 'Then I check it shipped.'];
+
+  return lines
+    .map((line, i) => `
+      <span class="hero-line">
+        <span${i === 1 ? ' class="dim"' : ''}>${esc(line)}</span>
+      </span>`)
+    .join('');
 }
 
 export function renderAbout({ profile, about, panel, languages, ui, lang }) {
@@ -17,7 +23,7 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
   const uLang = ui[lang] || ui.en;
   const panelData = (panel && (panel[lang] || panel.en)) || null;
 
-  const { name, photo, resume, social, email, location } = profile;
+  const { name, photo, resume, social, email } = profile;
   const resumeHref = typeof resume === 'string' ? resume : (resume[lang] || resume.en);
   const { role, availability } = pLang;
   const { bio, philosophyTranslation, currentFocus, education } = aLang;
@@ -29,15 +35,13 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
       <p class="hero-kicker" data-reveal>
         <span class="dot"></span>
         <span>${esc(role)}</span>
-        <span class="kicker-sep" aria-hidden="true">/</span>
-        <span class="kicker-loc">${esc(location)}</span>
       </p>
 
-      <h1 class="hero-title" data-reveal data-reveal-delay="60">${heroTitle(lang)}</h1>
+      <h1 class="hero-title" data-reveal data-reveal-delay="80">${heroTitle(lang)}</h1>
 
-      <p class="hero-lede" data-reveal data-reveal-delay="120">${esc(pLang.tagline)}</p>
+      <p class="hero-lede" data-reveal data-reveal-delay="160">${esc(pLang.tagline)}</p>
 
-      <div class="hero-actions" data-reveal data-reveal-delay="180">
+      <div class="hero-actions" data-reveal data-reveal-delay="240">
         ${resumeHref ? `
           <a href="${esc(resumeHref)}" target="_blank" rel="noopener noreferrer" class="btn-solid">
             ${esc(uLang.actions.cv)} ${ARROW}
@@ -46,7 +50,7 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
         <a href="mailto:${esc(email)}" class="link-quiet">${esc(email)}</a>
       </div>
 
-      <p class="hero-status" data-reveal data-reveal-delay="240">${esc(availability)}</p>
+      <p class="hero-status" data-reveal data-reveal-delay="320">${esc(availability)}</p>
     `;
   }
 
@@ -59,14 +63,14 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
         <span class="panel-status">${esc(panelData.status)}</span>
       </div>
       <div class="panel-body">
-        ${panelData.rows.map((r) => `
-          <div class="panel-row">
+        ${panelData.rows.map((r, i) => `
+          <div class="panel-row" data-panel-row style="--row:${i}">
             <span class="panel-key">${esc(r.key)}</span>
             <span class="panel-val">${esc(r.val)}</span>
           </div>
         `).join('')}
       </div>
-      <div class="panel-foot">${esc(panelData.foot)}</div>
+      ${panelData.foot ? `<div class="panel-foot">${esc(panelData.foot)}</div>` : ''}
     `;
   }
 
@@ -78,11 +82,7 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
   }
 
   const caption = qs('#about-photo-caption');
-  if (caption) {
-    caption.textContent = lang === 'id'
-      ? 'Malang, Indonesia · 2026'
-      : 'Malang, Indonesia · 2026';
-  }
+  if (caption) caption.textContent = '';
 
   /* ── Bio block ───────────────────────────────────────────── */
   const bioEl = qs('#about-bio');
@@ -99,12 +99,12 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
       ${bio.map((p) => `<p>${esc(p)}</p>`).join('')}
     </div>
 
-    <div>
+    <div data-reveal data-reveal-delay="60">
       <p class="philosophy">&ldquo;${esc(about.philosophy)}&rdquo;</p>
       <p class="philosophy-note">${esc(philosophyTranslation)}</p>
     </div>
 
-    <div class="meta-grid" data-reveal data-reveal-delay="80">
+    <div class="meta-grid" data-reveal data-reveal-delay="120">
       <div>
         <p class="meta-label">${esc(uLang.sections.education)}</p>
         <p class="meta-strong">${esc(education.institution)}</p>
@@ -137,7 +137,7 @@ export function renderAbout({ profile, about, panel, languages, ui, lang }) {
       </div>
     </div>
 
-    <div class="hero-actions">
+    <div class="hero-actions" data-reveal data-reveal-delay="180">
       ${socialLinks.map((l) => `
         <a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" class="link-quiet">
           ${esc(l.label)} ${ARROW}

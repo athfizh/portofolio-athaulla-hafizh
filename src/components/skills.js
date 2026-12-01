@@ -10,14 +10,11 @@ export function renderSkills(capabilities, certifications, ui, lang) {
   const labelEl = qs('#skills-label');
   if (labelEl) {
     labelEl.textContent = uLang.sections.skillsLabel;
-    labelEl.setAttribute('data-reveal', '');
   }
 
   const titleEl = qs('#skills-title');
   if (titleEl) {
     titleEl.textContent = uLang.sections.skillsTitle;
-    titleEl.setAttribute('data-reveal', '');
-    titleEl.setAttribute('data-reveal-delay', '60');
   }
 
   const certHeader = qs('#certifications-header');

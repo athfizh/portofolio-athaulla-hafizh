@@ -1,49 +1,72 @@
 /**
  * Stat row under the hero. Bilingual.
+ * Values count up once, starting only after the preloader curtain lifts,
+ * so the motion is actually visible instead of happening behind the cover.
  */
 import { qs, qsa, esc } from '../utils/dom.js';
 
 const NUMERIC = /^(\d+)([.,]\d+)?(\+)?$/;
+const DURATION = 1600;
+
+function isReady() {
+  return document.documentElement.classList.contains('app-ready');
+}
+
+function whenReady(fn) {
+  if (isReady()) { fn(); return; }
+  window.addEventListener('app:ready', fn, { once: true });
+}
+
+function animate(el) {
+  if (el.dataset.counted === '1') return;
+
+  const raw = el.dataset.count || '';
+  const m = raw.match(NUMERIC);
+  if (!m) return;
+
+  el.dataset.counted = '1';
+
+  const whole = Number(m[1]);
+  const decSep = m[2] ? m[2][0] : '';
+  const dec = m[2] ? m[2].slice(1) : '';
+  const plus = m[3] || '';
+  const start = performance.now();
+
+  const tick = (now) => {
+    const t = Math.min((now - start) / DURATION, 1);
+    const eased = 1 - Math.pow(1 - t, 3);
+    const value = whole * eased;
+    el.textContent = dec
+      ? value.toFixed(dec.length).replace('.', decSep) + plus
+      : String(Math.round(value)) + plus;
+    if (t < 1) requestAnimationFrame(tick);
+    else el.textContent = raw;
+  };
+  requestAnimationFrame(tick);
+}
 
 function initCountUp(root) {
   const nodes = qsa('[data-count]', root);
   if (!nodes.length) return;
 
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) return;
+  if (reduced) {
+    nodes.forEach((el) => { el.dataset.counted = '1'; });
+    return;
+  }
 
-  const animate = (el) => {
-    const raw = el.dataset.count || '';
-    const m = raw.match(NUMERIC);
-    if (!m) return;
-
-    const whole = Number(m[1]);
-    const decSep = m[2] ? m[2][0] : '';
-    const dec = m[2] ? m[2].slice(1) : '';
-    const plus = m[3] || '';
-    const duration = 900;
-    const start = performance.now();
-
-    const tick = (now) => {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const value = whole * eased;
-      el.textContent = dec
-        ? value.toFixed(dec.length).replace('.', decSep) + plus
-        : String(Math.round(value)) + plus;
-      if (t < 1) requestAnimationFrame(tick);
-      else el.textContent = raw;
-    };
-    requestAnimationFrame(tick);
-  };
+  if (!('IntersectionObserver' in window)) {
+    whenReady(() => nodes.forEach(animate));
+    return;
+  }
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
-      animate(entry.target);
       io.unobserve(entry.target);
+      whenReady(() => animate(entry.target));
     });
-  }, { threshold: 0.6 });
+  }, { threshold: 0.35 });
 
   nodes.forEach((el) => io.observe(el));
 }

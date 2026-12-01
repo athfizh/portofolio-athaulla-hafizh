@@ -17,8 +17,15 @@ export function initPreloader() {
     preloader.remove();
   };
 
+  // Anything that should start after the curtain lifts listens for this.
+  const signalReady = () => {
+    document.documentElement.classList.add('app-ready');
+    window.dispatchEvent(new CustomEvent('app:ready'));
+  };
+
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     finish();
+    signalReady();
     return;
   }
 
@@ -73,6 +80,7 @@ export function initPreloader() {
     setTimeout(() => {
       preloader.classList.add('curtain-up');
       document.body.style.overflow = '';
+      signalReady();
       setTimeout(finish, 850);
     }, 120);
   }

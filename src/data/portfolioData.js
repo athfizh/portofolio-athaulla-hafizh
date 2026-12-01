@@ -5,7 +5,6 @@
 export const portfolioData = {
   profile: {
     name:     'Athaulla Hafizh',
-    location: 'Malang, Indonesia',
     email:    'athaullahafizh@gmail.com',
     phone:    '+62 896-4634-7878',
     // TODO: replace with per-file Drive links once the new PDFs are uploaded.
@@ -72,7 +71,7 @@ export const portfolioData = {
         results:         'Results',
         reflection:      'Reflection',
         contactHeading:  'Available for Project Coordinator and PM internship roles.',
-        contactTagline:  'Based in Malang. Open to on-site, hybrid, and remote work.',
+        contactTagline:  'Open to on-site, hybrid, and remote work.',
       },
       actions: {
         cv:             'Download CV',
@@ -127,7 +126,7 @@ export const portfolioData = {
         results:         'Hasil',
         reflection:      'Refleksi',
         contactHeading:  'Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek.',
-        contactTagline:  'Berdomisili di Malang. Terbuka untuk kerja on-site, hybrid, dan remote.',
+        contactTagline:  'Terbuka untuk kerja on-site, hybrid, dan remote.',
       },
       actions: {
         cv:             'Unduh CV',
@@ -211,7 +210,7 @@ export const portfolioData = {
         { key: 'handover', val: 'Planned from day one, not the last week' },
         { key: 'next',     val: 'Google PM Certificate, target 2027' },
       ],
-      foot: 'Malang, Indonesia',
+      foot: 'Updated Dec 2026',
     },
     id: {
       title: 'Cara saya jalankan proyek',
@@ -224,7 +223,7 @@ export const portfolioData = {
         { key: 'serah',   val: 'Direncanakan sejak awal, bukan minggu terakhir' },
         { key: 'berikut', val: 'Sertifikasi Google PM, target 2027' },
       ],
-      foot: 'Malang, Indonesia',
+      foot: 'Diperbarui Des 2026',
     },
   },
   experiences: [
