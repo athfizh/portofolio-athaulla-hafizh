@@ -27,14 +27,14 @@ import { initBackToTop, initScrollProgress, initScrollReveal, refreshReveal } fr
 import { initCursor } from './utils/cursor.js';
 
 const META_DESC = {
-  en: 'Informatics Engineering student at Polinema and Chairman of HMTI 2026/2027. Runs program delivery for 11 programs across 5 departments and 60+ members. Open for Project Coordinator and PM internship roles.',
-  id: 'Mahasiswa Teknik Informatika Polinema dan Ketua Umum HMTI 2026/2027. Menjalankan delivery 11 program kerja di 5 departemen dengan 60+ anggota. Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek.',
+  en: 'Project coordinator and Informatics Engineering student at Polinema, Chairman of HMTI 2026/2027. Runs delivery for 10 programs across 5 departments and 60+ members, and builds the modules behind them. Open for Project Coordinator and PM internship roles.',
+  id: 'Koordinator proyek dan mahasiswa Teknik Informatika Polinema, Ketua Umum HMTI 2026/2027. Menjalankan delivery 10 program kerja di 5 departemen dengan 60+ anggota, sekaligus membangun modulnya. Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek.',
 };
 
 function renderAll(lang = getLang()) {
   const {
     profile, ui, about, panel, languages, impact, experiences,
-    caseStudies, awards, projects, capabilities, certifications, footer,
+    caseStudies, awards, projects, inProgress, capabilities, certifications,
   } = portfolioData;
 
   const navItems = ui[lang]?.nav || ui.en.nav;
@@ -44,11 +44,11 @@ function renderAll(lang = getLang()) {
   renderImpact(impact, ui, lang);
   renderExperience(experiences, ui, lang);
   renderCaseStudies(caseStudies, ui, lang);
-  renderProjects(projects, ui, lang);
+  renderProjects(projects, inProgress, ui, lang);
   renderSkills(capabilities, certifications, ui, lang);
   renderAwards(awards, ui, lang);
   renderContact(profile, ui, lang);
-  renderFooter(footer.year, ui, lang);
+  renderFooter(profile, lang);
 }
 
 function bootstrap() {

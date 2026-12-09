@@ -5,9 +5,7 @@ import { qs } from '../utils/dom.js';
 
 let clockInterval = null;
 
-export function renderFooter(year, ui, lang) {
-  const uLang = ui[lang] || ui.en;
-
+export function renderFooter(profile, lang) {
   const subEl = qs('#footer-subtext');
   if (subEl) {
     subEl.textContent = lang === 'id'
@@ -15,8 +13,11 @@ export function renderFooter(year, ui, lang) {
       : 'Project Coordination · Polinema';
   }
 
-  const rightEl = qs('#footer-right-text');
-  if (rightEl) rightEl.textContent = `© ${year} · ${uLang.actions.allRights}`;
+  const emailEl = qs('#footer-email');
+  if (emailEl && profile?.email) {
+    emailEl.href = `mailto:${profile.email}`;
+    emailEl.textContent = profile.email;
+  }
 
   const timeEl = qs('#footer-live-time');
   if (!timeEl) return;

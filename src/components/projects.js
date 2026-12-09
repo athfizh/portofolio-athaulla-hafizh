@@ -4,8 +4,31 @@
 import { qs, esc, ARROW } from '../utils/dom.js';
 import { resolveAsset } from '../utils/assets.js';
 
-export function renderProjects(projects, ui, lang) {
+export function renderProjects(projects, inProgress, ui, lang) {
   const uLang = ui[lang] || ui.en;
+
+  const inProgressLabel = qs('#inprogress-label');
+  if (inProgressLabel) {
+    inProgressLabel.textContent = uLang.sections.inProgressWork;
+  }
+
+  const inProgressList = qs('#inprogress-list');
+  if (inProgressList) {
+    inProgressList.innerHTML = (inProgress || []).map((p) => {
+      const data = lang === 'id' ? p.idLang : p.en;
+      const status = p.status[lang] || p.status.en;
+      return `
+      <div class="inprogress-row">
+        <div>
+          <p class="evidence-title">${esc(p.title)} <span class="cert-meta" style="display:inline;">${esc(status)}</span></p>
+          <p class="evidence-desc">${esc(data.description)}</p>
+          <div class="evidence-tags">
+            ${p.tech.map((t) => `<span class="tag-badge">${esc(t)}</span>`).join('')}
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
 
   const labelEl = qs('#projects-label');
   if (labelEl) {

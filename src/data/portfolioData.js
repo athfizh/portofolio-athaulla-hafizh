@@ -20,13 +20,13 @@ export const portfolioData = {
     },
     en: {
       role:         'Project Coordination & Technical Delivery',
-      availability: 'Open for Project Coordinator and PM internship roles',
-      tagline:      'I run delivery for 11 programs a year and build the web modules myself, so I know what it takes to move a project from plan to launch.',
+      availability: 'Open for Project Coordinator and PM internship roles, onsite or hybrid',
+      tagline:      'I coordinate delivery for programs and projects. On the technical side, I build Laravel admin panels, Flutter apps, automated tests, and CI pipelines.',
     },
     id: {
       role:         'Koordinasi Proyek & Delivery Teknis',
-      availability: 'Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek',
-      tagline:      'Saya menjalankan delivery 11 program kerja per tahun sekaligus membangun modul webnya. Jadi saya tahu apa yang dibutuhkan untuk membawa proyek dari rencana sampai benar-benar rilis.',
+      availability: 'Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek, onsite atau hybrid',
+      tagline:      'Saya mengoordinasikan delivery program dan proyek. Di sisi teknis, saya membangun panel admin Laravel, aplikasi Flutter, tes otomatis, dan pipeline CI.',
     },
   },
 
@@ -50,6 +50,7 @@ export const portfolioData = {
         awardsLabel:     'Recognition',
         awardsTitle:     'Awards',
         projectsLabel:   'Technical',
+        inProgressWork:  'In progress',
         projectsTitle:   'Technical Delivery Evidence',
         skillsLabel:     'Toolkit',
         skillsTitle:     'Competencies, Tools & Technical Literacy',
@@ -71,7 +72,7 @@ export const portfolioData = {
         results:         'Results',
         reflection:      'Reflection',
         contactHeading:  'Available for Project Coordinator and PM internship roles.',
-        contactTagline:  'Open to on-site, hybrid, and remote work.',
+        contactTagline:  'Onsite, hybrid, or remote.',
       },
       actions: {
         cv:             'Download CV',
@@ -81,7 +82,6 @@ export const portfolioData = {
         verify:         'Verify',
         viewLive:       'View Live',
         viewCode:       'GitHub',
-        allRights:      'All rights reserved',
         cmdPlaceholder: 'Type a command or search a section',
         noCmdResults:   'No matching commands.',
       },
@@ -105,6 +105,7 @@ export const portfolioData = {
         awardsLabel:     'Penghargaan',
         awardsTitle:     'Prestasi',
         projectsLabel:   'Teknis',
+        inProgressWork:  'Sedang dikerjakan',
         projectsTitle:   'Bukti Delivery Teknis',
         skillsLabel:     'Perangkat',
         skillsTitle:     'Kompetensi, Alat & Literasi Teknis',
@@ -126,7 +127,7 @@ export const portfolioData = {
         results:         'Hasil',
         reflection:      'Refleksi',
         contactHeading:  'Terbuka untuk posisi Project Coordinator dan magang Manajemen Proyek.',
-        contactTagline:  'Terbuka untuk kerja on-site, hybrid, dan remote.',
+        contactTagline:  'Onsite, hybrid, atau remote.',
       },
       actions: {
         cv:             'Unduh CV',
@@ -136,7 +137,6 @@ export const portfolioData = {
         verify:         'Verifikasi',
         viewLive:       'Buka Situs',
         viewCode:       'GitHub',
-        allRights:      'Hak cipta dilindungi',
         cmdPlaceholder: 'Ketik perintah atau cari bagian',
         noCmdResults:   'Perintah tidak ditemukan.',
       },
@@ -147,14 +147,14 @@ export const portfolioData = {
     philosophy: 'Wong Liyo Ngerti Opo.',
     en: {
       bio: [
-        'Most of my time goes into delivery. I decide what goes into scope, track what is actually moving, and keep the documents in order so nothing gets stuck at a signature. I learned this by running the HMTI program cycle as Chairman in 2026/2027, where I set up the process for 11 programs across 5 departments and 60+ members.',
-        'I also build. I wrote modules for the Tulusbesar village system, worked on the front end of MAGANGIN, and helped build SehatSync, which took third place in the Smart City category at INTERKOM 2025. That is why I can read a technical plan and tell whether it will actually ship, instead of just trusting the estimate. Next on my list is the Google Project Management Certificate.',
+        'Most of my time goes into delivery. I decide what goes into scope, track what is actually moving, and keep the documents in order so nothing gets stuck at a signature. I learned this during my 2026/2027 term as HMTI chairman, when I set up the process for 10 programs across 5 departments and 60+ members.',
+        'I also build software, separately from the HMTI work. I wrote modules for the Tulusbesar village system, worked on MAGANGIN, and helped build SehatSync, which took third place in the Smart City category at INTERKOM 2025. That is why I can read a technical plan and judge whether it will ship. On the Flutter track I work with a test suite and a CI pipeline, and the numbers are in the case study below.',
       ],
       philosophyTranslation: 'A Javanese proverb about staying humble and keeping focus.',
       currentFocus: [
-        'Publishing case studies, charters, WBS, and risk registers',
-        'Shipping Kenali Batikmu, an Android batik recognition app',
-        'Planning the Google Project Management Certificate for 2027',
+        'Publishing charters, WBS, risk registers, and quality gates from coordinated programs',
+        'Finishing Kenali Batikmu, an Android batik recognition app',
+        'Preparing the Google Project Management Certificate',
       ],
       education: {
         degree:      'D-IV Informatics Engineering (Applied Bachelor)',
@@ -165,14 +165,14 @@ export const portfolioData = {
     },
     id: {
       bio: [
-        'Sebagian besar waktu saya habis di sisi delivery. Saya menentukan apa yang masuk cakupan, memantau apa yang benar-benar berjalan, dan menjaga dokumen tetap rapi supaya tidak macet di meja tanda tangan. Saya belajar ini saat menjalankan siklus program HMTI sebagai Ketua Umum 2026/2027, di mana saya menyusun proses untuk 11 program di 5 departemen dengan 60+ anggota.',
-        'Saya juga ikut membangun. Saya menulis modul untuk sistem Desa Tulusbesar, mengerjakan front end MAGANGIN, dan membantu membangun SehatSync yang meraih Juara 3 kategori Smart City di INTERKOM 2025. Dari situ saya bisa membaca rencana teknis dan menilai apakah proyeknya benar-benar akan rilis, tanpa langsung percaya pada estimasi. Berikutnya, saya berencana mengambil sertifikasi Google Project Management.',
+        'Sebagian besar waktu saya habis di sisi delivery. Saya menentukan apa yang masuk cakupan, memantau apa yang benar-benar berjalan, dan menjaga dokumen tetap rapi supaya tidak macet di meja tanda tangan. Saya belajar ini selama periode saya sebagai Ketua Umum HMTI 2026/2027, saat saya menyusun proses untuk 10 program di 5 departemen dengan 60+ anggota.',
+        'Saya juga membangun software, terpisah dari kerja HMTI. Saya menulis modul untuk sistem Desa Tulusbesar, mengerjakan MAGANGIN, dan membantu membangun SehatSync yang meraih Juara 3 kategori Smart City di INTERKOM 2025. Dari situ saya bisa membaca rencana teknis dan menilai apakah proyeknya benar-benar akan rilis. Di track Flutter saya bekerja dengan test suite dan pipeline CI, dan angkanya ada di studi kasus di bawah.',
       ],
       philosophyTranslation: 'Pepatah Jawa tentang rendah hati dan menjaga fokus.',
       currentFocus: [
-        'Menerbitkan studi kasus, charter, WBS, dan risk register',
+        'Menerbitkan charter, WBS, risk register, dan quality gate dari program yang dikoordinasikan',
         'Menyelesaikan Kenali Batikmu, aplikasi Android pengenal motif batik',
-        'Merencanakan sertifikasi Google Project Management pada 2027',
+        'Menyiapkan sertifikasi Google Project Management',
       ],
       education: {
         degree:      'D-IV Teknik Informatika (Sarjana Terapan)',
@@ -185,14 +185,14 @@ export const portfolioData = {
 
   impact: {
     en: [
-      { value: '11',   label: 'Programs coordinated' },
-      { value: '3',    label: 'Products shipped' },
+      { value: '5',    label: 'Projects delivered' },
+      { value: '6',    label: 'Certifications' },
       { value: '2',    label: 'Competition awards' },
       { value: '3.86', label: 'GPA / 4.00' },
     ],
     id: [
-      { value: '11',   label: 'Program dikoordinasikan' },
-      { value: '3',    label: 'Produk terkirim' },
+      { value: '5',    label: 'Proyek diselesaikan' },
+      { value: '6',    label: 'Sertifikasi' },
       { value: '2',    label: 'Penghargaan kompetisi' },
       { value: '3,86', label: 'IPK / 4,00' },
     ],
@@ -206,9 +206,9 @@ export const portfolioData = {
         { key: 'plan',     val: 'Agree on the scope, write it down, then lock it' },
         { key: 'meetings', val: 'Same rhythm every week, with minutes' },
         { key: 'status',   val: 'One tracker, updated by whoever owns the item' },
+        { key: 'gate',     val: 'Each stage needs evidence, not a verbal update' },
         { key: 'risk',     val: 'Name the risk and give it an owner' },
         { key: 'handover', val: 'Planned from day one, not the last week' },
-        { key: 'next',     val: 'Google PM Certificate, target 2027' },
       ],
       foot: 'Updated Dec 2026',
     },
@@ -219,9 +219,9 @@ export const portfolioData = {
         { key: 'rencana', val: 'Sepakati cakupan, tulis, lalu kunci' },
         { key: 'rapat',   val: 'Ritme sama tiap minggu, lengkap dengan notulen' },
         { key: 'status',  val: 'Satu tracker, diperbarui oleh pemiliknya' },
+        { key: 'gate',    val: 'Tiap tahap butuh bukti, bukan laporan lisan' },
         { key: 'risiko',  val: 'Sebut risikonya dan tunjuk penanggung jawabnya' },
         { key: 'serah',   val: 'Direncanakan sejak awal, bukan minggu terakhir' },
-        { key: 'berikut', val: 'Sertifikasi Google PM, target 2027' },
       ],
       foot: 'Diperbarui Des 2026',
     },
@@ -234,11 +234,12 @@ export const portfolioData = {
       en: {
         role:         'Chairman',
         organization: 'Student Association of Information Technology (HMTI) - Polinema',
-        description:  'Set up and ran the delivery process for 11 programs across 5 departments, using stage gates, one tracker, a document SOP, and a fixed coordination rhythm.',
+        description:  'Set up and ran the delivery process for 10 programs across 5 departments, using stage gates, one tracker, a document SOP, and a fixed coordination rhythm.',
         highlights: [
-          'Led 5 departments and 60+ active members, covering 11 programs and 30+ agendas.',
+          'Led 5 departments and 60+ active members, covering 10 programs and 30+ agendas.',
           'Built the delivery process: proposal and LPJ stage gates, one monitoring tracker, a document SOP, and a standard retrospective format.',
-          'Finished the proposal stage for all 11 programs. Early-cycle programs are delivered, and evaluation reports are in progress.',
+          'Required evidence at each stage gate, so no program advanced on a verbal update alone.',
+          'Finished the proposal stage for all 10 programs. Early-cycle programs are delivered, and evaluation reports are in progress.',
           'Managed three funding streams: campus DIPA, reserve fund, and self-funded contributions.',
           'Ran a fixed coordination rhythm (three planning meetings and two evaluation sessions) covering scope, schedule, progress, and results.',
           'Coordinated events for 60+ members, class delegates, partner communities WRI and ITDEC, and alumni.',
@@ -247,11 +248,12 @@ export const portfolioData = {
       idLang: {
         role:         'Ketua Umum',
         organization: 'Himpunan Mahasiswa Teknologi Informasi (HMTI) - Polinema',
-        description:  'Menyusun dan menjalankan proses delivery untuk 11 program di 5 departemen, memakai stage gate, satu tracker, SOP dokumen, dan ritme koordinasi yang tetap.',
+        description:  'Menyusun dan menjalankan proses delivery untuk 10 program di 5 departemen, memakai stage gate, satu tracker, SOP dokumen, dan ritme koordinasi yang tetap.',
         highlights: [
-          'Memimpin 5 departemen dan 60+ anggota aktif, mencakup 11 program kerja dan 30+ agenda.',
+          'Memimpin 5 departemen dan 60+ anggota aktif, mencakup 10 program kerja dan 30+ agenda.',
           'Membangun proses delivery: stage gate proposal dan LPJ, satu tracker monitoring, SOP dokumen, dan format retrospektif baku.',
-          'Menyelesaikan tahap proposal untuk seluruh 11 program. Program siklus awal sudah terlaksana, dan laporan pertanggungjawaban masih berjalan.',
+          'Mewajibkan bukti di tiap stage gate, jadi tidak ada program yang lanjut hanya bermodal laporan lisan.',
+          'Menyelesaikan tahap proposal untuk seluruh 10 program. Program siklus awal sudah terlaksana, dan laporan pertanggungjawaban masih berjalan.',
           'Mengelola tiga jalur pendanaan: DIPA kampus, dana abadi, dan swadana.',
           'Menjalankan ritme koordinasi tetap (tiga rapat perencanaan dan dua sesi evaluasi) yang mencakup cakupan, jadwal, progres, dan hasil.',
           'Mengoordinasikan acara untuk 60+ anggota, delegasi kelas, komunitas mitra WRI dan ITDEC, serta demisioner.',
@@ -308,7 +310,7 @@ export const portfolioData = {
         organization: 'Tulusbesar Village Information System (KKN)',
         description:  'Built modules for a village information system during a one-month community service program, working inside a shared team repository.',
         highlights: [
-          'Implemented village data resources in Filament on top of an existing Laravel application.',
+          'Implemented 13 Filament resources and 3 services (DOCX generation, Google Sheets sync, population sync) on an existing Laravel application.',
           'Built map-based location input, Google sign-in, and QR, PDF, and Word document generation.',
           'Containerized the app with Docker so the server build could be repeated.',
           'Contributed to the release now running at tulusbesar.com.',
@@ -319,7 +321,7 @@ export const portfolioData = {
         organization: 'Sistem Informasi Desa Tulusbesar (KKN)',
         description:  'Membangun modul sistem informasi desa selama program pengabdian satu bulan, bekerja di dalam repositori tim.',
         highlights: [
-          'Membangun resource data desa di Filament pada aplikasi Laravel yang sudah ada.',
+          'Membangun 13 resource Filament dan 3 service (generasi DOCX, sinkronisasi Google Sheets, sinkronisasi penduduk) pada aplikasi Laravel yang sudah ada.',
           'Membuat input lokasi berbasis peta, login Google, serta pembuatan dokumen QR, PDF, dan Word.',
           'Mengemas aplikasi dengan Docker agar build di server bisa diulang.',
           'Berkontribusi pada rilis yang kini berjalan di tulusbesar.com.',
@@ -332,21 +334,21 @@ export const portfolioData = {
       category: { en: 'Cross-team Delivery', id: 'Delivery Lintas Tim' },
       period: { en: 'Jun 2026', id: 'Jun 2026' },
       en: {
-        role:         'Front-End Developer',
+        role:         'Full-Stack Developer',
         organization: 'MAGANGIN Internship Platform',
-        description:  'Built the front end of a student internship platform and kept the integration work in step with the back-end team.',
+        description:  'Built the interface for a student internship platform and kept the integration work in step with the back-end team.',
         highlights: [
-          'Built the interface for Polinema IT students to apply to partner companies.',
-          'Coordinated API integration dependencies with the Laravel and Filament back end.',
+          'Built the interface across student pages and the lecturer, coordinator, and mentor panels with Blade, Tailwind CSS, and Filament.',
+          'Aligned API contracts and data fields with the Laravel back end, reducing integration rework.',
         ],
       },
       idLang: {
-        role:         'Pengembang Front-End',
+        role:         'Pengembang Full-Stack',
         organization: 'Platform Magang MAGANGIN',
-        description:  'Membangun front end platform magang mahasiswa dan menjaga pekerjaan integrasi tetap sejalan dengan tim back-end.',
+        description:  'Membangun antarmuka platform magang mahasiswa dan menjaga pekerjaan integrasi tetap sejalan dengan tim back-end.',
         highlights: [
-          'Membangun antarmuka bagi mahasiswa TI Polinema untuk melamar ke perusahaan mitra.',
-          'Mengoordinasikan dependensi integrasi API dengan back-end Laravel dan Filament.',
+          'Membangun antarmuka pada halaman mahasiswa serta panel dosen, koordinator, dan mentor memakai Blade, Tailwind CSS, dan Filament.',
+          'Menyelaraskan kontrak API dan field data dengan back end Laravel, sehingga rework integrasi berkurang.',
         ],
       },
       images: [],
@@ -397,12 +399,13 @@ export const portfolioData = {
       link:   '',
       en: {
         title:   'Building a Delivery Process from Scratch',
-        context: 'Eleven programs a year, five departments, 60+ members, and no single place to check status. Proposals, letters, certificates, and evaluation reports moved through separate chats and folders, so "where is this" needed three people to answer.',
-        scope:   '11 programs, 5 departments, 30+ agendas, one annual term.',
+        context: 'Ten programs in one term, five departments, 60+ members, and no single place to check status. Proposals, letters, certificates, and evaluation reports moved through separate chats and folders, so "where is this" needed three people to answer.',
+        scope:   '10 programs, 5 departments, 30+ agendas, one term.',
         approach: [
           'Set the approval stages: proposal, execution, then evaluation (LPJ).',
           'Built one tracker for the status of every program and every document.',
           'Wrote a document SOP for proposals, letters, certificates, and archiving.',
+          'Required evidence at each gate, so no program advanced on a verbal update.',
           'Fixed the coordination rhythm: three planning meetings for scope and schedule, two sessions for progress and evaluation.',
           'Standardized the evaluation format: task, constraint, current fix, and future fix.',
         ],
@@ -412,18 +415,20 @@ export const portfolioData = {
           'Schedule slippage when departments move at different speeds.',
         ],
         results: [
-          'Proposal stage completed for all 11 programs.',
+          'Proposal stage completed for all 10 programs.',
           'Early-cycle programs are delivered. Evaluation reports are still in progress.',
           'Status visible in one tracker instead of separate chats.',
-        ],      },
+        ],
+      },
       idLang: {
         title:   'Membangun Proses Delivery dari Nol',
-        context: 'Sebelas program per tahun, lima departemen, 60+ anggota, dan tidak ada satu tempat untuk mengecek status. Proposal, surat, sertifikat, dan laporan evaluasi berpindah lewat chat dan folder terpisah, sehingga pertanyaan "ini sudah sampai mana" butuh tiga orang untuk dijawab.',
-        scope:   '11 program, 5 departemen, 30+ agenda, satu periode kepengurusan.',
+        context: 'Sepuluh program dalam satu periode, lima departemen, 60+ anggota, dan tidak ada satu tempat untuk mengecek status. Proposal, surat, sertifikat, dan laporan evaluasi berpindah lewat chat dan folder terpisah, sehingga pertanyaan "ini sudah sampai mana" butuh tiga orang untuk dijawab.',
+        scope:   '10 program, 5 departemen, 30+ agenda, satu periode kepengurusan.',
         approach: [
           'Menetapkan tahap persetujuan: proposal, eksekusi, lalu evaluasi (LPJ).',
           'Membuat satu tracker untuk memantau status tiap program dan tiap dokumen.',
           'Menyusun SOP dokumen untuk proposal, surat, sertifikat, dan pengarsipan.',
+          'Mewajibkan bukti di tiap gate, jadi tidak ada program yang lanjut hanya bermodal laporan lisan.',
           'Menetapkan ritme koordinasi tetap: Rakor 1-3 untuk cakupan dan jadwal, Sharing 1-2 untuk progres dan evaluasi.',
           'Membakukan format evaluasi: uraian tugas, kendala, solusi saat ini, dan solusi ke depan.',
         ],
@@ -433,10 +438,11 @@ export const portfolioData = {
           'Jadwal bergeser saat departemen bergerak dengan kecepatan berbeda.',
         ],
         results: [
-          'Tahap proposal selesai untuk seluruh 11 program.',
+          'Tahap proposal selesai untuk seluruh 10 program.',
           'Program siklus awal sudah terlaksana. Laporan evaluasi masih berjalan.',
           'Status terlihat di satu tracker, bukan di chat terpisah.',
-        ],      },
+        ],
+      },
     },
     {
       id: 'cs-2',
@@ -489,7 +495,7 @@ export const portfolioData = {
     {
       slug: 'sehatsync',
       period: { en: 'Dec 2025', id: 'Des 2025' },
-      role:   { en: 'Co-Developer & Project Researcher', id: 'Co-Developer & Peneliti Proyek' },
+      role:   { en: 'Project Researcher', id: 'Peneliti Proyek' },
       focus:  ['Deadline delivery', 'Risk & compliance', 'Solution presentation'],
       link:   '',
       en: {
@@ -509,7 +515,8 @@ export const portfolioData = {
         ],
         results: [
           '3rd Place, Smart City category, INTERKOM 2025.',
-        ],      },
+        ],
+      },
       idLang: {
         title:   'SehatSync: Integrasi Rujukan Kesehatan',
         context: 'Rujukan antara faskes tingkat pertama dan rumah sakit di Kabupaten Malang tertunda karena berkas masih manual. Ketentuan lomba meminta solusi Smart City dengan tenggat tetap.',
@@ -527,44 +534,97 @@ export const portfolioData = {
         ],
         results: [
           'Juara 3 kategori Smart City, INTERKOM 2025.',
-        ],      },
+        ],
+      },
+    },
+    {
+      id: 'cs-4',
+      slug: 'quality-gate',
+      period: { en: 'Aug 2026 to Dec 2026', id: 'Agu 2026 - Des 2026' },
+      role:   { en: 'Quality gate owner (Flutter track)', id: 'Pemilik quality gate (track Flutter)' },
+      focus:  ['Acceptance criteria', 'Automated tests', 'CI pipeline', 'Release reporting'],
+      link:   '',
+      en: {
+        title:   'A Quality Gate for the Flutter Track',
+        context: 'A 16-week Flutter track produced a working app but no reliable way to prove it still worked after each change. Reviews caught style issues, but nothing caught a broken login flow before it reached the demo.',
+        scope:   'Test strategy for the Campus Notify app: unit, widget, and integration tests, plus a CI gate on 8 weekly projects.',
+        approach: [
+          'Wrote acceptance criteria as observable results, not adjectives: an empty note title must be rejected with a message.',
+          'Replaced network and database dependencies with fake repositories so tests run in two seconds and never touch production data.',
+          'Covered three levels: unit tests for validation and pagination, widget tests for form state, one integration test from login to a saved note.',
+          'Put the gate in CI: analyze, format check, and test must pass before a merge. The release week builds APK and AAB artifacts.',
+          'Reported coverage and gaps together, so a green run never implied the app was complete.',
+        ],
+        risks: [
+          'Coverage treated as a target, which invites tests without assertions.',
+          'Tests coupled to UI text, which break on every copy change.',
+          'A flaky integration test that gets ignored instead of fixed.',
+        ],
+        results: [
+          '65 automated tests passing with 67.52% coverage.',
+          'CI green across 8 weekly projects, with APK and AAB artifacts on the release week.',
+          'Regressions now fail the pipeline instead of reaching the demo.',
+        ],
+      },
+      idLang: {
+        title:   'Quality Gate untuk Track Flutter',
+        context: 'Track Flutter 16 minggu menghasilkan aplikasi yang jalan, tetapi belum ada cara yang bisa diandalkan untuk membuktikan aplikasinya masih jalan setelah tiap perubahan. Review menangkap masalah gaya, tetapi tidak ada yang menangkap alur login rusak sebelum demo.',
+        scope:   'Strategi tes untuk aplikasi Campus Notify: unit, widget, dan integration test, plus gate CI di 8 proyek mingguan.',
+        approach: [
+          'Menulis kriteria penerimaan sebagai hasil yang bisa diamati, bukan kata sifat: judul catatan kosong harus ditolak dengan pesan.',
+          'Mengganti dependensi jaringan dan database dengan fake repository supaya tes berjalan dalam dua detik dan tidak menyentuh data produksi.',
+          'Mencakup tiga level: unit test untuk validasi dan paginasi, widget test untuk state form, satu integration test dari login sampai catatan tersimpan.',
+          'Memasang gate di CI: analyze, cek format, dan test wajib lulus sebelum merge. Minggu rilis membangun artefak APK dan AAB.',
+          'Melaporkan cakupan bersama celahnya, jadi hasil hijau tidak pernah berarti aplikasinya sudah lengkap.',
+        ],
+        risks: [
+          'Cakupan dijadikan target, yang mendorong tes tanpa asersi.',
+          'Tes terikat ke teks UI, sehingga rusak setiap kali copy berubah.',
+          'Integration test yang flaky lalu diabaikan, bukan diperbaiki.',
+        ],
+        results: [
+          '65 tes otomatis lulus dengan cakupan 67,52%.',
+          'CI hijau di 8 proyek mingguan, dengan artefak APK dan AAB pada minggu rilis.',
+          'Regresi sekarang menggagalkan pipeline, bukan sampai ke demo.',
+        ],
+      },
     },
   ],
 
   projects: [
     {
       id:     '01',
-      title:  'Kenali Batikmu',
-      year:   'On Going',
-      status: { en: 'In Development', id: 'Sedang Dikembangkan' },
-      github: '',
-      live:   '',
-      tech:   ['Flutter', 'TensorFlow Lite', 'Dart', 'Android'],
-      en: {
-        subtitle:    'Batik motif recognition, Android',
-        description: 'Android app that identifies Indonesian batik motifs with on-device image classification.',
-      },
-      idLang: {
-        subtitle:    'Pengenalan motif batik, Android',
-        description: 'Aplikasi Android yang mengenali motif batik Indonesia dengan klasifikasi gambar on-device.',
-      },
-      images: [],
-    },
-    {
-      id:     '02',
       title:  'Tulusbesar Village Information System',
       year:   'Aug 2026',
-      status: { en: 'Completed', id: 'Selesai' },
+      status: { en: 'Live', id: 'Live' },
       github: 'https://github.com/athfizh/KKN-TulusBesar',
       live:   'https://tulusbesar.com/',
       tech:   ['Laravel', 'Filament', 'MySQL', 'Docker'],
       en: {
         subtitle:    'Village information system, KKN',
-        description: 'Full-stack village system with map input, Google sign-in, and QR, PDF, and Word generation.',
+        description: 'Village system with 13 Filament resources, 3 services, map input, Google sign-in, and QR, PDF, and Word generation. Running at tulusbesar.com.',
       },
       idLang: {
         subtitle:    'Sistem informasi desa, KKN',
-        description: 'Sistem desa full-stack dengan input peta, login Google, serta pembuatan QR, PDF, dan Word.',
+        description: 'Sistem desa dengan 13 resource Filament, 3 service, input peta, login Google, serta pembuatan QR, PDF, dan Word. Berjalan di tulusbesar.com.',
+      },
+      images: [],
+    },
+    {
+      id:     '02',
+      title:  'Campus Notify (16-week Flutter track)',
+      year:   'Aug 2026 to Dec 2026',
+      status: { en: 'Completed', id: 'Selesai' },
+      github: 'https://github.com/athfizh/244107020030-mobile-course',
+      live:   '',
+      tech:   ['Flutter', 'Riverpod', 'SQLite', 'Firebase', 'GitHub Actions'],
+      en: {
+        subtitle:    'Mobile delivery with a measurable quality gate',
+        description: 'Clean Architecture, offline-first SQLite, FCM, and Gemini SSE, with a test suite and a CI gate that runs analyze, format, and test across 8 projects.',
+      },
+      idLang: {
+        subtitle:    'Delivery mobile dengan quality gate yang terukur',
+        description: 'Clean Architecture, SQLite offline-first, FCM, dan Gemini SSE, dengan test suite dan gate CI yang menjalankan analyze, format, dan test di 8 proyek.',
       },
       images: [],
     },
@@ -575,32 +635,50 @@ export const portfolioData = {
       status: { en: 'Completed', id: 'Selesai' },
       github: 'https://github.com/athfizh/magangin',
       live:   '',
-      tech:   ['Tailwind CSS', 'JavaScript', 'Vite', 'Laravel', 'Filament'],
+      tech:   ['Laravel', 'Filament', 'Blade', 'Tailwind CSS', 'Vite'],
       en: {
-        subtitle:    'Student internship platform, front end',
-        description: 'Front-end interface for Polinema IT students to apply to partner companies.',
+        subtitle:    'Student internship platform, full-stack panels',
+        description: 'Interface across student pages and the lecturer, coordinator, and mentor panels for Polinema IT internship applications, aligned with the Laravel back end.',
       },
       idLang: {
-        subtitle:    'Platform magang mahasiswa, front end',
-        description: 'Antarmuka front-end bagi mahasiswa TI Polinema untuk melamar ke perusahaan mitra.',
+        subtitle:    'Platform magang mahasiswa, panel full-stack',
+        description: 'Antarmuka pada halaman mahasiswa serta panel dosen, koordinator, dan mentor untuk pengajuan magang TI Polinema, selaras dengan back end Laravel.',
       },
       images: [],
     },
     {
       id:     '04',
+      title:  'KedaiKopi POS & Inventory',
+      year:   'Dec 2025 to Present',
+      status: { en: 'Completed', id: 'Selesai' },
+      github: 'https://github.com/athfizh/KedaiKopiApp-CakBudibud',
+      live:   '',
+      tech:   ['Java 17', 'PostgreSQL', 'HikariCP', 'JFreeChart', 'Apache POI'],
+      en: {
+        subtitle:    'Desktop POS and inventory, single-owner build',
+        description: 'Point-of-sale system with role-based access, automatic stock updates, 58mm receipt printing, Excel export, and chart analytics.',
+      },
+      idLang: {
+        subtitle:    'POS dan inventori desktop, dikerjakan sendiri',
+        description: 'Sistem kasir dengan akses berbasis peran, pembaruan stok otomatis, cetak struk 58mm, ekspor Excel, dan analitik chart.',
+      },
+      images: [],
+    },
+    {
+      id:     '05',
       title:  'NCS Lab Website',
       year:   'Dec 2025',
       status: { en: 'Completed', id: 'Selesai' },
-      github: '',
+      github: 'https://github.com/athfizh/PBL-Lab-NCS',
       live:   '',
-      tech:   ['HTML5', 'CSS', 'JavaScript'],
+      tech:   ['PHP', 'PostgreSQL', 'Bootstrap'],
       en: {
         subtitle:    'Laboratory website, Project-Based Learning',
-        description: 'Website for the Network and Cyber Security Lab, built to share research and teaching material.',
+        description: 'Website for the Network and Cyber Security Lab, built to share research and teaching material as part of a semester project.',
       },
       idLang: {
         subtitle:    'Website laboratorium, Pembelajaran Berbasis Proyek',
-        description: 'Website Laboratorium Network and Cyber Security untuk berbagi riset dan materi ajar.',
+        description: 'Website Laboratorium Network and Cyber Security untuk berbagi riset dan materi ajar sebagai bagian dari proyek semester.',
       },
       images: [
         {
@@ -614,6 +692,19 @@ export const portfolioData = {
     },
   ],
 
+  inProgress: [
+    {
+      title:  'Kenali Batikmu',
+      status: { en: 'In development', id: 'Sedang dikembangkan' },
+      tech:   ['Flutter', 'TensorFlow Lite', 'Dart', 'Android'],
+      en: {
+        description: 'Android app for on-device batik motif recognition, built with Flutter and TensorFlow Lite.',
+      },
+      idLang: {
+        description: 'Aplikasi Android untuk pengenalan motif batik on-device, dibangun dengan Flutter dan TensorFlow Lite.',
+      },
+    },
+  ],
   capabilities: [
     {
       key:   'pm',
@@ -621,7 +712,8 @@ export const portfolioData = {
       items: [
         'Project Planning', 'Scope Management', 'Stakeholder Management',
         'Risk & Issue Tracking', 'Document Control (SOP)', 'Meeting Facilitation',
-        'Status Reporting', 'Retrospective', 'Requirements Gathering', 'Team Leadership',
+        'Status Reporting', 'Quality Gates & Acceptance', 'Test & Release Coordination',
+        'Requirements Gathering', 'Team Leadership',
       ],
     },
     {
@@ -636,8 +728,9 @@ export const portfolioData = {
       key:   'technical',
       area:  { en: 'Technical Literacy', id: 'Literasi Teknis' },
       items: [
-        'Laravel', 'PHP', 'Filament', 'MySQL', 'Tailwind CSS', 'Vite',
-        'Docker', 'Git', 'Flutter', 'TensorFlow Lite', 'Python',
+        'Laravel', 'PHP', 'Filament', 'MySQL', 'PostgreSQL', 'Java',
+        'Flutter', 'Dart', 'Python', 'Tailwind CSS', 'Vite',
+        'TensorFlow Lite', 'OpenCV', 'Firebase', 'Docker Compose', 'GitHub Actions', 'Git',
       ],
     },
   ],
@@ -694,7 +787,7 @@ export const portfolioData = {
     {
       title:        'Google Project Management Certificate',
       issuer:       'Google',
-      year:         'Target 2027',
+      year:         'Planned',
       status:       'planned',
       credentialId: '',
       verify:       '',
@@ -753,7 +846,4 @@ export const portfolioData = {
     { name: { en: 'English', id: 'Bahasa Inggris' },     level: { en: 'Professional working proficiency', id: 'Kemampuan kerja profesional' } },
   ],
 
-  footer: {
-    year: 2026,
-  },
 };
