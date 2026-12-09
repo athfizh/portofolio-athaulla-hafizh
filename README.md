@@ -30,6 +30,7 @@ npm run preview  # preview the build
 ```text
 portofolio-athaulla-hafizh/
 ├── index.html                 # Section shells, meta, JSON-LD
+├── og-image.html              # Source for the 1200x630 social card
 ├── vite.config.js             # GitHub Pages base path
 ├── tailwind.config.js
 ├── public/

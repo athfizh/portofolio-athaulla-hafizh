@@ -1,0 +1,151 @@
+<!doctype html>
+<!--
+  Source for public/og-image.jpg, the link preview card. Not part of the Vite build.
+
+  Regenerate after editing (needs network for the Google fonts):
+    & "$env:ProgramFiles (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new `
+      --hide-scrollbars --force-device-scale-factor=2 --window-size=1200,630 `
+      --virtual-time-budget=9000 --screenshot="$env:TEMP\og.png" `
+      "file:///C:/laragon/www/portofolio-athaulla-hafizh/og-image.html"
+    ffmpeg -y -i "$env:TEMP\og.png" -vf "scale=1200:630:flags=lanczos" -q:v 3 public/og-image.jpg
+
+  The 2x capture keeps the type sharp once WhatsApp or LinkedIn re-encodes it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    --paper: #F6F4EF;
+    --ink: #14140F;
+    --ink-2: #3A3831;
+    --muted: #6F6A60;
+    --rule: #DCD6C8;
+    --accent: #A6431F;
+    --accent-ink: #7C3015;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 1200px; height: 630px;
+    background: var(--paper); color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .canvas { position: relative; width: 1200px; height: 630px; display: flex; }
+
+  .copy {
+    width: 762px; height: 630px;
+    padding: 54px 54px 44px 64px;
+    display: flex; flex-direction: column;
+  }
+  .kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); display: flex; align-items: center; gap: 9px;
+  }
+  .kicker .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+
+  .name {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600; font-size: 74px; line-height: 1;
+    letter-spacing: -0.043em; margin-top: 18px;
+  }
+  .role {
+    font-size: 21px; line-height: 1.32; color: var(--ink-2);
+    margin-top: 14px; letter-spacing: -0.004em;
+  }
+  .lede {
+    font-size: 14.5px; line-height: 1.58; color: var(--muted);
+    margin-top: 15px; max-width: 62ch;
+  }
+
+  .rule { height: 1px; background: var(--rule); }
+  .rule-top { margin: 26px 0 22px; }
+
+  .stats { display: flex; gap: 56px; }
+  .stat .num {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 600; font-size: 54px; line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); margin-top: 9px;
+  }
+
+  .credits {
+    display: flex; align-items: center; gap: 10px; margin-top: 26px;
+    font-size: 14px; color: var(--ink-2);
+  }
+  .credits .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); padding: 3px 7px; border: 1px solid var(--rule); border-radius: 3px;
+  }
+
+  .spacer { flex: 1; min-height: 24px; }
+
+  .status {
+    display: flex; align-items: center; gap: 9px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+  }
+  .status .live { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .status b { color: var(--accent-ink); font-weight: 500; }
+
+  .foot {
+    display: flex; align-items: center; gap: 11px;
+    font-size: 13px; color: var(--muted); margin-top: 11px;
+  }
+  .foot strong { font-weight: 500; color: var(--ink-2); }
+  .foot .sep { width: 3px; height: 3px; border-radius: 50%; background: #C6BFB0; }
+
+  .photo {
+    position: relative; width: 438px; height: 630px;
+    padding: 46px 40px 46px 22px;
+  }
+  .frame {
+    position: relative; width: 100%; height: 100%;
+    border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+    background: #EFEAE0;
+    box-shadow: 0 18px 44px -28px rgba(20,20,15,0.45);
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; display: block; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="copy">
+    <div class="kicker"><span class="dot"></span><span>Politeknik Negeri Malang</span></div>
+    <h1 class="name">Athaulla Hafizh</h1>
+    <p class="role">Project Coordination &amp; Technical Delivery</p>
+    <p class="lede">Sets the stage gates, tracker, and document SOP for 10 programs at HMTI Polinema, and builds the Laravel and Flutter modules inside them.</p>
+
+    <div class="rule rule-top"></div>
+    <div class="stats">
+      <div class="stat"><div class="num">60+</div><div class="lbl">Members</div></div>
+      <div class="stat"><div class="num">5</div><div class="lbl">Departments</div></div>
+      <div class="stat"><div class="num">10</div><div class="lbl">Programs</div></div>
+      <div class="stat"><div class="num">3.86</div><div class="lbl">GPA / 4.00</div></div>
+    </div>
+
+    <div class="credits"><span class="tag">Award</span><span>3rd Place, Smart City, INTERKOM 2025</span></div>
+
+    <div class="spacer"></div>
+
+    <div class="status"><span class="live"></span><b>Open</b><span>Project Coordinator &amp; PM internship roles</span></div>
+    <div class="foot">
+      <strong>Chairman, HMTI Polinema 2026/2027</strong>
+      <span class="sep"></span><span>athaullahafizh@gmail.com</span>
+      <span class="sep"></span><span>athfizh.github.io</span>
+    </div>
+  </div>
+  <div class="photo"><div class="frame"><img src="src/assets/profile.jpg" alt="Athaulla Hafizh"></div></div>
+</div>
+</body>
+</html>
