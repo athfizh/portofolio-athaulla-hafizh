@@ -35,7 +35,7 @@ portofolio-athaulla-hafizh/
 ├── tailwind.config.js
 ├── public/
 │   ├── favicon.svg
-│   └── og-image.jpg           # 1200x630 social card
+│   └── og-card.jpg            # 1200x630 social card
 └── src/
     ├── style.css              # Tokens, layout, components, print, reduced motion
     ├── main.js                # Orchestrator: render + init controllers

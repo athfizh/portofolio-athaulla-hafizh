@@ -1,15 +1,17 @@
 <!doctype html>
 <!--
-  Source for public/og-image.jpg, the link preview card. Not part of the Vite build.
+  Source for public/og-card.jpg, the link preview card. Not part of the Vite build.
 
   Regenerate after editing (needs network for the Google fonts):
     & "$env:ProgramFiles (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new `
       --hide-scrollbars --force-device-scale-factor=2 --window-size=1200,630 `
       --virtual-time-budget=9000 --screenshot="$env:TEMP\og.png" `
       "file:///C:/laragon/www/portofolio-athaulla-hafizh/og-image.html"
-    ffmpeg -y -i "$env:TEMP\og.png" -vf "scale=1200:630:flags=lanczos" -q:v 3 public/og-image.jpg
+    ffmpeg -y -i "$env:TEMP\og.png" -vf "scale=1200:630:flags=lanczos" -q:v 3 public/og-card.jpg
 
   The 2x capture keeps the type sharp once WhatsApp or LinkedIn re-encodes it.
+  Keep the og:image URL free of query strings: WhatsApp's crawler drops the
+  preview when the image URL carries one. Bump the filename instead.
 -->
 <html lang="en">
 <head>
