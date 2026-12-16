@@ -160,4 +160,46 @@ describe('Portfolio React Application', () => {
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(cvDialog).not.toHaveClass('open');
   });
+
+  it('filters Case Studies and Projects by category with accessible pressed state', () => {
+    render(<App />);
+
+    // Case Studies filter
+    const caseFilterGroup = screen.getByRole('group', { name: 'Filter case studies by track' });
+    const coordBtn = within(caseFilterGroup).getByRole('button', { name: /coordination/i });
+    const engBtn = within(caseFilterGroup).getByRole('button', { name: /engineering/i });
+    const allCasesBtn = within(caseFilterGroup).getByRole('button', { name: /all/i });
+
+    expect(allCasesBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(document.querySelectorAll('#case-list .case-card')).toHaveLength(5);
+
+    fireEvent.click(coordBtn);
+    expect(coordBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(allCasesBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(document.querySelectorAll('#case-list .case-card')).toHaveLength(2);
+
+    fireEvent.click(engBtn);
+    expect(document.querySelectorAll('#case-list .case-card')).toHaveLength(3);
+
+    fireEvent.click(allCasesBtn);
+    expect(document.querySelectorAll('#case-list .case-card')).toHaveLength(5);
+
+    // Projects filter
+    const projFilterGroup = screen.getByRole('group', { name: 'Filter projects by platform' });
+    const webBtn = within(projFilterGroup).getByRole('button', { name: /web/i });
+    const mobileBtn = within(projFilterGroup).getByRole('button', { name: /mobile/i });
+    const desktopBtn = within(projFilterGroup).getByRole('button', { name: /desktop/i });
+
+    expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(6);
+
+    fireEvent.click(webBtn);
+    expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(3);
+
+    fireEvent.click(mobileBtn);
+    expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(2);
+
+    fireEvent.click(desktopBtn);
+    expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(1);
+    expect(screen.getByText('KedaiKopi POS & Inventory')).toBeInTheDocument();
+  });
 });

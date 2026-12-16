@@ -78,6 +78,17 @@ export const portfolioData: PortfolioData = {
         { label: 'Recognition', href: '#awards' },
         { label: 'Contact', href: '#contact' },
       ],
+      filters: {
+        caseLabel: 'Filter case studies by track',
+        projectLabel: 'Filter projects by platform',
+        all: 'All',
+        coordination: 'Coordination',
+        engineering: 'Engineering',
+        web: 'Web',
+        mobile: 'Mobile',
+        desktop: 'Desktop',
+        empty: 'No items in this category yet.',
+      },
       sections: {
         impactLabel: 'Impact',
         impactTitle: 'Scale I work at',
@@ -135,6 +146,17 @@ export const portfolioData: PortfolioData = {
         { label: 'Penghargaan', href: '#awards' },
         { label: 'Kontak', href: '#contact' },
       ],
+      filters: {
+        caseLabel: 'Filter studi kasus berdasarkan fokus',
+        projectLabel: 'Filter proyek berdasarkan platform',
+        all: 'Semua',
+        coordination: 'Koordinasi',
+        engineering: 'Rekayasa Teknis',
+        web: 'Web',
+        mobile: 'Mobile',
+        desktop: 'Desktop',
+        empty: 'Belum ada item pada kategori ini.',
+      },
       sections: {
         impactLabel: 'Ringkasan',
         impactTitle: 'Capaian utama',
@@ -356,19 +378,19 @@ export const portfolioData: PortfolioData = {
       en: {
         role: 'Full-Stack Developer',
         organization: 'MAGANGIN Internship Platform',
-        description: 'Built full-stack modules for a student internship platform and kept schema integration aligned inside a shared team repository.',
+        description: 'Built full-stack Filament admin modules, Eloquent model relations, and Blade interfaces inside a shared Laravel team repository.',
         highlights: [
-          'Built CRUD modules and admin, lecturer, coordinator, and mentor panels with Filament, Blade, and Tailwind CSS.',
-          'Aligned Eloquent model relations (HasManyThrough) and data fields with the Laravel back end, reducing integration rework.',
+          'Built CRUD resources for lecturers, mentors, internships/vacancies, and logbook access controls in Filament and Blade.',
+          'Updated Eloquent relationships (HasManyThrough on Mitra) and role constraints across the Laravel back end.',
         ],
       },
       idLang: {
         role: 'Pengembang Full-Stack',
         organization: 'Platform Magang MAGANGIN',
-        description: 'Membangun modul full-stack platform magang mahasiswa serta menjaga integrasi skema tetap sejalan di repositori tim.',
+        description: 'Membangun modul full-stack admin Filament, relasi model Eloquent, dan antarmuka Blade di repositori tim Laravel.',
         highlights: [
-          'Membangun modul CRUD serta panel admin, dosen, koordinator, dan mentor memakai Filament, Blade, dan Tailwind CSS.',
-          'Menyelaraskan relasi model Eloquent (HasManyThrough) dan field data dengan back end Laravel, sehingga rework integrasi berkurang.',
+          'Membangun CRUD resource untuk dosen, mentor, lowongan magang, dan pembatasan akses logbook di Filament dan Blade.',
+          'Memperbaiki relasi Eloquent (HasManyThrough pada model Mitra) serta aturan peran pada back end Laravel.',
         ],
       },
       images: [],
@@ -446,6 +468,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'cs-1',
       slug: 'delivery-process',
+      category: 'coordination',
       period: { en: 'Feb 2026 to Present', id: 'Feb 2026 - Sekarang' },
       role: { en: 'Chairman (program owner)', id: 'Ketua Umum (penanggung jawab program)' },
       focus: ['Process design', 'Stage gates', 'Document control', 'Status reporting'],
@@ -508,6 +531,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'cs-5',
       slug: 'portfolio-react-architecture',
+      category: 'engineering',
       period: { en: 'Dec 2026', id: 'Des 2026' },
       role: { en: 'Frontend & Full-Stack Engineer', id: 'Pengembang Frontend & Full-Stack' },
       focus: ['React 18 & TypeScript', 'Vite CSP (SHA-256)', 'Vitest & ESLint CI', 'HD WebP Pipeline'],
@@ -568,6 +592,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'cs-4',
       slug: 'quality-gate',
+      category: 'engineering',
       period: { en: 'Aug 2026 to Dec 2026', id: 'Agu 2026 - Des 2026' },
       role: { en: 'Quality gate owner (Flutter track)', id: 'Penanggung jawab quality gate (track Flutter)' },
       focus: ['Acceptance criteria', 'Automated tests', 'CI pipeline', 'Release reporting'],
@@ -628,6 +653,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'cs-2',
       slug: 'tulusbesar-village-system',
+      category: 'engineering',
       period: { en: 'Aug 2026', id: 'Agu 2026' },
       role: { en: 'Full-Stack Developer', id: 'Pengembang Full-Stack' },
       focus: ['Laravel & Filament', 'Map input', 'Document generation', 'Docker'],
@@ -686,6 +712,7 @@ export const portfolioData: PortfolioData = {
     {
       id: 'cs-3',
       slug: 'sehatsync',
+      category: 'coordination',
       period: { en: 'Dec 2025', id: 'Des 2025' },
       role: { en: 'Project Researcher', id: 'Peneliti Proyek' },
       focus: ['Deadline delivery', 'Risk & compliance', 'Solution presentation'],
@@ -746,6 +773,7 @@ export const portfolioData: PortfolioData = {
     {
       id: '01',
       title: 'Kenali Batikmu',
+      category: 'mobile',
       year: 'Dec 2026',
       status: { en: 'Completed', id: 'Selesai' },
       github: 'https://github.com/Kenali-Batikmu/Kenali-Batikmu-Mobile',
@@ -772,6 +800,7 @@ export const portfolioData: PortfolioData = {
     {
       id: '02',
       title: 'Campus Notify (16-week Flutter track)',
+      category: 'mobile',
       year: 'Aug 2026 to Dec 2026',
       status: { en: 'Completed', id: 'Selesai' },
       github: 'https://github.com/athfizh/244107020030-mobile-course',
@@ -790,6 +819,7 @@ export const portfolioData: PortfolioData = {
     {
       id: '03',
       title: 'Tulusbesar Village Information System',
+      category: 'web',
       year: 'Aug 2026',
       status: { en: 'Live', id: 'Live' },
       github: 'https://github.com/athfizh/KKN-TulusBesar',
@@ -816,24 +846,26 @@ export const portfolioData: PortfolioData = {
     {
       id: '04',
       title: 'MAGANGIN',
+      category: 'web',
       year: 'Jun 2026',
       status: { en: 'Completed', id: 'Selesai' },
       github: 'https://github.com/athfizh/magangin',
       live: '',
       tech: ['Laravel', 'Filament', 'Blade', 'Tailwind CSS', 'Vite'],
       en: {
-        subtitle: 'Student internship platform, full-stack panels',
-        description: 'CRUD modules and panels for admin, lecturer, coordinator, and mentor roles in Polinema JTI internship applications, aligned with the Laravel back end.',
+        subtitle: 'Student internship platform, full-stack modules',
+        description: 'Filament CRUD resources (lecturers, mentors, vacancies, logbooks), Mitra HasManyThrough model relations, and Blade interfaces for Polinema JTI internship workflows.',
       },
       idLang: {
-        subtitle: 'Platform magang mahasiswa, panel full-stack',
-        description: 'Modul CRUD serta panel admin, dosen, koordinator, dan mentor untuk pengajuan magang JTI Polinema, selaras dengan back end Laravel.',
+        subtitle: 'Platform magang mahasiswa, modul full-stack',
+        description: 'CRUD resource Filament (dosen, mentor, lowongan, logbook), relasi model HasManyThrough Mitra, serta antarmuka Blade untuk alur magang JTI Polinema.',
       },
       images: [],
     },
     {
       id: '05',
       title: 'KedaiKopi POS & Inventory',
+      category: 'desktop',
       year: 'Dec 2025',
       status: { en: 'Completed', id: 'Selesai' },
       github: 'https://github.com/athfizh/KedaiKopiApp-CakBudibud',
@@ -852,6 +884,7 @@ export const portfolioData: PortfolioData = {
     {
       id: '06',
       title: 'NCS Lab Website',
+      category: 'web',
       year: 'Dec 2025',
       status: { en: 'Completed', id: 'Selesai' },
       github: 'https://github.com/athfizh/PBL-Lab-NCS',

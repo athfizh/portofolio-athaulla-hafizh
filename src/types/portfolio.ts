@@ -39,8 +39,22 @@ export interface Profile {
   id: ProfileLocale;
 }
 
+export type CaseCategory = 'coordination' | 'engineering';
+export type ProjectCategory = 'web' | 'mobile' | 'desktop';
+
 export interface UiLocale {
   nav: NavItem[];
+  filters: {
+    caseLabel: string;
+    projectLabel: string;
+    all: string;
+    coordination: string;
+    engineering: string;
+    web: string;
+    mobile: string;
+    desktop: string;
+    empty: string;
+  };
   sections: {
     impactLabel: string;
     impactTitle: string;
@@ -161,6 +175,7 @@ export interface CaseStudyLocale {
 export interface CaseStudyItem {
   id: string;
   slug: string;
+  category: CaseCategory;
   period: BilingualText;
   role: BilingualText;
   focus: string[];
@@ -177,6 +192,7 @@ export interface ProjectLocale {
 export interface ProjectItem {
   id: string;
   title: string;
+  category: ProjectCategory;
   year: string;
   status: BilingualText;
   github?: string;

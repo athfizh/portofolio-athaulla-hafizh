@@ -7,10 +7,22 @@ function isInView(el: Element): boolean {
   return rect.bottom > 0 && rect.top < height * 0.92;
 }
 
-function revealElement(el: HTMLElement): void {
+export function revealElement(el: HTMLElement): void {
   const delay = Number(el.dataset.revealDelay || 0);
   if (delay) el.style.transitionDelay = `${delay}ms`;
   el.classList.add('is-visible');
+}
+
+export function revealPendingWithin(container: HTMLElement | null): void {
+  if (!container) return;
+  const targets = Array.from(container.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)'));
+  targets.forEach((el) => {
+    if (isInView(el)) revealElement(el);
+    else {
+      // Newly filtered items below fold still become visible right away on interaction.
+      el.classList.add('is-visible');
+    }
+  });
 }
 
 export function useScrollReveal(appReady: boolean, lang: Lang): void {
