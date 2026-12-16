@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { portfolioData } from '../data/portfolioData';
+import { resolveAsset } from '../utils/assets';
+
+describe('portfolioData integrity & privacy', () => {
+  it('does not expose a personal phone number in profile', () => {
+    expect('phone' in portfolioData.profile).toBe(false);
+    expect(JSON.stringify(portfolioData.profile)).not.toMatch(/\+62\s*896/);
+  });
+
+  it('includes React and TypeScript in technical literacy', () => {
+    const tech = portfolioData.capabilities.find((c) => c.key === 'technical');
+    expect(tech).toBeDefined();
+    expect(tech?.items).toContain('React');
+    expect(tech?.items).toContain('TypeScript');
+  });
+
+  it('has complete bilingual content across core sections', () => {
+    expect(portfolioData.ui.en.nav.length).toBe(portfolioData.ui.id.nav.length);
+    expect(portfolioData.impact.en.length).toBe(portfolioData.impact.id.length);
+
+    for (const exp of portfolioData.experiences) {
+      expect(exp.en.role).toBeTruthy();
+      expect(exp.idLang.role).toBeTruthy();
+    }
+
+    for (const cs of portfolioData.caseStudies) {
+      expect(cs.en.title).toBeTruthy();
+      expect(cs.idLang.title).toBeTruthy();
+      expect(cs.en.approach.length).toBeGreaterThan(0);
+      expect(cs.idLang.approach.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('uses https for all external profile and certification links', () => {
+    expect(portfolioData.profile.social.linkedin).toMatch(/^https:\/\//);
+    expect(portfolioData.profile.social.github).toMatch(/^https:\/\//);
+
+    for (const cert of portfolioData.certifications) {
+      if (cert.verify) {
+        expect(cert.verify).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
+  it('uses .webp format for all local portfolio images and resolves every asset', () => {
+    expect(portfolioData.profile.photo).toMatch(/\.webp$/);
+    expect(resolveAsset(portfolioData.profile.photo)).toBeTruthy();
+
+    const galleryItems = [
+      ...portfolioData.experiences,
+      ...portfolioData.projects,
+      ...portfolioData.awards,
+    ];
+
+    for (const item of galleryItems) {
+      for (const img of item.images ?? []) {
+        expect(img.src).toMatch(/\.webp$/);
+        const resolved = resolveAsset(img.src);
+        expect(resolved).toBeTruthy();
+        expect(resolved).not.toBe(resolveAsset(portfolioData.profile.photo));
+      }
+    }
+  });
+
+  it('matches impact project count and includes completed Kenali Batikmu repo', () => {
+    const enCount = portfolioData.impact.en.find((s) => s.label === 'Projects delivered');
+    expect(Number(enCount?.value)).toBe(portfolioData.projects.length);
+
+    const batik = portfolioData.projects.find((p) => p.title === 'Kenali Batikmu');
+    expect(batik).toBeDefined();
+    expect(batik?.status.en).toBe('Completed');
+    expect(batik?.github).toBe('https://github.com/Kenali-Batikmu/Kenali-Batikmu-Mobile');
+    expect(portfolioData.inProgress).toHaveLength(0);
+  });
+});
