@@ -145,7 +145,7 @@ describe('Portfolio React Application', () => {
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
   });
 
-  it('opens CV track selector modal with PM, Frontend, and Full-Stack options and closes cleanly', () => {
+  it('opens CV track selector modal with PM, Frontend, and Full-Stack Drive links and closes cleanly', () => {
     render(<App />);
 
     const heroCvBtn = screen.getAllByRole('button', { name: /download cv/i })[0];
@@ -153,9 +153,14 @@ describe('Portfolio React Application', () => {
 
     const cvDialog = screen.getByRole('dialog', { name: 'Select CV Track' });
     expect(cvDialog).toHaveClass('open');
-    expect(within(cvDialog).getByText('Project Coordinator')).toBeInTheDocument();
-    expect(within(cvDialog).getByText('Frontend Developer')).toBeInTheDocument();
-    expect(within(cvDialog).getByText('Full-Stack Developer')).toBeInTheDocument();
+
+    const pmLink = within(cvDialog).getByRole('link', { name: /project coordinator \/ pm \/ pmo/i });
+    const feLink = within(cvDialog).getByRole('link', { name: /frontend developer/i });
+    const fsLink = within(cvDialog).getByRole('link', { name: /full-stack developer/i });
+
+    expect(pmLink).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1ft_MKz0NeeUvh3rrYbGMeg_AlJ7kO4LI?usp=sharing');
+    expect(feLink).toHaveAttribute('href', 'https://drive.google.com/drive/folders/1e_3aM_50YR-QqDtBSKhH_29b_ukd0TjU?usp=sharing');
+    expect(fsLink).toHaveAttribute('href', 'https://drive.google.com/drive/folders/17xKruR68uqnUq9LIc_KdseeGmMGYw9SS?usp=sharing');
 
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(cvDialog).not.toHaveClass('open');

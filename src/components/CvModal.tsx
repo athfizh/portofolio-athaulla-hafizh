@@ -10,6 +10,7 @@ export function CvModal() {
 
   const uLang = portfolioData.ui[lang];
   const resumes = portfolioData.profile.resumes;
+  const openActionLabel = lang === 'id' ? 'Buka Drive' : 'Open Drive';
 
   useEffect(() => {
     if (cvOpen) {
@@ -52,6 +53,7 @@ export function CvModal() {
       <div className="cv-modal">
         <div className="cv-modal-head">
           <div>
+            <p className="eyebrow cv-modal-kicker">Resume / CV</p>
             <h2 id="cv-modal-title" className="cv-modal-title">
               {uLang.actions.cvModalTitle}
             </h2>
@@ -70,31 +72,30 @@ export function CvModal() {
         </div>
 
         <div className="cv-modal-list">
-          {resumes.map((item) => (
-            <div key={item.id} className="cv-card">
-              <div className="cv-card-info">
-                <p className="cv-card-title">{item.title[lang]}</p>
-                <p className="cv-card-sub">{item.subtitle[lang]}</p>
+          {resumes.map((item, idx) => (
+            <a
+              key={item.id}
+              href={item.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cv-card-link"
+              onClick={closeCv}
+            >
+              <div className="cv-card-left">
+                <span className="cv-card-index">{String(idx + 1).padStart(2, '0')}</span>
+                <div className="cv-card-info">
+                  <p className="cv-card-title">{item.title[lang]}</p>
+                  <p className="cv-card-sub">{item.subtitle[lang]}</p>
+                </div>
               </div>
-              <div className="cv-card-links">
-                <a
-                  href={item.links.en}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cv-lang-btn"
-                >
-                  EN (PDF) <ArrowIcon />
-                </a>
-                <a
-                  href={item.links.id}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cv-lang-btn"
-                >
-                  ID (PDF) <ArrowIcon />
-                </a>
+
+              <div className="cv-card-meta">
+                <span className="tag-badge">{item.languagesLabel[lang]}</span>
+                <span className="cv-card-cta">
+                  {openActionLabel} <ArrowIcon />
+                </span>
               </div>
-            </div>
+            </a>
           ))}
         </div>
       </div>

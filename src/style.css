@@ -1911,9 +1911,13 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   border-bottom: 1px solid var(--rule);
 }
 
+.cv-modal-kicker {
+  margin-bottom: 0.3rem;
+}
+
 .cv-modal-title {
   font-family: 'Instrument Sans', sans-serif;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: 600;
   color: var(--ink);
   line-height: 1.25;
@@ -1928,8 +1932,8 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
 
 .cv-modal-close {
   flex-shrink: 0;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1947,26 +1951,56 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
 .cv-modal-list {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1.15rem 1.25rem;
+  gap: 0.7rem;
+  padding: 1.15rem 1.25rem 1.25rem;
 }
 
-.cv-card {
+.cv-card-link {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
   padding: 0.95rem 1rem;
   background: var(--paper-2);
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
 @media (min-width: 540px) {
-  .cv-card {
+  .cv-card-link {
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
+    gap: 1rem;
   }
+}
+
+.cv-card-link:hover {
+  border-color: var(--accent);
+  background: var(--card);
+  transform: translateY(-1px);
+}
+
+.cv-card-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.cv-card-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  padding-top: 0.18rem;
+  flex-shrink: 0;
+}
+
+.cv-card-info {
+  min-width: 0;
 }
 
 .cv-card-title {
@@ -1974,6 +2008,7 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--ink);
+  line-height: 1.3;
 }
 
 .cv-card-sub {
@@ -1983,33 +2018,42 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   line-height: 1.45;
 }
 
-.cv-card-links {
+.cv-card-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
   flex-shrink: 0;
+  padding-left: 1.75rem;
 }
 
-.cv-lang-btn {
+@media (min-width: 540px) {
+  .cv-card-meta {
+    flex-direction: column;
+    align-items: flex-end;
+    padding-left: 0;
+    gap: 0.4rem;
+  }
+}
+
+.cv-card-cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  min-height: 38px;
-  padding: 0.45rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 4px;
-  background: var(--card);
-  color: var(--ink);
+  gap: 0.25rem;
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.6875rem;
   letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+  color: var(--accent-ink);
+  font-weight: 500;
+  white-space: nowrap;
 }
 
-.cv-lang-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
+.cv-card-link:hover .cv-card-cta svg {
+  transform: translate(2px, -2px);
+}
+
+.cv-card-cta svg {
+  transition: transform 0.2s ease;
 }
 
 .cmd-item {

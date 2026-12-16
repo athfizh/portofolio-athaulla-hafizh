@@ -21,7 +21,8 @@ export interface ResumeVariant {
   id: 'pm' | 'frontend' | 'fullstack';
   title: BilingualText;
   subtitle: BilingualText;
-  links: BilingualText;
+  url: string;
+  languagesLabel: BilingualText;
 }
 
 export interface Profile {

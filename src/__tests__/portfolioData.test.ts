@@ -56,6 +56,11 @@ describe('portfolioData integrity & privacy', () => {
         expect(cert.verify).toMatch(/^https:\/\//);
       }
     }
+
+    expect(portfolioData.profile.resumes).toHaveLength(3);
+    for (const resume of portfolioData.profile.resumes) {
+      expect(resume.url).toMatch(/^https:\/\/drive\.google\.com\/drive\/folders\//);
+    }
   });
 
   it('uses .webp format for all local portfolio images and resolves every asset', () => {

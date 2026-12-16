@@ -4,7 +4,7 @@ export const portfolioData: PortfolioData = {
   profile: {
     name: 'Athaulla Hafizh',
     email: 'athaullahafizh@gmail.com',
-    // TODO: replace each per-file Drive link once the Frontend & Full-Stack PDFs are uploaded.
+    // Root Drive folder kept as general link; role-specific folders live in `resumes` below.
     resume: {
       en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
       id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
@@ -12,42 +12,33 @@ export const portfolioData: PortfolioData = {
     resumes: [
       {
         id: 'pm',
-        title: { en: 'Project Coordinator', id: 'Koordinator Proyek' },
+        title: { en: 'Project Coordinator / PM / PMO', id: 'Project Coordinator / PM / PMO' },
         subtitle: {
           en: 'Program delivery, stage gates, risk tracking & quality assurance',
           id: 'Koordinasi program, stage gate, pelacakan risiko & kontrol mutu',
         },
-        links: {
-          // TODO: replace with direct Google Drive file URL for Project Coordinator EN / ID PDFs
-          en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-          id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-        },
+        url: 'https://drive.google.com/drive/folders/1ft_MKz0NeeUvh3rrYbGMeg_AlJ7kO4LI?usp=sharing',
+        languagesLabel: { en: 'EN & ID PDFs', id: 'PDF EN & ID' },
       },
       {
         id: 'frontend',
-        title: { en: 'Frontend Developer', id: 'Pengembang Frontend' },
+        title: { en: 'Frontend Developer', id: 'Frontend Developer' },
         subtitle: {
-          en: 'React, TypeScript, Tailwind CSS, Blade, accessibility & UI systems',
-          id: 'React, TypeScript, Tailwind CSS, Blade, aksesibilitas & sistem UI',
+          en: 'React, TypeScript, Tailwind CSS, Flutter & accessible UI systems',
+          id: 'React, TypeScript, Tailwind CSS, Flutter & sistem antarmuka',
         },
-        links: {
-          // TODO: replace with direct Google Drive file URL for Frontend EN / ID PDFs
-          en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-          id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-        },
+        url: 'https://drive.google.com/drive/folders/1e_3aM_50YR-QqDtBSKhH_29b_ukd0TjU?usp=sharing',
+        languagesLabel: { en: 'EN & ID PDFs', id: 'PDF EN & ID' },
       },
       {
         id: 'fullstack',
-        title: { en: 'Full-Stack Developer', id: 'Pengembang Full-Stack' },
+        title: { en: 'Full-Stack Developer', id: 'Full-Stack Developer' },
         subtitle: {
-          en: 'Laravel, Filament, Flutter, React, MySQL, PostgreSQL & Docker',
-          id: 'Laravel, Filament, Flutter, React, MySQL, PostgreSQL & Docker',
+          en: 'Laravel, Filament, React, TypeScript, PostgreSQL & Docker',
+          id: 'Laravel, Filament, React, TypeScript, PostgreSQL & Docker',
         },
-        links: {
-          // TODO: replace with direct Google Drive file URL for Full-Stack EN / ID PDFs
-          en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-          id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-        },
+        url: 'https://drive.google.com/drive/folders/17xKruR68uqnUq9LIc_KdseeGmMGYw9SS?usp=sharing',
+        languagesLabel: { en: 'EN & ID PDFs', id: 'PDF EN & ID' },
       },
     ],
     photo: '/src/assets/profile.webp',
@@ -134,7 +125,7 @@ export const portfolioData: PortfolioData = {
         cmdPlaceholder: 'Type a command or search a section',
         noCmdResults: 'No matching commands.',
         cvModalTitle: 'Select CV Track',
-        cvModalSubtitle: 'Choose the role-focused CV and language version (PDF on Google Drive).',
+        cvModalSubtitle: 'Choose a role track to open its Google Drive folder (EN & ID PDFs available inside).',
       },
     },
     id: {
@@ -202,7 +193,7 @@ export const portfolioData: PortfolioData = {
         cmdPlaceholder: 'Ketik perintah atau cari bagian',
         noCmdResults: 'Perintah tidak ditemukan.',
         cvModalTitle: 'Pilih Versi CV',
-        cvModalSubtitle: 'Pilih fokus peran dan bahasa CV yang ingin dibuka (PDF di Google Drive).',
+        cvModalSubtitle: 'Pilih fokus peran untuk membuka folder Google Drive (tersedia PDF versi EN & ID).',
       },
     },
   },
