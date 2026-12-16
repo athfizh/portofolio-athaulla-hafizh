@@ -310,7 +310,15 @@ section[id] + section[id] { border-top: 1px solid var(--rule); }
   border-radius: 0;
 }
 
-.mobile-nav .nav-item.active { box-shadow: none; color: var(--accent); }
+.mobile-nav .nav-item::after { display: none; }
+
+.mobile-nav .nav-item.active {
+  box-shadow: inset 3px 0 0 var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-weight: 600;
+  padding-left: 0.85rem;
+}
 
 .hamburger {
   display: flex;
@@ -1271,6 +1279,8 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
 }
 
 @media (min-width: 768px) { .case-foot { padding: 0.9rem 1.5rem; } }
+
+.case-foot-link { margin-left: auto; }
 
 /* ─── Capability matrix ─────────────────────────────────────── */
 .capability-matrix {

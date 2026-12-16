@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import type { Lang, Theme } from '../types/portfolio';
 import { copyToClipboard } from '../utils/clipboard';
+import { readQueryEnum, syncQueryParam } from '../utils/urlQuery';
 
 interface ToastState {
   visible: boolean;
@@ -41,8 +42,8 @@ const AppContext = createContext<AppContextValue | null>(null);
 
 function getInitialLang(): Lang {
   if (typeof window === 'undefined') return 'en';
-  const fromUrl = new URLSearchParams(window.location.search).get('lang');
-  if (fromUrl === 'en' || fromUrl === 'id') return fromUrl;
+  const fromUrl = readQueryEnum('lang', ['en', 'id']);
+  if (fromUrl) return fromUrl;
   const stored = localStorage.getItem('portfolio_lang');
   return stored === 'id' ? 'id' : 'en';
 }
@@ -109,6 +110,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setLang = useCallback(
     (next: Lang, showFeedback = true) => {
       setLangState(next);
+      syncQueryParam('lang', next);
       if (showFeedback) {
         showToast(
           next === 'id' ? 'Bahasa diubah ke Bahasa Indonesia' : 'Language switched to English',

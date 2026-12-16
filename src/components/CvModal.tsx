@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 import { portfolioData } from '../data/portfolioData';
+import { handleDialogTab, restoreFocusSafely } from '../utils/focusTrap';
 import { ArrowIcon } from './ArrowIcon';
 
 export function CvModal() {
   const { cvOpen, closeCv, lang } = useApp();
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const prevActiveRef = useRef<HTMLElement | null>(null);
 
@@ -13,13 +15,18 @@ export function CvModal() {
   const openActionLabel = lang === 'id' ? 'Buka Drive' : 'Open Drive';
 
   useEffect(() => {
+    let focusTimer = 0;
     if (cvOpen) {
       prevActiveRef.current = document.activeElement as HTMLElement | null;
-      window.setTimeout(() => closeBtnRef.current?.focus(), 20);
-    } else if (prevActiveRef.current && typeof prevActiveRef.current.focus === 'function') {
-      prevActiveRef.current.focus();
+      focusTimer = window.setTimeout(() => closeBtnRef.current?.focus(), 20);
+    } else if (prevActiveRef.current) {
+      const target = prevActiveRef.current;
       prevActiveRef.current = null;
+      restoreFocusSafely(target);
     }
+    return () => {
+      if (focusTimer) window.clearTimeout(focusTimer);
+    };
   }, [cvOpen]);
 
   useEffect(() => {
@@ -28,6 +35,8 @@ export function CvModal() {
       if (e.key === 'Escape') {
         e.preventDefault();
         closeCv();
+      } else {
+        handleDialogTab(e, dialogRef.current);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -50,7 +59,7 @@ export function CvModal() {
         aria-hidden="true"
         onClick={closeCv}
       />
-      <div className="cv-modal">
+      <div ref={dialogRef} className="cv-modal">
         <div className="cv-modal-head">
           <div>
             <p className="eyebrow cv-modal-kicker">Resume / CV</p>

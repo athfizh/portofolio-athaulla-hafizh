@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { portfolioData } from '../data/portfolioData';
+import { handleDialogTab, restoreFocusSafely } from '../utils/focusTrap';
 
 interface CommandAction {
   id: string;
@@ -14,6 +15,7 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const dialogRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const prevActiveRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
@@ -123,15 +125,20 @@ export function CommandPalette() {
   }, [query, cmdOpen]);
 
   useEffect(() => {
+    let focusTimer = 0;
     if (cmdOpen) {
       prevActiveRef.current = document.activeElement as HTMLElement | null;
       setQuery('');
       setActiveIndex(0);
-      window.setTimeout(() => inputRef.current?.focus(), 40);
-    } else if (prevActiveRef.current && typeof prevActiveRef.current.focus === 'function') {
-      prevActiveRef.current.focus();
+      focusTimer = window.setTimeout(() => inputRef.current?.focus(), 40);
+    } else if (prevActiveRef.current) {
+      const target = prevActiveRef.current;
       prevActiveRef.current = null;
+      restoreFocusSafely(target);
     }
+    return () => {
+      if (focusTimer) window.clearTimeout(focusTimer);
+    };
   }, [cmdOpen]);
 
   useEffect(() => {
@@ -148,6 +155,8 @@ export function CommandPalette() {
       if (e.key === 'Escape') {
         e.preventDefault();
         closeCmd();
+      } else if (e.key === 'Tab') {
+        handleDialogTab(e, dialogRef.current);
       } else if (e.key === 'ArrowDown') {
         e.preventDefault();
         if (filtered.length > 0) {
@@ -188,7 +197,7 @@ export function CommandPalette() {
         aria-hidden="true"
         onClick={closeCmd}
       />
-      <div className="cmd-modal">
+      <div ref={dialogRef} className="cmd-modal">
         <div className="cmd-input-wrap">
           <label htmlFor="cmd-input" className="sr-only">
             {uLang.actions.cmdPlaceholder}

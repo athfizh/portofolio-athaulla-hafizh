@@ -4,13 +4,17 @@ import { portfolioData } from '../data/portfolioData';
 import { revealPendingWithin } from '../hooks/useScrollReveal';
 import type { ProjectCategory } from '../types/portfolio';
 import { resolveAsset } from '../utils/assets';
+import { readQueryEnum, syncQueryParam } from '../utils/urlQuery';
 import { ArrowIcon } from './ArrowIcon';
 
 type ProjectFilter = 'all' | ProjectCategory;
+const PROJECT_FILTERS: readonly ProjectCategory[] = ['web', 'mobile', 'desktop'];
 
 export function SkillsAndProjects() {
   const { lang, openLightbox } = useApp();
-  const [projectFilter, setProjectFilter] = useState<ProjectFilter>('all');
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>(
+    () => readQueryEnum('project', PROJECT_FILTERS) ?? 'all'
+  );
   const projectsListRef = useRef<HTMLDivElement | null>(null);
 
   const uLang = portfolioData.ui[lang];
@@ -132,7 +136,10 @@ export function SkillsAndProjects() {
                 type="button"
                 className={`filter-btn${projectFilter === opt.key ? ' active' : ''}`}
                 aria-pressed={projectFilter === opt.key}
-                onClick={() => setProjectFilter(opt.key)}
+                onClick={() => {
+                  setProjectFilter(opt.key);
+                  syncQueryParam('project', opt.key === 'all' ? null : opt.key);
+                }}
               >
                 <span>{opt.label}</span>
                 <span className="filter-count">({opt.count})</span>

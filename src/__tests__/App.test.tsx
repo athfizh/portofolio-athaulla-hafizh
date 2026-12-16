@@ -9,6 +9,7 @@ describe('Portfolio React Application', () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.sessionStorage.setItem('preloader_seen', '1');
+    window.history.replaceState(null, '', '/');
     document.documentElement.removeAttribute('data-theme');
     document.documentElement.setAttribute('lang', 'en');
     warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -212,5 +213,73 @@ describe('Portfolio React Application', () => {
     fireEvent.click(desktopBtn);
     expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(1);
     expect(screen.getByText('KedaiKopi POS & Inventory')).toBeInTheDocument();
+  });
+
+  it('traps Tab focus inside CvModal and CommandPalette dialogs', () => {
+    render(<App />);
+
+    const heroCvBtn = screen.getAllByRole('button', { name: /download cv/i })[0];
+    fireEvent.click(heroCvBtn);
+
+    const cvDialog = screen.getByRole('dialog', { name: 'Select CV Track' });
+    const cvClose = within(cvDialog).getByRole('button', { name: 'Close CV dialog' });
+    const cvLinks = within(cvDialog).getAllByRole('link');
+    const lastCvLink = cvLinks[cvLinks.length - 1];
+
+    lastCvLink.focus();
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(document.activeElement).toBe(cvClose);
+
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement).toBe(lastCvLink);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(cvDialog).not.toHaveClass('open');
+
+    const cmdBtn = screen.getByRole('button', { name: /command menu/i });
+    fireEvent.click(cmdBtn);
+    const cmdDialog = screen.getByRole('dialog', { name: 'Command Menu' });
+    const cmdInput = screen.getByPlaceholderText('Type a command or search a section');
+    const cmdOptions = within(cmdDialog).getAllByRole('option');
+    const lastOption = cmdOptions[cmdOptions.length - 1];
+
+    lastOption.focus();
+    fireEvent.keyDown(window, { key: 'Tab' });
+    expect(document.activeElement).toBe(cmdInput);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(cmdDialog).not.toHaveClass('open');
+  });
+
+  it('syncs language and category filters with URL query parameters cleanly', () => {
+    window.history.replaceState(null, '', '/?lang=id&case=engineering&project=mobile');
+    render(<App />);
+
+    expect(document.documentElement.getAttribute('lang')).toBe('id');
+    expect(document.querySelectorAll('#case-list .case-card')).toHaveLength(3);
+    expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(2);
+
+    const caseFilterGroup = screen.getByRole('group', { name: 'Filter studi kasus berdasarkan fokus' });
+    fireEvent.click(within(caseFilterGroup).getByRole('button', { name: /semua/i }));
+    expect(window.location.search).not.toContain('case=');
+
+    const langBtn = screen.getByRole('button', { name: /switch language/i });
+    fireEvent.click(langBtn);
+    expect(window.location.search).toContain('lang=en');
+  });
+
+  it('opens Lightbox from verified case study documentation previews', () => {
+    render(<App />);
+
+    const caseList = document.getElementById('case-list') as HTMLElement;
+    const casePreviewBtns = within(caseList).getAllByRole('button', { name: /preview:/i });
+    expect(casePreviewBtns).toHaveLength(3);
+
+    fireEvent.click(casePreviewBtns[0]);
+    const lightbox = screen.getByRole('dialog', { name: 'Image preview' });
+    expect(lightbox).toHaveClass('open');
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(lightbox).not.toHaveClass('open');
   });
 });

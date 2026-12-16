@@ -173,6 +173,7 @@ export interface CaseStudyItem {
   role: BilingualText;
   focus: string[];
   link?: string;
+  preview?: GalleryImage;
   en: CaseStudyLocale;
   idLang: CaseStudyLocale;
 }

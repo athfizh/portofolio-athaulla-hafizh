@@ -81,6 +81,13 @@ describe('portfolioData integrity & privacy', () => {
         expect(resolved).not.toBe(resolveAsset(portfolioData.profile.photo));
       }
     }
+
+    for (const cs of portfolioData.caseStudies) {
+      if (cs.preview) {
+        expect(cs.preview.src).toMatch(/\.webp$/);
+        expect(resolveAsset(cs.preview.src)).toBeTruthy();
+      }
+    }
   });
 
   it('matches impact project count and includes completed Kenali Batikmu repo', () => {

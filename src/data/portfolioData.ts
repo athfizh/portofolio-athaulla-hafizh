@@ -445,6 +445,13 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Chairman (program owner)', id: 'Ketua Umum (penanggung jawab program)' },
       focus: ['Process design', 'Stage gates', 'Document control', 'Status reporting'],
       link: '',
+      preview: {
+        src: '/src/assets/experiences/Ketua Umum HMTI.webp',
+        caption: {
+          en: 'HMTI Polinema cabinet coordination & leadership handover (2026/2027)',
+          id: 'Koordinasi pengurus & serah terima jabatan HMTI Polinema (2026/2027)',
+        },
+      },
       en: {
         title: 'Building a Delivery Process from Scratch',
         context: 'Ten programs in one term, five departments, 60+ members, and no central place to verify status. Proposals, letters, certificates, and reports moved across separate chats, so checking progress took multiple follow-ups.',
@@ -525,11 +532,11 @@ export const portfolioData: PortfolioData = {
         ],
         artifacts: [
           'Modular React 18 + strict TypeScript codebase',
-          'ESLint (react-hooks, jsx-a11y) + 14 Vitest checks',
+          'ESLint (react-hooks, jsx-a11y) + 19 Vitest checks',
           'GitHub Actions CI/CD workflow & 1200x630 OG card',
         ],
         results: [
-          '14 Vitest & React Testing Library checks plus ESLint and tsc pass in CI before deploy.',
+          '19 Vitest & React Testing Library checks plus ESLint and tsc pass in CI before deploy.',
           'Hero photo weight cut by 50.8% at Q96 HD WebP with zero non-React runtime dependencies.',
           'Production build verified live at athfizh.github.io/portofolio-athaulla-hafizh.',
         ],
@@ -551,11 +558,11 @@ export const portfolioData: PortfolioData = {
         ],
         artifacts: [
           'Codebase modular React 18 + TypeScript ketat',
-          'ESLint (react-hooks, jsx-a11y) + 14 tes Vitest',
+          'ESLint (react-hooks, jsx-a11y) + 19 tes Vitest',
           'Workflow CI/CD GitHub Actions & OG card 1200x630',
         ],
         results: [
-          '14 tes Vitest & React Testing Library, ESLint, dan tsc lulus di CI sebelum deploy.',
+          '19 tes Vitest & React Testing Library, ESLint, dan tsc lulus di CI sebelum deploy.',
           'Ukuran foto profil berkurang 50,8% pada kualitas HD WebP Q96 tanpa dependensi runtime tambahan.',
           'Build produksi terverifikasi aktif di athfizh.github.io/portofolio-athaulla-hafizh.',
         ],
@@ -630,6 +637,13 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Full-Stack Developer', id: 'Pengembang Full-Stack' },
       focus: ['Laravel & Filament', 'Map input', 'Document generation', 'Docker'],
       link: 'https://tulusbesar.com/',
+      preview: {
+        src: '/src/assets/projects/Tulusbesar.webp',
+        caption: {
+          en: 'Tulusbesar Village Information System launch coverage on tulusbesar.com (KKN Polinema)',
+          id: 'Publikasi peluncuran Website tulusbesar.com bersama tim KKN TI Polinema',
+        },
+      },
       en: {
         title: 'Tulusbesar Village Information System',
         context: 'Desa Tulusbesar needed a public information platform within a one-month community service window while village records, boundaries, and letter templates still lived on paper and spreadsheets.',
@@ -689,6 +703,13 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Project Researcher', id: 'Peneliti Proyek' },
       focus: ['Deadline delivery', 'Risk & compliance', 'Solution presentation'],
       link: '',
+      preview: {
+        src: '/src/assets/awards/Awarding Juara 3 Internal Competition Smart City 2025.webp',
+        caption: {
+          en: '3rd Place Smart City awarding at INTERKOM Polinema (Dec 2025)',
+          id: 'Penyerahan Juara 3 kategori Smart City di INTERKOM Polinema (Des 2025)',
+        },
+      },
       en: {
         title: 'SehatSync: Health Referral Integration',
         context: 'Patient referrals between primary clinics and hospitals in Kabupaten Malang faced delays from manual paperwork. A Smart City competition brief required a viable concept under a fixed deadline.',

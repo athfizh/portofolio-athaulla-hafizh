@@ -41,15 +41,19 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
 
         <div className="nav-right">
           <nav id="nav-desktop" className="nav-desktop" aria-label="Primary navigation">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={`nav-item${activeSection === item.href.slice(1) ? ' active' : ''}`}
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`nav-item${isActive ? ' active' : ''}`}
+                  aria-current={isActive ? 'location' : undefined}
+                >
+                  {item.label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="nav-tools">
@@ -147,16 +151,20 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
 
       <div id="mobile-menu" className={`mobile-menu${menuOpen ? ' is-open' : ''}`}>
         <nav id="nav-mobile" className="container-xl mobile-nav" aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`nav-item${activeSection === item.href.slice(1) ? ' active' : ''}`}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            const isActive = activeSection === item.href.slice(1);
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`nav-item${isActive ? ' active' : ''}`}
+                aria-current={isActive ? 'location' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </nav>
       </div>
     </header>

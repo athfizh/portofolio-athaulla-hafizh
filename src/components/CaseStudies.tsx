@@ -3,13 +3,18 @@ import { useApp } from '../context/AppContext';
 import { portfolioData } from '../data/portfolioData';
 import { revealPendingWithin } from '../hooks/useScrollReveal';
 import type { CaseCategory } from '../types/portfolio';
+import { resolveAsset } from '../utils/assets';
+import { readQueryEnum, syncQueryParam } from '../utils/urlQuery';
 import { ArrowIcon } from './ArrowIcon';
 
 type CaseFilter = 'all' | CaseCategory;
+const CASE_FILTERS: readonly CaseCategory[] = ['coordination', 'engineering'];
 
 export function CaseStudies() {
-  const { lang } = useApp();
-  const [filter, setFilter] = useState<CaseFilter>('all');
+  const { lang, openLightbox } = useApp();
+  const [filter, setFilter] = useState<CaseFilter>(
+    () => readQueryEnum('case', CASE_FILTERS) ?? 'all'
+  );
   const listRef = useRef<HTMLDivElement | null>(null);
 
   const uLang = portfolioData.ui[lang];
@@ -76,7 +81,10 @@ export function CaseStudies() {
               type="button"
               className={`filter-btn${filter === opt.key ? ' active' : ''}`}
               aria-pressed={filter === opt.key}
-              onClick={() => setFilter(opt.key)}
+              onClick={() => {
+                setFilter(opt.key);
+                syncQueryParam('case', opt.key === 'all' ? null : opt.key);
+              }}
             >
               <span>{opt.label}</span>
               <span className="filter-count">({opt.count})</span>
@@ -154,17 +162,43 @@ export function CaseStudies() {
                     )}
                   </div>
 
-                  {cs.link && (
+                  {(cs.preview || cs.link) && (
                     <div className="case-foot">
-                      <a
-                        href={cs.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="link-quiet link-xs"
-                      >
-                        {cs.link.includes('github.com') ? uLang.actions.viewCode : uLang.actions.viewLive}{' '}
-                        <ArrowIcon />
-                      </a>
+                      {cs.preview && (
+                        <button
+                          type="button"
+                          className="doc-thumb-btn doc-thumb-sm"
+                          onClick={() =>
+                            openLightbox(
+                              resolveAsset(cs.preview!.src),
+                              cs.preview!.caption[lang] || data.title
+                            )
+                          }
+                          aria-label={`${uLang.actions.preview}: ${cs.preview.caption[lang] || data.title}`}
+                          title={`${uLang.actions.preview}: ${cs.preview.caption[lang] || data.title}`}
+                        >
+                          <img
+                            src={resolveAsset(cs.preview.src)}
+                            alt={cs.preview.caption[lang] || data.title}
+                            width={112}
+                            height={68}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span className="doc-thumb-tag">{uLang.actions.preview}</span>
+                        </button>
+                      )}
+                      {cs.link && (
+                        <a
+                          href={cs.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-quiet link-xs case-foot-link"
+                        >
+                          {cs.link.includes('github.com') ? uLang.actions.viewCode : uLang.actions.viewLive}{' '}
+                          <ArrowIcon />
+                        </a>
+                      )}
                     </div>
                   )}
                 </article>
