@@ -3,6 +3,7 @@ node_modules/
 
 # Build output
 dist/
+coverage/
 
 # Vite cache
 .vite/
@@ -31,4 +32,6 @@ yarn-error.log*
 # Local career assets — never published
 CV/
 CAREER/
+CV_*.pdf
+PROFIL_JOBSTREET_*.md
 foto almet 3x4 (2).jpg
