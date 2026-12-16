@@ -31,8 +31,8 @@ export function Footer() {
 
   const subtext =
     lang === 'id'
-      ? 'Koordinasi Proyek · Frontend & Full-Stack · Polinema'
-      : 'Project Coordination · Frontend & Full-Stack · Polinema';
+      ? 'Koordinator Proyek · Frontend & Full-Stack · Polinema'
+      : 'Project Coordinator · Frontend & Full-Stack · Polinema';
 
   return (
     <footer className="footer-wrap">

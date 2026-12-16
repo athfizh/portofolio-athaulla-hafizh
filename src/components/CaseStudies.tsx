@@ -74,7 +74,28 @@ export function CaseStudies() {
 
                   {renderPoints(s.approach, data.approach, 'case-points')}
                   {renderPoints(s.risks, data.risks, 'case-points case-points-risk')}
-                  {renderPoints(s.results, data.results, 'case-points case-points-result')}
+
+                  {data.artifacts.length > 0 && (
+                    <div className="case-block case-block-summary">
+                      <p className="case-block-title">{s.artifacts}</p>
+                      <ul className="case-points">
+                        {data.artifacts.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {data.results.length > 0 && (
+                    <div className="case-block case-block-summary">
+                      <p className="case-block-title">{s.results}</p>
+                      <ul className="case-points case-points-result">
+                        {data.results.map((item) => (
+                          <li key={item}>{item}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 {cs.link && (

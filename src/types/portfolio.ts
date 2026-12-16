@@ -154,6 +154,7 @@ export interface CaseStudyLocale {
   scope: string;
   approach: string[];
   risks: string[];
+  artifacts: string[];
   results: string[];
 }
 

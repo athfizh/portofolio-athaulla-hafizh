@@ -29,7 +29,22 @@ describe('portfolioData integrity & privacy', () => {
       expect(cs.idLang.title).toBeTruthy();
       expect(cs.en.approach.length).toBeGreaterThan(0);
       expect(cs.idLang.approach.length).toBeGreaterThan(0);
+      expect(cs.en.artifacts.length).toBeGreaterThan(0);
+      expect(cs.idLang.artifacts.length).toBeGreaterThan(0);
     }
+  });
+
+  it('orders experiences, case studies, and projects from newest to oldest', () => {
+    expect(portfolioData.experiences[0].period.en).toContain('Present');
+    expect(portfolioData.experiences[portfolioData.experiences.length - 1].period.en).toBe('Aug 2022 to Jan 2024');
+
+    expect(portfolioData.caseStudies[0].period.en).toContain('Present');
+    expect(portfolioData.caseStudies[1].period.en).toBe('Dec 2026');
+    expect(portfolioData.caseStudies[portfolioData.caseStudies.length - 1].period.en).toBe('Dec 2025');
+
+    expect(portfolioData.projects[0].title).toBe('Kenali Batikmu');
+    expect(portfolioData.projects[0].year).toBe('Dec 2026');
+    expect(portfolioData.projects[portfolioData.projects.length - 1].year).toBe('Dec 2025');
   });
 
   it('uses https for all external profile and certification links', () => {

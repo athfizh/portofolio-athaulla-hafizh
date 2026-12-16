@@ -1182,6 +1182,11 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
 .case-points-risk li::before { background: var(--accent); }
 .case-points-result li::before { background: var(--ink); }
 
+.case-block-summary {
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
 .case-foot {
   display: flex;
   flex-wrap: wrap;

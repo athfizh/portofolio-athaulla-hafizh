@@ -35,20 +35,20 @@ describe('Portfolio React Application', () => {
   it('switches language between EN and ID cleanly', () => {
     render(<App />);
 
-    expect(screen.getByText('Roles & Delivery')).toBeInTheDocument();
+    expect(screen.getByText('Roles & Experience')).toBeInTheDocument();
     expect(screen.getByText('How I deliver')).toBeInTheDocument();
 
     const langBtn = screen.getByRole('button', { name: /switch language/i });
     fireEvent.click(langBtn);
 
     expect(document.documentElement.getAttribute('lang')).toBe('id');
-    expect(screen.getByText('Peran & Delivery')).toBeInTheDocument();
-    expect(screen.getByText('Cara saya mengantar proyek')).toBeInTheDocument();
+    expect(screen.getByText('Pengalaman & Peran')).toBeInTheDocument();
+    expect(screen.getByText('Cara saya mengeksekusi proyek')).toBeInTheDocument();
     expect(screen.getByText('Bahasa diubah ke Bahasa Indonesia')).toBeInTheDocument();
 
     fireEvent.click(langBtn);
     expect(document.documentElement.getAttribute('lang')).toBe('en');
-    expect(screen.getByText('Roles & Delivery')).toBeInTheDocument();
+    expect(screen.getByText('Roles & Experience')).toBeInTheDocument();
   });
 
   it('toggles light and dark theme and persists preference', () => {
