@@ -7,7 +7,7 @@ function isInView(el: Element): boolean {
   return rect.bottom > 0 && rect.top < height * 0.92;
 }
 
-export function revealElement(el: HTMLElement): void {
+function revealElement(el: HTMLElement): void {
   const delay = Number(el.dataset.revealDelay || 0);
   if (delay) el.style.transitionDelay = `${delay}ms`;
   el.classList.add('is-visible');

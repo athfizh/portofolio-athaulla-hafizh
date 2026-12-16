@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { portfolioData } from '../data/portfolioData';
 
@@ -13,6 +13,24 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const navItems = portfolioData.ui[lang]?.nav || portfolioData.ui.en.nav;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 900) setMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [menuOpen]);
 
   return (
     <header id="navbar" className={scrolled ? 'scrolled' : undefined}>

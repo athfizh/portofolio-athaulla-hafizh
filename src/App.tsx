@@ -17,7 +17,7 @@ import { Toast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
 import { CvModal } from './components/CvModal';
 
-export function PortfolioShell() {
+function PortfolioShell() {
   const { appReady, lang } = useApp();
   const { scrolled, progress, showBackToTop, activeSection } = useScrollSpy();
 

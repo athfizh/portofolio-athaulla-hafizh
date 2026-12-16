@@ -4,11 +4,6 @@ export const portfolioData: PortfolioData = {
   profile: {
     name: 'Athaulla Hafizh',
     email: 'athaullahafizh@gmail.com',
-    // Root Drive folder kept as general link; role-specific folders live in `resumes` below.
-    resume: {
-      en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-      id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
-    },
     resumes: [
       {
         id: 'pm',
@@ -81,8 +76,6 @@ export const portfolioData: PortfolioData = {
         empty: 'No items in this category yet.',
       },
       sections: {
-        impactLabel: 'Impact',
-        impactTitle: 'Scale I work at',
         experienceLabel: 'Experience',
         experienceTitle: 'Roles & Experience',
         caseLabel: 'Case Studies',
@@ -94,9 +87,6 @@ export const portfolioData: PortfolioData = {
         projectsTitle: 'Projects & Technical Evidence',
         skillsLabel: 'Toolkit',
         skillsTitle: 'Competencies, Tools & Technical Literacy',
-        capabilities: 'PM Competencies',
-        tools: 'PM Tools',
-        technical: 'Technical Literacy',
         certifications: 'Certifications',
         inProgress: 'Planned',
         nextUp: 'Next up',
@@ -110,14 +100,12 @@ export const portfolioData: PortfolioData = {
         approach: 'Approach',
         risks: 'Risks & mitigations',
         results: 'Results',
-        reflection: 'Reflection',
         contactHeading: 'Available for Project Coordinator, Frontend, and Full-Stack internship roles.',
         contactTagline: 'Onsite, hybrid, or remote.',
       },
       actions: {
         cv: 'Download CV',
         copyEmail: 'Copy Email',
-        copied: 'Email copied to clipboard',
         preview: 'Preview',
         verify: 'Verify',
         viewLive: 'View Live',
@@ -149,8 +137,6 @@ export const portfolioData: PortfolioData = {
         empty: 'Belum ada item pada kategori ini.',
       },
       sections: {
-        impactLabel: 'Ringkasan',
-        impactTitle: 'Capaian utama',
         experienceLabel: 'Pengalaman',
         experienceTitle: 'Pengalaman & Peran',
         caseLabel: 'Studi Kasus',
@@ -162,9 +148,6 @@ export const portfolioData: PortfolioData = {
         projectsTitle: 'Proyek & Implementasi Teknis',
         skillsLabel: 'Perangkat',
         skillsTitle: 'Kompetensi, Alat & Literasi Teknis',
-        capabilities: 'Kompetensi PM',
-        tools: 'Alat PM',
-        technical: 'Literasi Teknis',
         certifications: 'Sertifikasi',
         inProgress: 'Rencana',
         nextUp: 'Berikutnya',
@@ -178,14 +161,12 @@ export const portfolioData: PortfolioData = {
         approach: 'Langkah Eksekusi',
         risks: 'Risiko & Mitigasi',
         results: 'Hasil',
-        reflection: 'Refleksi',
         contactHeading: 'Terbuka untuk posisi magang Project Coordinator, Frontend, dan Full-Stack.',
         contactTagline: 'Onsite, hybrid, atau remote.',
       },
       actions: {
         cv: 'Unduh CV',
         copyEmail: 'Salin Email',
-        copied: 'Alamat email disalin',
         preview: 'Lihat Foto',
         verify: 'Verifikasi',
         viewLive: 'Buka Situs',
@@ -771,11 +752,9 @@ export const portfolioData: PortfolioData = {
       live: '',
       tech: ['Flutter', 'Dart', 'TensorFlow Lite', 'SQLite', 'Provider', 'Supabase'],
       en: {
-        subtitle: 'Batik motif recognition and learning Android app',
         description: 'Android app for Indonesian batik recognition and learning, featuring on-device TensorFlow Lite scanning, offline SQLite catalog, practice quizzes, and curated video modules (v1.0.0 release).',
       },
       idLang: {
-        subtitle: 'Aplikasi Android pengenalan dan edukasi motif batik',
         description: 'Aplikasi Android pengenalan dan edukasi motif batik Indonesia, dengan pemindaian TensorFlow Lite on-device, katalog offline SQLite, kuis latihan, dan modul video terkurasi (rilis v1.0.0).',
       },
       images: [
@@ -798,11 +777,9 @@ export const portfolioData: PortfolioData = {
       live: '',
       tech: ['Flutter', 'Riverpod', 'SQLite', 'Firebase', 'GitHub Actions'],
       en: {
-        subtitle: 'Mobile delivery with a measurable quality gate',
         description: 'Clean Architecture, offline-first SQLite, FCM, and Gemini SSE, backed by 65 automated tests (67.52% coverage) and a CI gate running analyze, format, and test across 8 projects.',
       },
       idLang: {
-        subtitle: 'Aplikasi mobile dengan quality gate terukur',
         description: 'Clean Architecture, SQLite offline-first, FCM, dan Gemini SSE, didukung 65 tes otomatis (cakupan 67,52%) serta gate CI untuk analyze, format, dan test di 8 proyek.',
       },
       images: [],
@@ -817,11 +794,9 @@ export const portfolioData: PortfolioData = {
       live: 'https://tulusbesar.com/',
       tech: ['Laravel', 'Filament', 'MySQL', 'Docker'],
       en: {
-        subtitle: 'Village information system, KKN',
         description: 'Village system with 13 Filament resources, 3 services, map input, Google sign-in, and QR, PDF, and Word generation. Running at tulusbesar.com.',
       },
       idLang: {
-        subtitle: 'Sistem informasi desa, KKN',
         description: 'Sistem desa dengan 13 resource Filament, 3 service, input peta, login Google, serta pembuatan QR, PDF, dan Word. Berjalan di tulusbesar.com.',
       },
       images: [
@@ -844,11 +819,9 @@ export const portfolioData: PortfolioData = {
       live: '',
       tech: ['Laravel', 'Filament', 'Blade', 'Tailwind CSS', 'Vite'],
       en: {
-        subtitle: 'Student internship platform, full-stack modules',
         description: 'Filament CRUD resources (lecturers, mentors, vacancies, logbooks), Mitra HasManyThrough model relations, and Blade interfaces for Polinema JTI internship workflows.',
       },
       idLang: {
-        subtitle: 'Platform magang mahasiswa, modul full-stack',
         description: 'CRUD resource Filament (dosen, mentor, lowongan, logbook), relasi model HasManyThrough Mitra, serta antarmuka Blade untuk alur magang JTI Polinema.',
       },
       images: [],
@@ -863,11 +836,9 @@ export const portfolioData: PortfolioData = {
       live: '',
       tech: ['Java 17', 'PostgreSQL', 'HikariCP', 'JFreeChart', 'Apache POI'],
       en: {
-        subtitle: 'Desktop POS and inventory, single-owner build',
         description: 'Point-of-sale system (v2.0) with role-based access, automatic stock updates, 58mm receipt printing, Excel export, and chart analytics.',
       },
       idLang: {
-        subtitle: 'POS dan inventori desktop, dikerjakan sendiri',
         description: 'Sistem kasir (v2.0) dengan akses berbasis peran, pembaruan stok otomatis, cetak struk 58mm, ekspor Excel, dan analitik grafik.',
       },
       images: [],
@@ -882,11 +853,9 @@ export const portfolioData: PortfolioData = {
       live: '',
       tech: ['PHP', 'PostgreSQL', 'Bootstrap'],
       en: {
-        subtitle: 'Laboratory website, Project-Based Learning',
         description: 'Website for the Network and Cyber Security Lab, built to share research and teaching material as part of a semester project.',
       },
       idLang: {
-        subtitle: 'Website laboratorium, Pembelajaran Berbasis Proyek',
         description: 'Website Laboratorium Network and Cyber Security untuk berbagi riset dan materi ajar sebagai bagian dari proyek semester.',
       },
       images: [

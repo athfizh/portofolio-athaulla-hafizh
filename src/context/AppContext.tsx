@@ -70,6 +70,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const toastTimer = useRef<number | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
   const showToast = useCallback((message: string, icon = '✓') => {
     setToast({ visible: true, message, icon });
     if (toastTimer.current) window.clearTimeout(toastTimer.current);
@@ -122,24 +128,32 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       setTheme((prev) => {
         const next: Theme = prev === 'dark' ? 'light' : 'dark';
         if (showFeedback) {
-          showToast(next === 'dark' ? 'Dark theme enabled' : 'Light theme enabled', '🌓');
+          const msg =
+            lang === 'id'
+              ? next === 'dark'
+                ? 'Tema gelap diaktifkan'
+                : 'Tema terang diaktifkan'
+              : next === 'dark'
+                ? 'Dark theme enabled'
+                : 'Light theme enabled';
+          showToast(msg, '🌓');
         }
         return next;
       });
     },
-    [showToast]
+    [lang, showToast]
   );
 
   const copyEmail = useCallback(
     async (email: string) => {
       const ok = await copyToClipboard(email);
       if (ok) {
-        showToast(`Email copied: ${email}`, '✓');
+        showToast(lang === 'id' ? `Email disalin: ${email}` : `Email copied: ${email}`, '✓');
       } else {
-        showToast('Failed to copy', '✕');
+        showToast(lang === 'id' ? 'Gagal menyalin' : 'Failed to copy', '✕');
       }
     },
-    [showToast]
+    [lang, showToast]
   );
 
   const openLightbox = useCallback((src: string, caption: string) => {

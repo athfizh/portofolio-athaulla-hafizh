@@ -28,7 +28,6 @@ export interface ResumeVariant {
 export interface Profile {
   name: string;
   email: string;
-  resume: BilingualText | string;
   resumes: ResumeVariant[];
   photo: string;
   social: {
@@ -57,8 +56,6 @@ export interface UiLocale {
     empty: string;
   };
   sections: {
-    impactLabel: string;
-    impactTitle: string;
     experienceLabel: string;
     experienceTitle: string;
     caseLabel: string;
@@ -70,9 +67,6 @@ export interface UiLocale {
     projectsTitle: string;
     skillsLabel: string;
     skillsTitle: string;
-    capabilities: string;
-    tools: string;
-    technical: string;
     certifications: string;
     inProgress: string;
     nextUp: string;
@@ -86,14 +80,12 @@ export interface UiLocale {
     approach: string;
     risks: string;
     results: string;
-    reflection: string;
     contactHeading: string;
     contactTagline: string;
   };
   actions: {
     cv: string;
     copyEmail: string;
-    copied: string;
     preview: string;
     verify: string;
     viewLive: string;
@@ -186,7 +178,6 @@ export interface CaseStudyItem {
 }
 
 export interface ProjectLocale {
-  subtitle: string;
   description: string;
 }
 

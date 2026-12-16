@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export interface ScrollState {
+interface ScrollState {
   scrolled: boolean;
   progress: number;
   showBackToTop: boolean;

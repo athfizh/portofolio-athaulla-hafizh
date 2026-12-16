@@ -82,6 +82,12 @@ describe('Portfolio React Application', () => {
     fireEvent.click(firstMobileLink);
     expect(hamburger).toHaveAttribute('aria-expanded', 'false');
     expect(mobileMenu).not.toHaveClass('is-open');
+
+    fireEvent.click(hamburger);
+    expect(mobileMenu).toHaveClass('is-open');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(hamburger).toHaveAttribute('aria-expanded', 'false');
+    expect(mobileMenu).not.toHaveClass('is-open');
   });
 
   it('opens command palette, filters actions, shows empty state, and closes with Escape', () => {
