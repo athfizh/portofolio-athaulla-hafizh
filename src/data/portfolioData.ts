@@ -339,7 +339,15 @@ export const portfolioData: PortfolioData = {
           'Berkontribusi pada rilis produksi yang berjalan di tulusbesar.com.',
         ],
       },
-      images: [],
+      images: [
+        {
+          src: '/src/assets/projects/Tulusbesar.webp',
+          caption: {
+            en: 'Tulusbesar Village Information System launch coverage on tulusbesar.com (KKN Polinema)',
+            id: 'Publikasi peluncuran Website tulusbesar.com bersama tim KKN TI Polinema',
+          },
+        },
+      ],
     },
     {
       id: 'exp-4',
@@ -751,7 +759,15 @@ export const portfolioData: PortfolioData = {
         subtitle: 'Aplikasi Android pengenalan dan edukasi motif batik',
         description: 'Aplikasi Android pengenalan dan edukasi motif batik Indonesia, dengan pemindaian TensorFlow Lite on-device, katalog offline SQLite, kuis latihan, dan modul video terkurasi (rilis v1.0.0).',
       },
-      images: [],
+      images: [
+        {
+          src: '/src/assets/projects/Kenali Batikmu.webp',
+          caption: {
+            en: 'Kenali Batikmu development team, JTI Politeknik Negeri Malang',
+            id: 'Tim pengembang Kenali Batikmu, Jurusan Teknologi Informasi Polinema',
+          },
+        },
+      ],
     },
     {
       id: '02',
@@ -787,7 +803,15 @@ export const portfolioData: PortfolioData = {
         subtitle: 'Sistem informasi desa, KKN',
         description: 'Sistem desa dengan 13 resource Filament, 3 service, input peta, login Google, serta pembuatan QR, PDF, dan Word. Berjalan di tulusbesar.com.',
       },
-      images: [],
+      images: [
+        {
+          src: '/src/assets/projects/Tulusbesar.webp',
+          caption: {
+            en: 'Tulusbesar Village Information System launch coverage on tulusbesar.com (KKN Polinema)',
+            id: 'Publikasi peluncuran Website tulusbesar.com bersama tim KKN TI Polinema',
+          },
+        },
+      ],
     },
     {
       id: '04',
