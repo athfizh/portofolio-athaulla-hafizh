@@ -40,10 +40,14 @@ export function Lightbox() {
       aria-modal="true"
       aria-label="Image preview"
       aria-hidden={!lightbox.open}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeLightbox();
-      }}
     >
+      <button
+        type="button"
+        className="modal-scrim-btn"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={closeLightbox}
+      />
       <div className="lightbox-content-wrap">
         <button
           ref={closeBtnRef}

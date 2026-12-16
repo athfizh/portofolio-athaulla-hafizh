@@ -85,7 +85,8 @@ export function CaseStudies() {
                       rel="noopener noreferrer"
                       className="link-quiet link-xs"
                     >
-                      {uLang.actions.viewLive} <ArrowIcon />
+                      {cs.link.includes('github.com') ? uLang.actions.viewCode : uLang.actions.viewLive}{' '}
+                      <ArrowIcon />
                     </a>
                   </div>
                 )}

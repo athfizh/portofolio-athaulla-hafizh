@@ -1,13 +1,13 @@
 <!doctype html>
 <!--
-  Source for public/og-card.jpg, the link preview card. Not part of the Vite build.
+  Source for public/og-card-v2.jpg, the link preview card. Not part of the Vite build.
 
   Regenerate after editing (needs network for the Google fonts):
     & "$env:ProgramFiles (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new `
       --hide-scrollbars --force-device-scale-factor=2 --window-size=1200,630 `
       --virtual-time-budget=9000 --screenshot="$env:TEMP\og.png" `
       "file:///C:/laragon/www/portofolio-athaulla-hafizh/og-image.html"
-    ffmpeg -y -i "$env:TEMP\og.png" -vf "scale=1200:630:flags=lanczos" -q:v 3 public/og-card.jpg
+    ffmpeg -y -i "$env:TEMP\og.png" -vf "scale=1200:630:flags=lanczos" -q:v 3 public/og-card-v2.jpg
 
   The 2x capture keeps the type sharp once WhatsApp or LinkedIn re-encodes it.
   Keep the og:image URL free of query strings: WhatsApp's crawler drops the
@@ -68,7 +68,7 @@
   .rule { height: 1px; background: var(--rule); }
   .rule-top { margin: 26px 0 22px; }
 
-  .stats { display: flex; gap: 56px; }
+  .stats { display: flex; gap: 46px; }
   .stat .num {
     font-family: 'Instrument Sans', sans-serif;
     font-weight: 600; font-size: 54px; line-height: 1;
@@ -125,29 +125,29 @@
   <div class="copy">
     <div class="kicker"><span class="dot"></span><span>Politeknik Negeri Malang</span></div>
     <h1 class="name">Athaulla Hafizh</h1>
-    <p class="role">Project Coordination &amp; Technical Delivery</p>
-    <p class="lede">Sets the stage gates, tracker, and document SOP for 10 programs at HMTI Polinema, and builds the Laravel and Flutter modules inside them.</p>
+    <p class="role">Project Coordination, Frontend &amp; Full-Stack Delivery</p>
+    <p class="lede">Coordinates 10 programs across 5 departments at HMTI Polinema, and builds software with React, TypeScript, Laravel, and Flutter.</p>
 
     <div class="rule rule-top"></div>
     <div class="stats">
-      <div class="stat"><div class="num">60+</div><div class="lbl">Members</div></div>
-      <div class="stat"><div class="num">5</div><div class="lbl">Departments</div></div>
-      <div class="stat"><div class="num">10</div><div class="lbl">Programs</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">Projects</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">Certifications</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Awards</div></div>
       <div class="stat"><div class="num">3.86</div><div class="lbl">GPA / 4.00</div></div>
     </div>
 
-    <div class="credits"><span class="tag">Award</span><span>3rd Place, Smart City, INTERKOM 2025</span></div>
+    <div class="credits"><span class="tag">Award</span><span>3rd Place, Smart City, INTERKOM 2025 &middot; 2nd Place, English Speech 2026</span></div>
 
     <div class="spacer"></div>
 
-    <div class="status"><span class="live"></span><b>Open</b><span>Project Coordinator &amp; PM internship roles</span></div>
+    <div class="status"><span class="live"></span><b>Open</b><span>Project Coordinator, Frontend &amp; Full-Stack roles</span></div>
     <div class="foot">
       <strong>Chairman, HMTI Polinema 2026/2027</strong>
       <span class="sep"></span><span>athaullahafizh@gmail.com</span>
       <span class="sep"></span><span>athfizh.github.io</span>
     </div>
   </div>
-  <div class="photo"><div class="frame"><img src="src/assets/profile.jpg" alt="Athaulla Hafizh"></div></div>
+  <div class="photo"><div class="frame"><img src="src/assets/profile.webp" alt="Athaulla Hafizh"></div></div>
 </div>
 </body>
 </html>

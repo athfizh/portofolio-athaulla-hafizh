@@ -30,6 +30,9 @@ interface AppContextValue {
   openCmd: () => void;
   closeCmd: () => void;
   toggleCmd: () => void;
+  cvOpen: boolean;
+  openCv: () => void;
+  closeCv: () => void;
   appReady: boolean;
   markAppReady: () => void;
 }
@@ -62,6 +65,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<ToastState>({ visible: false, message: '', icon: '✓' });
   const [lightbox, setLightbox] = useState<LightboxState>({ open: false, src: '', caption: '' });
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
   const [appReady, setAppReady] = useState(false);
 
   const toastTimer = useRef<number | null>(null);
@@ -149,6 +153,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const openCmd = useCallback(() => setCmdOpen(true), []);
   const closeCmd = useCallback(() => setCmdOpen(false), []);
   const toggleCmd = useCallback(() => setCmdOpen((prev) => !prev), []);
+  const openCv = useCallback(() => setCvOpen(true), []);
+  const closeCv = useCallback(() => setCvOpen(false), []);
 
   const markAppReady = useCallback(() => {
     document.documentElement.classList.add('app-ready');
@@ -157,12 +163,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // Lock body scroll when any modal is open
   useEffect(() => {
-    if (lightbox.open || cmdOpen) {
+    if (lightbox.open || cmdOpen || cvOpen) {
       document.body.style.overflow = 'hidden';
     } else if (appReady) {
       document.body.style.overflow = '';
     }
-  }, [lightbox.open, cmdOpen, appReady]);
+  }, [lightbox.open, cmdOpen, cvOpen, appReady]);
 
   // Global Cmd/Ctrl+K shortcut
   useEffect(() => {
@@ -194,6 +200,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         openCmd,
         closeCmd,
         toggleCmd,
+        cvOpen,
+        openCv,
+        closeCv,
         appReady,
         markAppReady,
       }}

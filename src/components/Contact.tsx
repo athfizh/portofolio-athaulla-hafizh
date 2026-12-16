@@ -3,11 +3,9 @@ import { portfolioData } from '../data/portfolioData';
 import { ArrowIcon } from './ArrowIcon';
 
 export function Contact() {
-  const { lang, copyEmail } = useApp();
-  const { email, social, resume } = portfolioData.profile;
+  const { lang, copyEmail, openCv } = useApp();
+  const { email, social } = portfolioData.profile;
   const uLang = portfolioData.ui[lang];
-
-  const resumeHref = typeof resume === 'string' ? resume : resume[lang] || resume.en;
 
   return (
     <section id="contact">
@@ -61,16 +59,9 @@ export function Contact() {
                 Instagram <ArrowIcon />
               </a>
             )}
-            {resumeHref && (
-              <a
-                href={resumeHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-link"
-              >
-                {uLang.actions.cv} <ArrowIcon />
-              </a>
-            )}
+            <button type="button" onClick={openCv} className="contact-copy">
+              {uLang.actions.cv} <ArrowIcon />
+            </button>
           </div>
         </div>
       </div>

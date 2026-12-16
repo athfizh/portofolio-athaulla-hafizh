@@ -97,7 +97,7 @@ describe('Portfolio React Application', () => {
     fireEvent.change(input, { target: { value: 'nonexistent-xyz' } });
     expect(screen.getByText('No matching commands.')).toBeInTheDocument();
 
-    fireEvent.keyDown(dialog, { key: 'Escape' });
+    fireEvent.keyDown(window, { key: 'Escape' });
     expect(dialog).not.toHaveClass('open');
   });
 
@@ -139,9 +139,25 @@ describe('Portfolio React Application', () => {
 
     const input = screen.getByPlaceholderText('Type a command or search a section');
     fireEvent.change(input, { target: { value: 'Toggle Dark' } });
-    fireEvent.keyDown(dialog, { key: 'Enter' });
+    fireEvent.keyDown(window, { key: 'Enter' });
 
     expect(dialog).not.toHaveClass('open');
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+  });
+
+  it('opens CV track selector modal with PM, Frontend, and Full-Stack options and closes cleanly', () => {
+    render(<App />);
+
+    const heroCvBtn = screen.getAllByRole('button', { name: /download cv/i })[0];
+    fireEvent.click(heroCvBtn);
+
+    const cvDialog = screen.getByRole('dialog', { name: 'Select CV Track' });
+    expect(cvDialog).toHaveClass('open');
+    expect(within(cvDialog).getByText('Project Coordinator')).toBeInTheDocument();
+    expect(within(cvDialog).getByText('Frontend Developer')).toBeInTheDocument();
+    expect(within(cvDialog).getByText('Full-Stack Developer')).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(cvDialog).not.toHaveClass('open');
   });
 });

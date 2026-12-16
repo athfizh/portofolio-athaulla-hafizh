@@ -10,7 +10,7 @@ interface CommandAction {
 }
 
 export function CommandPalette() {
-  const { cmdOpen, closeCmd, lang, setLang, toggleTheme, copyEmail } = useApp();
+  const { cmdOpen, closeCmd, openCv, lang, setLang, toggleTheme, copyEmail } = useApp();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -19,11 +19,6 @@ export function CommandPalette() {
   const listRef = useRef<HTMLDivElement | null>(null);
 
   const uLang = portfolioData.ui[lang];
-
-  const resumeHref =
-    typeof portfolioData.profile.resume === 'string'
-      ? portfolioData.profile.resume
-      : portfolioData.profile.resume[lang] || portfolioData.profile.resume.en;
 
   const actions = useMemo<CommandAction[]>(() => {
     const isId = lang === 'id';
@@ -92,7 +87,7 @@ export function CommandPalette() {
         id: 'act-cv',
         label: isId ? 'Unduh CV' : 'Download CV',
         badge: isId ? 'Tautan' : 'Link',
-        run: () => window.open(resumeHref, '_blank', 'noopener,noreferrer'),
+        run: () => openCv(),
       },
       {
         id: 'act-linkedin',
@@ -113,7 +108,7 @@ export function CommandPalette() {
         run: () => window.print(),
       },
     ];
-  }, [lang, resumeHref, setLang, toggleTheme, copyEmail]);
+  }, [lang, openCv, setLang, toggleTheme, copyEmail]);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -146,29 +141,36 @@ export function CommandPalette() {
     }
   }, [activeIndex]);
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      closeCmd();
-    } else if (e.key === 'ArrowDown') {
-      e.preventDefault();
-      if (filtered.length > 0) {
-        setActiveIndex((prev) => (prev + 1) % filtered.length);
-      }
-    } else if (e.key === 'ArrowUp') {
-      e.preventDefault();
-      if (filtered.length > 0) {
-        setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
-      }
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      const target = filtered[activeIndex];
-      if (target) {
-        target.run();
+  useEffect(() => {
+    if (!cmdOpen) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         closeCmd();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (filtered.length > 0) {
+          setActiveIndex((prev) => (prev + 1) % filtered.length);
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (filtered.length > 0) {
+          setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
+        }
+      } else if (e.key === 'Enter') {
+        const target = filtered[activeIndex];
+        if (target) {
+          e.preventDefault();
+          target.run();
+          closeCmd();
+        }
       }
-    }
-  };
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [cmdOpen, filtered, activeIndex, closeCmd]);
 
   return (
     <div
@@ -178,11 +180,14 @@ export function CommandPalette() {
       aria-modal="true"
       aria-label="Command Menu"
       aria-hidden={!cmdOpen}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) closeCmd();
-      }}
-      onKeyDown={handleKeyDown}
     >
+      <button
+        type="button"
+        className="modal-scrim-btn"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={closeCmd}
+      />
       <div className="cmd-modal">
         <div className="cmd-input-wrap">
           <label htmlFor="cmd-input" className="sr-only">

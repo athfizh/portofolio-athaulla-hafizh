@@ -17,10 +17,18 @@ export interface ProfileLocale {
   tagline: string;
 }
 
+export interface ResumeVariant {
+  id: 'pm' | 'frontend' | 'fullstack';
+  title: BilingualText;
+  subtitle: BilingualText;
+  links: BilingualText;
+}
+
 export interface Profile {
   name: string;
   email: string;
   resume: BilingualText | string;
+  resumes: ResumeVariant[];
   photo: string;
   social: {
     linkedin: string;
@@ -77,6 +85,8 @@ export interface UiLocale {
     viewCode: string;
     cmdPlaceholder: string;
     noCmdResults: string;
+    cvModalTitle: string;
+    cvModalSubtitle: string;
   };
 }
 

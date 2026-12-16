@@ -4,11 +4,52 @@ export const portfolioData: PortfolioData = {
   profile: {
     name: 'Athaulla Hafizh',
     email: 'athaullahafizh@gmail.com',
-    // TODO: replace with per-file Drive links once the new PDFs are uploaded.
+    // TODO: replace each per-file Drive link once the Frontend & Full-Stack PDFs are uploaded.
     resume: {
       en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
       id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
     },
+    resumes: [
+      {
+        id: 'pm',
+        title: { en: 'Project Coordinator', id: 'Koordinator Proyek' },
+        subtitle: {
+          en: 'Program delivery, stage gates, risk tracking & quality assurance',
+          id: 'Delivery program, stage gate, pelacakan risiko & penjaminan mutu',
+        },
+        links: {
+          // TODO: replace with direct Google Drive file URL for Project Coordinator EN / ID PDFs
+          en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
+          id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
+        },
+      },
+      {
+        id: 'frontend',
+        title: { en: 'Frontend Developer', id: 'Pengembang Frontend' },
+        subtitle: {
+          en: 'React, TypeScript, Tailwind CSS, Blade, accessibility & UI systems',
+          id: 'React, TypeScript, Tailwind CSS, Blade, aksesibilitas & sistem UI',
+        },
+        links: {
+          // TODO: replace with direct Google Drive file URL for Frontend EN / ID PDFs
+          en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
+          id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
+        },
+      },
+      {
+        id: 'fullstack',
+        title: { en: 'Full-Stack Developer', id: 'Pengembang Full-Stack' },
+        subtitle: {
+          en: 'Laravel, Filament, Flutter, React, MySQL, PostgreSQL & Docker',
+          id: 'Laravel, Filament, Flutter, React, MySQL, PostgreSQL & Docker',
+        },
+        links: {
+          // TODO: replace with direct Google Drive file URL for Full-Stack EN / ID PDFs
+          en: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
+          id: 'https://drive.google.com/drive/folders/1TEQkw_c4-IkZZ1w-0VKEo9w33Mt8_yRt?usp=sharing',
+        },
+      },
+    ],
     photo: '/src/assets/profile.webp',
     social: {
       linkedin: 'https://www.linkedin.com/in/athaullahafizh/',
@@ -81,6 +122,8 @@ export const portfolioData: PortfolioData = {
         viewCode: 'GitHub',
         cmdPlaceholder: 'Type a command or search a section',
         noCmdResults: 'No matching commands.',
+        cvModalTitle: 'Select CV Track',
+        cvModalSubtitle: 'Choose the role-focused CV and language version (PDF on Google Drive).',
       },
     },
     id: {
@@ -136,6 +179,8 @@ export const portfolioData: PortfolioData = {
         viewCode: 'GitHub',
         cmdPlaceholder: 'Ketik perintah atau cari bagian',
         noCmdResults: 'Perintah tidak ditemukan.',
+        cvModalTitle: 'Pilih Versi CV',
+        cvModalSubtitle: 'Pilih fokus peran dan bahasa CV yang ingin dibuka (PDF di Google Drive).',
       },
     },
   },
@@ -585,6 +630,56 @@ export const portfolioData: PortfolioData = {
           '65 tes otomatis lulus dengan cakupan 67,52%.',
           'CI hijau di 8 proyek mingguan, dengan artefak APK dan AAB pada minggu rilis.',
           'Regresi sekarang menggagalkan pipeline, bukan sampai ke demo.',
+        ],
+      },
+    },
+    {
+      id: 'cs-5',
+      slug: 'portfolio-react-architecture',
+      period: { en: 'Dec 2026', id: 'Des 2026' },
+      role: { en: 'Frontend & Full-Stack Engineer', id: 'Pengembang Frontend & Full-Stack' },
+      focus: ['React 18 & TypeScript', 'Vite CSP (SHA-256)', 'Vitest & ESLint CI', 'HD WebP Pipeline'],
+      link: 'https://github.com/athfizh/portofolio-athaulla-hafizh',
+      en: {
+        title: 'Re-architecting the Portfolio in React, TypeScript & CI',
+        context: 'The earlier vanilla JavaScript setup re-rendered whole DOM sections via innerHTML on language toggles and lacked type safety, linting, or automated tests before publishing to GitHub Pages.',
+        scope: 'Full migration to React 18 and strict TypeScript, CSP hardening, HD WebP asset pipeline, automated UI tests, and GitHub Actions CI gates.',
+        approach: [
+          'Separated strict TypeScript configurations for browser code (tsconfig.json) and Vite build tooling (tsconfig.node.json).',
+          'Centralized language (EN/ID), theme, toast, lightbox, command palette, and CV selector in React Context without innerHTML DOM resets.',
+          'Kept the custom Vite build plugin injecting a SHA-256 Content-Security-Policy meta tag for inline JSON-LD without script unsafe-inline.',
+          'Converted local photography from JPG to Q96 HD WebP (cutting hero profile.webp from 242.9 KB to 119.5 KB) and loaded Google Fonts non-blocking.',
+        ],
+        risks: [
+          'Breaking GitHub Pages routing or asset resolution under the /portofolio-athaulla-hafizh/ subpath.',
+          'Double lossy compression softening documentation photos during format conversion.',
+          'Regressions in mobile menu, keyboard modals, or theme toggles without automated verification.',
+        ],
+        results: [
+          '13 Vitest and React Testing Library checks plus ESLint (react-hooks, jsx-a11y) and strict tsc run in GitHub Actions before deploy.',
+          'Hero photo weight reduced by 50.8% at Q96 HD WebP with zero runtime dependencies beyond React.',
+          'Verified production build serving live at athfizh.github.io/portofolio-athaulla-hafizh.',
+        ],
+      },
+      idLang: {
+        title: 'Merancang Ulang Portofolio dengan React, TypeScript & CI',
+        context: 'Implementasi vanilla JavaScript sebelumnya merender ulang seluruh blok DOM lewat innerHTML saat ganti bahasa, serta belum memiliki type safety, linter, maupun tes otomatis sebelum terbit ke GitHub Pages.',
+        scope: 'Migrasi penuh ke React 18 dan TypeScript ketat, penguatan CSP, pipeline aset HD WebP, tes UI otomatis, dan gate CI GitHub Actions.',
+        approach: [
+          'Memisahkan konfigurasi TypeScript ketat untuk kode browser (tsconfig.json) dan tooling build Vite (tsconfig.node.json).',
+          'Memusatkan state bahasa (EN/ID), tema, toast, lightbox, command palette, dan pemilih CV di React Context tanpa reset innerHTML.',
+          'Mempertahankan plugin Vite khusus yang menyuntikkan Content-Security-Policy SHA-256 untuk JSON-LD inline tanpa unsafe-inline pada script.',
+          'Mengonversi foto lokal dari JPG ke HD WebP Q96 (memangkas profile.webp dari 242,9 KB menjadi 119,5 KB) serta memuat font secara non-blocking.',
+        ],
+        risks: [
+          'Path aset atau routing GitHub Pages rusak di bawah sub-path /portofolio-athaulla-hafizh/.',
+          'Kompresi lossy ganda membuat foto dokumentasi menjadi buram saat konversi format.',
+          'Regresi pada menu mobile, navigasi keyboard modal, atau toggle tema tanpa pengujian otomatis.',
+        ],
+        results: [
+          '13 skenario tes Vitest & React Testing Library ditambah ESLint (react-hooks, jsx-a11y) dan tsc ketat berjalan otomatis di GitHub Actions sebelum deploy.',
+          'Ukuran foto profil turun 50,8% pada kualitas HD WebP Q96 dengan nol dependensi runtime selain React.',
+          'Build produksi terverifikasi aktif di athfizh.github.io/portofolio-athaulla-hafizh.',
         ],
       },
     },

@@ -1555,12 +1555,25 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
 
 .lightbox-content-wrap {
   position: relative;
+  z-index: 1;
   max-width: 900px;
   width: 100%;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.modal-scrim-btn {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: default;
 }
 
 .lightbox-close-btn {
@@ -1778,6 +1791,8 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
 .cmd-backdrop.open { display: flex; }
 
 .cmd-modal {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 520px;
   background: var(--card);
@@ -1814,6 +1829,129 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   text-align: center;
   color: var(--muted);
   font-size: 0.8125rem;
+}
+
+/* ─── CV selector modal ─────────────────────────────────────── */
+.cv-modal {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
+}
+
+.cv-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.cv-modal-title {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.cv-modal-sub {
+  margin-top: 0.3rem;
+  font-size: 0.78125rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.cv-modal-close {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+
+.cv-modal-close:hover { border-color: var(--ink); }
+
+.cv-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.cv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  background: var(--paper-2);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+@media (min-width: 540px) {
+  .cv-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.cv-card-title {
+  font-family: 'Instrument Sans', sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.cv-card-sub {
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.cv-card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cv-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 38px;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--card);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.cv-lang-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .cmd-item {
@@ -1898,7 +2036,7 @@ button:focus-visible,
 /* ─── Print ─────────────────────────────────────────────────── */
 @media print {
   body { background: #fff !important; color: #000 !important; }
-  #navbar, #back-to-top, .toast-container, .cmd-backdrop, #lightbox-modal,
+  #navbar, #back-to-top, .toast-container, .cmd-backdrop, #lightbox-modal, #cv-backdrop,
   .cursor-dot, .cursor-ring, .preloader, .hero-panel, .doc-thumb-btn {
     display: none !important;
   }

@@ -104,7 +104,7 @@ function StatValue({ value, appReady }: { value: string; appReady: boolean }) {
 }
 
 export function About() {
-  const { lang, copyEmail, appReady } = useApp();
+  const { lang, copyEmail, appReady, openCv } = useApp();
   const { profile, about, panel, impact, languages, ui } = portfolioData;
 
   const pLang = profile[lang];
@@ -112,9 +112,6 @@ export function About() {
   const uLang = ui[lang];
   const panelData = panel[lang];
   const impactItems = impact[lang];
-
-  const resumeHref =
-    typeof profile.resume === 'string' ? profile.resume : profile.resume[lang] || profile.resume.en;
 
   const heroLines =
     lang === 'id'
@@ -150,16 +147,13 @@ export function About() {
             </p>
 
             <div className="hero-actions" data-reveal data-reveal-delay="240">
-              {resumeHref && (
-                <a
-                  href={resumeHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-solid"
-                >
-                  {uLang.actions.cv} <ArrowIcon />
-                </a>
-              )}
+              <button
+                type="button"
+                onClick={openCv}
+                className="btn-solid"
+              >
+                {uLang.actions.cv} <ArrowIcon />
+              </button>
               <a href="#case-studies" className="link-quiet">
                 {uLang.sections.caseLabel} <ArrowIcon />
               </a>

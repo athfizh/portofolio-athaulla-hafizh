@@ -15,6 +15,7 @@ import { Lightbox } from './components/Lightbox';
 import { BackToTop } from './components/BackToTop';
 import { Toast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
+import { CvModal } from './components/CvModal';
 
 export function PortfolioShell() {
   const { appReady, lang } = useApp();
@@ -48,6 +49,7 @@ export function PortfolioShell() {
       <BackToTop visible={showBackToTop} />
       <Toast />
       <CommandPalette />
+      <CvModal />
     </>
   );
 }
