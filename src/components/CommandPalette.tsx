@@ -142,6 +142,8 @@ export function CommandPalette() {
     );
   }, [actions, query]);
 
+  const safeActiveIndex = filtered.length > 0 ? Math.min(activeIndex, filtered.length - 1) : 0;
+
   useEffect(() => {
     setActiveIndex(0);
   }, [query, cmdOpen]);
@@ -190,7 +192,7 @@ export function CommandPalette() {
           setActiveIndex((prev) => (prev - 1 + filtered.length) % filtered.length);
         }
       } else if (e.key === 'Enter') {
-        const target = filtered[activeIndex];
+        const target = filtered[safeActiveIndex];
         if (target) {
           e.preventDefault();
           target.run();
@@ -201,7 +203,7 @@ export function CommandPalette() {
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [cmdOpen, filtered, activeIndex, closeCmd]);
+  }, [cmdOpen, filtered, safeActiveIndex, closeCmd]);
 
   return (
     <div
@@ -244,7 +246,10 @@ export function CommandPalette() {
             className="cmd-input"
             type="text"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setActiveIndex(0);
+            }}
             placeholder={uLang.actions.cmdPlaceholder}
             autoComplete="off"
             spellCheck={false}
@@ -262,9 +267,9 @@ export function CommandPalette() {
               <button
                 key={item.id}
                 type="button"
-                className={`cmd-item${i === activeIndex ? ' active' : ''}`}
+                className={`cmd-item${i === safeActiveIndex ? ' active' : ''}`}
                 role="option"
-                aria-selected={i === activeIndex}
+                aria-selected={i === safeActiveIndex}
                 onMouseEnter={() => setActiveIndex(i)}
                 onClick={() => {
                   item.run();

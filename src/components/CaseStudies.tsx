@@ -5,6 +5,7 @@ import { revealPendingWithin } from '../hooks/useScrollReveal';
 import type { CaseCategory } from '../types/portfolio';
 import { readQueryEnum, syncQueryParam } from '../utils/urlQuery';
 import { ArrowIcon } from './ArrowIcon';
+import { CaseDiagram } from './CaseDiagram';
 
 type CaseFilter = 'all' | CaseCategory;
 const CASE_FILTERS: readonly CaseCategory[] = ['coordination', 'engineering'];
@@ -244,6 +245,7 @@ export function CaseStudies() {
 
                   {isExpanded && (
                     <div id={panelId} className="case-panel">
+                      {cs.diagram && <CaseDiagram diagram={cs.diagram} lang={lang} />}
                       <div className="case-grid">
                         <div className="case-block">
                           <p className="case-block-title">{s.context}</p>

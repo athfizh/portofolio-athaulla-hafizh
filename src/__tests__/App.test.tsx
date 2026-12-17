@@ -287,6 +287,7 @@ describe('Portfolio React Application', () => {
     expect(toggleBtns[0]).toHaveAttribute('aria-expanded', 'true');
     expect(toggleBtns[0]).toHaveTextContent(/hide breakdown/i);
     expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(1);
+    expect(cards[0].querySelector('.arch-diagram')).toBeInTheDocument();
 
     fireEvent.click(toggleBtns[0]);
     expect(cards[0]).toHaveClass('is-visible');

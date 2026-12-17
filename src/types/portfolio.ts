@@ -159,6 +159,17 @@ export interface ExperienceItem {
   images?: GalleryImage[];
 }
 
+export interface DiagramNode {
+  title: BilingualText;
+  detail: BilingualText;
+  highlight?: boolean;
+}
+
+export interface CaseStudyDiagram {
+  label: BilingualText;
+  nodes: DiagramNode[];
+}
+
 export interface CaseStudyLocale {
   title: string;
   summary: string;
@@ -179,6 +190,7 @@ export interface CaseStudyItem {
   role: BilingualText;
   focus: string[];
   link?: string;
+  diagram?: CaseStudyDiagram;
   en: CaseStudyLocale;
   idLang: CaseStudyLocale;
 }

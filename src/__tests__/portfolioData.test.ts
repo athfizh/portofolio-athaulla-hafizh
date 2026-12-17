@@ -35,6 +35,8 @@ describe('portfolioData integrity & privacy', () => {
       expect(cs.idLang.approach.length).toBeGreaterThan(0);
       expect(cs.en.artifacts.length).toBeGreaterThan(0);
       expect(cs.idLang.artifacts.length).toBeGreaterThan(0);
+      expect(cs.diagram).toBeDefined();
+      expect(cs.diagram?.nodes.length).toBeGreaterThanOrEqual(3);
     }
   });
 

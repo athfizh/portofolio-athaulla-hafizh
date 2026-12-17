@@ -423,6 +423,15 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Process Designer', id: 'Perancang Alur Kerja' },
       focus: ['Stage gates', 'Document SOP', 'Tracker design'],
       link: '',
+      diagram: {
+        label: { en: 'Stage-Gate Delivery Flow', id: 'Alur Stage Gate Eksekusi' },
+        nodes: [
+          { title: { en: '01 Proposal Gate', id: '01 Gate Proposal' }, detail: { en: 'SOP & scope sign-off', id: 'SOP & pengesahan' } },
+          { title: { en: '02 Shared Tracker', id: '02 Tracker Tunggal' }, detail: { en: 'Rakor 1-3 + evidence', id: 'Rakor 1-3 + bukti' }, highlight: true },
+          { title: { en: '03 Execution', id: '03 Pelaksanaan' }, detail: { en: 'DIPA / reserve / self', id: 'DIPA / abadi / swadana' } },
+          { title: { en: '04 LPJ Sign-Off', id: '04 Evaluasi LPJ' }, detail: { en: 'Sharing 1-2 archive', id: 'Arsip Sharing 1-2' } },
+        ],
+      },
       en: {
         title: 'Building a Delivery Process from Scratch',
         summary: 'Replaced scattered group-chat status updates with an evidence-backed proposal-to-LPJ stage gate.',
@@ -480,6 +489,15 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Frontend Architect', id: 'Arsitek Frontend' },
       focus: ['React 18 + TS', 'SHA-256 CSP', 'Vitest CI'],
       link: 'https://github.com/athfizh/portofolio-athaulla-hafizh',
+      diagram: {
+        label: { en: 'Frontend & CI Pipeline', id: 'Arsitektur Frontend & CI' },
+        nodes: [
+          { title: { en: 'React 18 + TS', id: 'React 18 + TS' }, detail: { en: 'Strict dual tsconfig', id: 'Dual tsconfig ketat' } },
+          { title: { en: 'AppContext UI', id: 'AppContext UI' }, detail: { en: 'EN/ID, URL sync, trap', id: 'EN/ID, URL, focus trap' }, highlight: true },
+          { title: { en: 'Vite CSP Plugin', id: 'Plugin Vite CSP' }, detail: { en: 'SHA-256 + Q96 WebP', id: 'SHA-256 + WebP Q96' } },
+          { title: { en: 'GitHub Actions', id: 'GitHub Actions' }, detail: { en: 'Lint, 22 tests, Pages', id: 'Lint, 22 tes, Pages' } },
+        ],
+      },
       en: {
         title: 'Re-architecting the Portfolio in React, TypeScript & CI',
         summary: 'Migrated innerHTML DOM mutations to typed React 18 architecture with CSP hashing, HD WebP, and CI gates.',
@@ -537,6 +555,15 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Quality Gate Owner', id: 'Penanggung Jawab Quality Gate' },
       focus: ['Unit/Widget/Integration', 'Fake Repos', 'GitHub Actions'],
       link: 'https://github.com/athfizh/244107020030-mobile-course',
+      diagram: {
+        label: { en: 'Offline Quality Gate Architecture', id: 'Arsitektur Quality Gate Offline' },
+        nodes: [
+          { title: { en: 'Flutter UI', id: 'UI Flutter' }, detail: { en: 'Forms + Riverpod state', id: 'Form + state Riverpod' } },
+          { title: { en: 'Repo Contract', id: 'Kontrak Repo' }, detail: { en: 'Abstract data layer', id: 'Abstraksi sumber data' } },
+          { title: { en: 'Fake Repos', id: 'Fake Repository' }, detail: { en: '65 tests in ~2s offline', id: '65 tes ~2 detik offline' }, highlight: true },
+          { title: { en: 'CI Release Gate', id: 'Gate Rilis CI' }, detail: { en: 'Analyze -> APK / AAB', id: 'Analyze -> APK / AAB' } },
+        ],
+      },
       en: {
         title: 'Designing a 2-Second Offline CI Quality Gate for Flutter',
         summary: 'Built a three-layer automated test suite with fake repositories so regressions fail CI before demo builds.',
@@ -594,6 +621,15 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Backend & Infra Lead', id: 'Pengembang Backend & Docker' },
       focus: ['Laravel + Filament', 'Schema Normalization', 'Docker Compose'],
       link: 'https://tulusbesar.com/',
+      diagram: {
+        label: { en: 'System & Deployment Architecture', id: 'Arsitektur Sistem & Deployment' },
+        nodes: [
+          { title: { en: 'Staff & OAuth', id: 'Perangkat & OAuth' }, detail: { en: 'Google sign-in + map', id: 'Login Google + peta' } },
+          { title: { en: 'Laravel Core', id: 'Core Laravel' }, detail: { en: '13 Filament resources', id: '13 resource Filament' }, highlight: true },
+          { title: { en: '3 Services', id: '3 Service Backend' }, detail: { en: 'DOCX, QR, PDF, Sheets', id: 'DOCX, QR, PDF, Sheets' } },
+          { title: { en: 'Docker Host', id: 'Container Docker' }, detail: { en: 'MySQL -> tulusbesar.com', id: 'MySQL -> tulusbesar.com' } },
+        ],
+      },
       en: {
         title: 'Shipping Tulusbesar Village System in a 30-Day Window',
         summary: 'Normalized paper village ledgers into 13 Filament resources and containerized releases with Docker Compose.',
@@ -651,6 +687,15 @@ export const portfolioData: PortfolioData = {
       role: { en: 'Architecture & Compliance Lead', id: 'Lead Arsitektur & Kepatuhan' },
       focus: ['UU PDP Mapping', 'SATUSEHAT Standard', 'Risk Sequencing'],
       link: '',
+      diagram: {
+        label: { en: 'Compliance-First Referral Flow', id: 'Alur Rujukan Berbasis Kepatuhan' },
+        nodes: [
+          { title: { en: 'Primary Clinic', id: 'Faskes Awal' }, detail: { en: 'Patient intake & triage', id: 'Data pasien & triase' } },
+          { title: { en: 'UU PDP Audit', id: 'Audit UU PDP' }, detail: { en: 'Consent & field privacy', id: 'Persetujuan & privasi' }, highlight: true },
+          { title: { en: 'SATUSEHAT Map', id: 'Skema SATUSEHAT' }, detail: { en: 'Interop payload alignment', id: 'Standar payload medis' } },
+          { title: { en: 'QR Handoff', id: 'Transfer QR' }, detail: { en: 'Hospital intake ready', id: 'Siap diterima RS' } },
+        ],
+      },
       en: {
         title: 'SehatSync: Compliance-First Referral Design',
         summary: 'Sequenced regulatory mapping (UU PDP & SATUSEHAT) ahead of UI prototyping to clear a fixed competition deadline.',
