@@ -44,8 +44,30 @@ jobs:
         run: |
           set -o pipefail
           npm run test:lighthouse 2>&1 | tee lhci-output.log || {
-            SUMMARY=$(tail -n 20 lhci-output.log | tr '\n' ' ')
-            echo "::error title=Lighthouse CI failed::$SUMMARY"
+            node -e "
+              const fs = require('fs');
+              const files = fs.existsSync('.lighthouseci')
+                ? fs.readdirSync('.lighthouseci').filter(f => /^lhr-.*\.json$/.test(f)).sort()
+                : [];
+              if (!files.length) {
+                console.log('::error title=Lighthouse CI failed::' + fs.readFileSync('lhci-output.log', 'utf8').split('\n').slice(-20).join(' | '));
+                process.exit(0);
+              }
+              const lhr = JSON.parse(fs.readFileSync('.lighthouseci/' + files[files.length - 1], 'utf8'));
+              const cats = Object.entries(lhr.categories).map(([k, v]) => k + '=' + Math.round((v.score || 0) * 100)).join(', ');
+              const failing = Object.entries(lhr.audits)
+                .filter(([, a]) => a.score !== null && a.score < 1 && ['error','warning'].length)
+                .filter(([id]) => {
+                  const a11y = lhr.categories.accessibility.auditRefs.some(r => r.id === id && r.weight > 0);
+                  const perf = lhr.categories.performance.auditRefs.some(r => r.id === id && r.weight > 0);
+                  return a11y || perf;
+                })
+                .map(([id, a]) => {
+                  const items = (a.details && a.details.items || []).slice(0, 5).map(it => (it.node && (it.node.snippet || it.node.selector)) || it.explanation || '').filter(Boolean).join('; ');
+                  return id + ' (' + a.score + '): ' + items;
+                });
+              console.log('::error title=Lighthouse Failing Audits::' + cats + ' || ' + failing.join(' || '));
+            "
             exit 1
           }
 
@@ -55,4 +77,5 @@ jobs:
         with:
           name: lighthouse-reports
           path: .lighthouseci
+          include-hidden-files: true
           retention-days: 14
