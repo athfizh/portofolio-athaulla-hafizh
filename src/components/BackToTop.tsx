@@ -1,13 +1,15 @@
+import { useApp } from '../context/AppContext';
 import { smoothScrollToTop } from '../hooks/useScrollSpy';
 
 export function BackToTop({ visible }: { visible: boolean }) {
+  const { lang } = useApp();
   return (
     <button
       id="back-to-top"
       type="button"
       onClick={() => smoothScrollToTop(850)}
       className={`btn-back-to-top${visible ? ' visible' : ''}`}
-      aria-label="Scroll back to top"
+      aria-label={lang === 'id' ? 'Kembali ke atas' : 'Scroll back to top'}
     >
       <svg
         width="15"

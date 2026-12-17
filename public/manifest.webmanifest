@@ -1,0 +1,24 @@
+{
+  "name": "Athaulla Hafizh | Portfolio",
+  "short_name": "Athaulla",
+  "description": "Project Coordination, Frontend & Full-Stack Delivery portfolio of Athaulla Hafizh.",
+  "start_url": "/portofolio-athaulla-hafizh/",
+  "scope": "/portofolio-athaulla-hafizh/",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#14140F",
+  "icons": [
+    {
+      "src": "/portofolio-athaulla-hafizh/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/portofolio-athaulla-hafizh/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

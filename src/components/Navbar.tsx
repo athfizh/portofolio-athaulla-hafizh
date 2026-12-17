@@ -62,8 +62,8 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
               type="button"
               onClick={toggleLang}
               className="tool-btn tool-btn-text"
-              aria-label="Switch Language"
-              title="Switch Language (EN / ID)"
+              aria-label="Switch Language / Ganti Bahasa"
+              title={lang === 'id' ? 'Ganti Bahasa (EN / ID)' : 'Switch Language (EN / ID)'}
             >
               <span className={lang === 'en' ? 'lang-active' : 'lang-inactive'}>EN</span>
               <span className="tool-sep">/</span>
@@ -75,8 +75,8 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
               type="button"
               onClick={openCmd}
               className="tool-btn tool-btn-text tool-btn-mono"
-              aria-label="Command Menu (Ctrl+K)"
-              title="Quick Actions (Ctrl+K)"
+              aria-label={lang === 'id' ? 'Menu Perintah (Ctrl+K)' : 'Command Menu (Ctrl+K)'}
+              title={lang === 'id' ? 'Aksi Cepat (Ctrl+K)' : 'Quick Actions (Ctrl+K)'}
             >
               <span>⌘K</span>
             </button>
@@ -86,8 +86,8 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
               type="button"
               onClick={() => toggleTheme(true)}
               className="tool-btn tool-btn-icon"
-              aria-label="Toggle Theme"
-              title="Toggle Dark/Light Mode"
+              aria-label={lang === 'id' ? 'Ubah Tema' : 'Toggle Theme'}
+              title={lang === 'id' ? 'Ubah Mode Gelap/Terang' : 'Toggle Dark/Light Mode'}
             >
               {theme === 'dark' ? (
                 <svg
@@ -134,7 +134,7 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
             className={`hamburger${menuOpen ? ' open' : ''}`}
-            aria-label="Menu"
+            aria-label={lang === 'id' ? 'Menu Navigasi' : 'Menu'}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
           >

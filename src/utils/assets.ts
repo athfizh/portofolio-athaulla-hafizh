@@ -27,7 +27,7 @@ const ASSET_MAP: Record<string, string> = {
 };
 
 export function resolveAsset(path?: string): string {
-  if (!path) return profileImg;
+  if (!path) return '';
   if (path.startsWith('https://')) return path;
-  return ASSET_MAP[path] || profileImg;
+  return ASSET_MAP[path] || '';
 }

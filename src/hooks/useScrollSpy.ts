@@ -56,6 +56,12 @@ export function useScrollSpy(): ScrollState {
       }
     };
 
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(update);
+      ro.observe(document.documentElement);
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', update, { passive: true });
     window.addEventListener('hashchange', update, { passive: true });
@@ -65,6 +71,7 @@ export function useScrollSpy(): ScrollState {
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', update);
       window.removeEventListener('hashchange', update);
+      ro?.disconnect();
     };
   }, []);
 

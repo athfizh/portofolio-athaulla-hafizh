@@ -55,6 +55,7 @@ export function Experience() {
                     <div className="exp-gallery">
                       {images.map((img) => {
                         const url = resolveAsset(img.src);
+                        if (!url) return null;
                         const caption = img.caption[lang] || `${data.role}, ${data.organization}`;
                         return (
                           <button

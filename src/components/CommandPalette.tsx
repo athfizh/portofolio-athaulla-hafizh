@@ -7,11 +7,13 @@ interface CommandAction {
   id: string;
   label: string;
   badge: string;
+  keywords?: string;
   run: () => void;
 }
 
 export function CommandPalette() {
-  const { cmdOpen, closeCmd, openCv, lang, setLang, toggleTheme, copyEmail } = useApp();
+  const { cmdOpen, closeCmd, openCv, openStudy, openProject, lang, setLang, toggleTheme, copyEmail } =
+    useApp();
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -109,14 +111,34 @@ export function CommandPalette() {
         badge: isId ? 'Cetak' : 'Print',
         run: () => window.print(),
       },
+      ...portfolioData.caseStudies.map((cs) => {
+        const data = isId ? cs.idLang : cs.en;
+        return {
+          id: `case-${cs.slug}`,
+          label: data.title,
+          badge: isId ? 'Studi Kasus' : 'Case Study',
+          keywords: `${cs.focus.join(' ')} ${data.outcomeHighlight}`,
+          run: () => openStudy(cs.slug),
+        };
+      }),
+      ...portfolioData.projects.map((p) => ({
+        id: `proj-${p.id}`,
+        label: p.title,
+        badge: isId ? 'Proyek' : 'Project',
+        keywords: `${p.tech.join(' ')} ${p.category}`,
+        run: () => openProject(p.id),
+      })),
     ];
-  }, [lang, openCv, setLang, toggleTheme, copyEmail]);
+  }, [lang, openCv, openStudy, openProject, setLang, toggleTheme, copyEmail]);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
     if (!q) return actions;
     return actions.filter(
-      (a) => a.label.toLowerCase().includes(q) || a.badge.toLowerCase().includes(q)
+      (a) =>
+        a.label.toLowerCase().includes(q) ||
+        a.badge.toLowerCase().includes(q) ||
+        (a.keywords ? a.keywords.toLowerCase().includes(q) : false)
     );
   }, [actions, query]);
 

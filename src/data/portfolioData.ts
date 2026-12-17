@@ -483,7 +483,7 @@ export const portfolioData: PortfolioData = {
       en: {
         title: 'Re-architecting the Portfolio in React, TypeScript & CI',
         summary: 'Migrated innerHTML DOM mutations to typed React 18 architecture with CSP hashing, HD WebP, and CI gates.',
-        outcomeHighlight: '19 tests passing · 50.8% lighter hero',
+        outcomeHighlight: '22 tests passing · 50.8% lighter hero',
         context: 'The initial vanilla script rebuilt entire DOM trees with raw innerHTML on every language toggle and shipped without type safety or automated tests.',
         scope: 'Strict TypeScript architecture, accessible dialog/filter UX, asset optimization, and GitHub Actions deployment.',
         approach: [
@@ -497,17 +497,17 @@ export const portfolioData: PortfolioData = {
         ],
         artifacts: [
           'Modular React 18 + strict TypeScript source',
-          '19 Vitest checks + automated GitHub Actions pipeline',
+          '22 Vitest checks + automated GitHub Actions pipeline',
         ],
         results: [
-          'Zero lint errors, strict tsc pass, and 19/19 UI/data assertions green on every push.',
+          'Zero lint errors, strict tsc pass, and 22/22 UI/data assertions green on every push.',
           'Hero portrait dropped from 242.9 KB to 119.5 KB at Q96 HD WebP.',
         ],
       },
       idLang: {
         title: 'Merancang Ulang Portofolio dengan React, TypeScript & CI',
         summary: 'Memigrasikan mutasi DOM innerHTML ke arsitektur React 18 bertipe ketat, CSP SHA-256, WebP HD, dan pipeline CI.',
-        outcomeHighlight: '19 tes lulus · foto 50,8% lebih ringan',
+        outcomeHighlight: '22 tes lulus · foto 50,8% lebih ringan',
         context: 'Versi vanilla JS sebelumnya merender ulang blok HTML mentah saat ganti bahasa dan belum memiliki type checking maupun tes otomatis.',
         scope: 'Arsitektur TypeScript ketat, UX dialog/filter aksesibel, optimasi aset, dan deploy otomatis ke GitHub Pages.',
         approach: [
@@ -521,10 +521,10 @@ export const portfolioData: PortfolioData = {
         ],
         artifacts: [
           'Codebase modular React 18 + TypeScript ketat',
-          '19 tes Vitest + workflow CI/CD GitHub Actions',
+          '22 tes Vitest + workflow CI/CD GitHub Actions',
         ],
         results: [
-          'Nol warning linter, lolos tsc ketat, dan 19/19 tes otomatis hijau pada setiap push.',
+          'Nol warning linter, lolos tsc ketat, dan 22/22 tes otomatis hijau pada setiap push.',
           'Ukuran foto profil turun dari 242,9 KB menjadi 119,5 KB pada kualitas HD WebP Q96.',
         ],
       },

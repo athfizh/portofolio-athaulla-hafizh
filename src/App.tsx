@@ -16,6 +16,7 @@ import { BackToTop } from './components/BackToTop';
 import { Toast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
 import { CvModal } from './components/CvModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 function PortfolioShell() {
   const { appReady, lang } = useApp();
@@ -26,7 +27,7 @@ function PortfolioShell() {
   return (
     <>
       <a href="#main" className="skip-link">
-        Skip to content
+        {lang === 'id' ? 'Lewati ke konten' : 'Skip to content'}
       </a>
 
       <Preloader />
@@ -56,8 +57,10 @@ function PortfolioShell() {
 
 export default function App() {
   return (
-    <AppProvider>
-      <PortfolioShell />
-    </AppProvider>
+    <ErrorBoundary>
+      <AppProvider>
+        <PortfolioShell />
+      </AppProvider>
+    </ErrorBoundary>
   );
 }

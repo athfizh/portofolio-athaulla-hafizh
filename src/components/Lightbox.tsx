@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useApp } from '../context/AppContext';
 
 export function Lightbox() {
-  const { lightbox, closeLightbox } = useApp();
+  const { lang, lightbox, closeLightbox } = useApp();
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
   const prevActiveRef = useRef<HTMLElement | null>(null);
 
@@ -38,7 +38,7 @@ export function Lightbox() {
       className={`lightbox-modal${lightbox.open ? ' open' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Image preview"
+      aria-label={lang === 'id' ? 'Pratinjau gambar' : 'Image preview'}
       aria-hidden={!lightbox.open}
     >
       <button
@@ -54,7 +54,7 @@ export function Lightbox() {
           id="lightbox-close"
           type="button"
           className="lightbox-close-btn"
-          aria-label="Close modal"
+          aria-label={lang === 'id' ? 'Tutup pratinjau' : 'Close modal'}
           onClick={closeLightbox}
         >
           ✕

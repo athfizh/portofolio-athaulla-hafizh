@@ -11,7 +11,7 @@ type ProjectFilter = 'all' | ProjectCategory;
 const PROJECT_FILTERS: readonly ProjectCategory[] = ['web', 'mobile', 'desktop'];
 
 export function SkillsAndProjects() {
-  const { lang, openLightbox } = useApp();
+  const { lang, openLightbox, requestedProjectId, clearRequestedProject } = useApp();
   const [projectFilter, setProjectFilter] = useState<ProjectFilter>(
     () => readQueryEnum('project', PROJECT_FILTERS) ?? 'all'
   );
@@ -54,6 +54,23 @@ export function SkillsAndProjects() {
   useEffect(() => {
     revealPendingWithin(projectsListRef.current);
   }, [projectFilter, lang]);
+
+  useEffect(() => {
+    if (!requestedProjectId) return;
+    const target = portfolioData.projects.find((p) => p.id === requestedProjectId);
+    if (target) {
+      if (projectFilter !== 'all' && projectFilter !== target.category) {
+        setProjectFilter('all');
+        syncQueryParam('project', null);
+      }
+      window.setTimeout(() => {
+        document
+          .getElementById(`project-${requestedProjectId}`)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+    clearRequestedProject();
+  }, [requestedProjectId, projectFilter, clearRequestedProject]);
 
   const earnedCerts = portfolioData.certifications.filter((c) => c.status !== 'planned');
   const plannedCerts = portfolioData.certifications.filter((c) => c.status === 'planned');
@@ -159,6 +176,7 @@ export function SkillsAndProjects() {
                 return (
                   <div
                     key={project.id}
+                    id={`project-${project.id}`}
                     className="evidence-row"
                     data-reveal
                     data-reveal-delay={Math.min(i * 50, 150)}
@@ -183,6 +201,7 @@ export function SkillsAndProjects() {
                         <div className="exp-gallery">
                           {images.map((img) => {
                             const url = resolveAsset(img.src);
+                            if (!url) return null;
                             const caption = img.caption[lang] || project.title;
                             return (
                               <button

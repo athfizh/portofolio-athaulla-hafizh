@@ -73,7 +73,7 @@ export function CvModal() {
             id="cv-modal-close"
             type="button"
             className="cv-modal-close"
-            aria-label="Close CV dialog"
+            aria-label={lang === 'id' ? 'Tutup dialog CV' : 'Close CV dialog'}
             onClick={closeCv}
           >
             ✕

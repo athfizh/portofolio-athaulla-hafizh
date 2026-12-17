@@ -88,6 +88,9 @@ describe('portfolioData integrity & privacy', () => {
         expect(resolved).not.toBe(resolveAsset(portfolioData.profile.photo));
       }
     }
+
+    expect(resolveAsset('/src/assets/nonexistent-asset.webp')).toBe('');
+    expect(resolveAsset('')).toBe('');
   });
 
   it('matches impact project count and includes completed Kenali Batikmu repo', () => {

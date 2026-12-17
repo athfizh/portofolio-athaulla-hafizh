@@ -91,7 +91,7 @@ function StatValue({ value, appReady }: { value: string; appReady: boolean }) {
     return () => {
       io.disconnect();
       cancelAnimationFrame(rafId);
-      clearTimeout(rafId);
+      clearTimeout(settleTimer);
       clearTimeout(fallbackTimer);
     };
   }, [value, appReady]);

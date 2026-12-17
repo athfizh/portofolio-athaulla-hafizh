@@ -34,6 +34,12 @@ interface AppContextValue {
   cvOpen: boolean;
   openCv: () => void;
   closeCv: () => void;
+  requestedStudy: string | null;
+  openStudy: (slug: string) => void;
+  clearRequestedStudy: () => void;
+  requestedProjectId: string | null;
+  openProject: (id: string) => void;
+  clearRequestedProject: () => void;
   appReady: boolean;
   markAppReady: () => void;
 }
@@ -55,6 +61,11 @@ function getInitialTheme(): Theme {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
 
+const META_TITLE: Record<Lang, string> = {
+  en: 'Athaulla Hafizh | Project Coordination, Frontend & Full-Stack Delivery',
+  id: 'Athaulla Hafizh | Koordinasi Proyek, Frontend & Full-Stack',
+};
+
 const META_DESC: Record<Lang, string> = {
   en: 'Project coordinator, Frontend, and Full-Stack developer at Polinema, Chairman of HMTI 2026/2027. Coordinates 10 programs across 5 departments and builds production React, Laravel, and Flutter software.',
   id: 'Koordinator proyek serta pengembang Frontend dan Full-Stack di Polinema, Ketua Umum HMTI 2026/2027. Mengoordinasikan 10 program di 5 departemen dan membangun software React, Laravel, dan Flutter.',
@@ -67,6 +78,8 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [lightbox, setLightbox] = useState<LightboxState>({ open: false, src: '', caption: '' });
   const [cmdOpen, setCmdOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+  const [requestedStudy, setRequestedStudy] = useState<string | null>(null);
+  const [requestedProjectId, setRequestedProjectId] = useState<string | null>(null);
   const [appReady, setAppReady] = useState(false);
 
   const toastTimer = useRef<number | null>(null);
@@ -87,6 +100,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     document.documentElement.setAttribute('lang', lang);
+    document.title = META_TITLE[lang];
     localStorage.setItem('portfolio_lang', lang);
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
@@ -171,6 +185,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const toggleCmd = useCallback(() => setCmdOpen((prev) => !prev), []);
   const openCv = useCallback(() => setCvOpen(true), []);
   const closeCv = useCallback(() => setCvOpen(false), []);
+  const openStudy = useCallback((slug: string) => setRequestedStudy(slug), []);
+  const clearRequestedStudy = useCallback(() => setRequestedStudy(null), []);
+  const openProject = useCallback((id: string) => setRequestedProjectId(id), []);
+  const clearRequestedProject = useCallback(() => setRequestedProjectId(null), []);
 
   const markAppReady = useCallback(() => {
     document.documentElement.classList.add('app-ready');
@@ -219,6 +237,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         cvOpen,
         openCv,
         closeCv,
+        requestedStudy,
+        openStudy,
+        clearRequestedStudy,
+        requestedProjectId,
+        openProject,
+        clearRequestedProject,
         appReady,
         markAppReady,
       }}

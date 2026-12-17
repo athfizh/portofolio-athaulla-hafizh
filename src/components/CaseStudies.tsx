@@ -8,6 +8,7 @@ import { ArrowIcon } from './ArrowIcon';
 
 type CaseFilter = 'all' | CaseCategory;
 const CASE_FILTERS: readonly CaseCategory[] = ['coordination', 'engineering'];
+const CASE_SLUGS = portfolioData.caseStudies.map((cs) => cs.slug);
 
 function ChevronIcon({ expanded }: { expanded: boolean }) {
   return (
@@ -29,11 +30,19 @@ function ChevronIcon({ expanded }: { expanded: boolean }) {
 }
 
 export function CaseStudies() {
-  const { lang } = useApp();
-  const [filter, setFilter] = useState<CaseFilter>(
-    () => readQueryEnum('case', CASE_FILTERS) ?? 'all'
+  const { lang, requestedStudy, clearRequestedStudy } = useApp();
+  const initialStudyRef = useRef<string | null>(readQueryEnum('study', CASE_SLUGS));
+  const [filter, setFilter] = useState<CaseFilter>(() => {
+    const fromUrl = readQueryEnum('case', CASE_FILTERS);
+    if (initialStudyRef.current && fromUrl) {
+      const target = portfolioData.caseStudies.find((c) => c.slug === initialStudyRef.current);
+      if (target && target.category !== fromUrl) return 'all';
+    }
+    return fromUrl ?? 'all';
+  });
+  const [expandedSlugs, setExpandedSlugs] = useState<Record<string, boolean>>(() =>
+    initialStudyRef.current ? { [initialStudyRef.current]: true } : {}
   );
-  const [expandedSlugs, setExpandedSlugs] = useState<Record<string, boolean>>({});
   const listRef = useRef<HTMLDivElement | null>(null);
 
   const uLang = portfolioData.ui[lang];
@@ -87,6 +96,49 @@ export function CaseStudies() {
   useEffect(() => {
     revealPendingWithin(listRef.current);
   }, [filter, lang, expandedSlugs]);
+
+  useEffect(() => {
+    const slug = initialStudyRef.current;
+    if (!slug) return;
+    initialStudyRef.current = null;
+    const timer = window.setTimeout(() => {
+      document.getElementById(`case-card-${slug}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    if (!requestedStudy) return;
+    const target = portfolioData.caseStudies.find((c) => c.slug === requestedStudy);
+    if (target) {
+      if (filter !== 'all' && filter !== target.category) {
+        setFilter('all');
+        syncQueryParam('case', null);
+      }
+      setExpandedSlugs((prev) => ({ ...prev, [requestedStudy]: true }));
+      syncQueryParam('study', requestedStudy);
+      window.setTimeout(() => {
+        document
+          .getElementById(`case-card-${requestedStudy}`)
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+    clearRequestedStudy();
+  }, [requestedStudy, filter, clearRequestedStudy]);
+
+  useEffect(() => {
+    const onBeforePrint = () => {
+      setExpandedSlugs((prev) => {
+        const next = { ...prev };
+        for (const cs of visibleCases) {
+          next[cs.slug] = true;
+        }
+        return next;
+      });
+    };
+    window.addEventListener('beforeprint', onBeforePrint);
+    return () => window.removeEventListener('beforeprint', onBeforePrint);
+  }, [visibleCases]);
 
   const renderPoints = (heading: string, items: string[], cls: string) =>
     items.length > 0 ? (
@@ -158,6 +210,7 @@ export function CaseStudies() {
               return (
                 <article
                   key={cs.slug}
+                  id={`case-card-${cs.slug}`}
                   className="case-card"
                   data-expanded={isExpanded ? 'true' : 'false'}
                   data-reveal

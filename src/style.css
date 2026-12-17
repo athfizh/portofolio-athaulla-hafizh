@@ -45,7 +45,7 @@
   --contact-ink:  #EFECE4;
   --footer-bg:    #0C0C0A;
   --footer-ink:   #EFECE4;
-  --footer-muted: #6E6A60;
+  --footer-muted: #948F84;
   --shadow:       0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
@@ -901,7 +901,13 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   border-top: 1px solid var(--rule);
 }
 
-.meta-grid > * { min-width: 0; }
+.meta-grid > *,
+.hero-grid > *,
+.exp-row > *,
+.case-grid > *,
+.inprogress-row > *,
+.evidence-row > *,
+.award-list > * { min-width: 0; }
 
 @media (min-width: 640px) { .meta-grid { grid-template-columns: repeat(3, 1fr); } }
 
@@ -1544,9 +1550,10 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   font-size: 0.6875rem;
   color: var(--muted);
   margin-top: 0.15rem;
+  overflow-wrap: anywhere;
 }
 
-.cert-id { font-size: 0.625rem; }
+.cert-id { font-size: 0.625rem; overflow-wrap: anywhere; }
 
 .cert-row-planned {
   border: 1px solid var(--rule);
@@ -2331,9 +2338,39 @@ button:focus-visible,
   }
   .container-xl { max-width: 100% !important; padding: 0 !important; }
   html.reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
-  .scroll-progress, .filter-bar { display: none !important; }
+  .scroll-progress, .filter-bar, .case-toolbar, .case-expand-all-btn, .case-toggle-btn { display: none !important; }
   section { page-break-inside: avoid; padding: 1.25rem 0 !important; }
   section[id] + section[id] { border-top: 1px solid #ccc; }
   #contact { background: #fff !important; }
   .contact-heading, .contact-link { color: #000 !important; }
+}
+
+/* ─── Error fallback ────────────────────────────────────────── */
+.error-fallback {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.error-fallback-title {
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.error-fallback-copy {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.error-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
 }

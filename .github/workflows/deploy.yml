@@ -40,11 +40,30 @@ jobs:
       - name: Lint
         run: npm run lint
 
-      - name: Run tests
-        run: npm test
+      - name: Run tests with coverage
+        run: npm run test:coverage
 
       - name: Build with Vite
         run: npm run build
+
+      - name: Verify CSP & bundle budget
+        run: |
+          node -e "
+            const fs = require('fs');
+            const zlib = require('zlib');
+            const html = fs.readFileSync('dist/index.html', 'utf8');
+            if (!html.includes('Content-Security-Policy')) {
+              throw new Error('Missing CSP meta tag in dist/index.html');
+            }
+            const jsFiles = fs.readdirSync('dist/assets').filter(f => f.endsWith('.js'));
+            for (const f of jsFiles) {
+              const gzipSize = zlib.gzipSync(fs.readFileSync('dist/assets/' + f)).length;
+              console.log(f, 'gzip:', (gzipSize / 1024).toFixed(2), 'KB');
+              if (gzipSize > 100 * 1024) {
+                throw new Error(f + ' exceeded 100 KB gzip budget');
+              }
+            }
+          "
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

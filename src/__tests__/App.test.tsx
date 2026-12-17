@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import App from '../App';
+import { ErrorBoundary } from '../components/ErrorBoundary';
 
 describe('Portfolio React Application', () => {
   let warnSpy: ReturnType<typeof vi.spyOn>;
@@ -211,8 +212,9 @@ describe('Portfolio React Application', () => {
     expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(2);
 
     fireEvent.click(desktopBtn);
-    expect(document.querySelectorAll('#projects-list .evidence-row')).toHaveLength(1);
-    expect(screen.getByText('KedaiKopi POS & Inventory')).toBeInTheDocument();
+    const projectsList = document.getElementById('projects-list') as HTMLElement;
+    expect(projectsList.querySelectorAll('.evidence-row')).toHaveLength(1);
+    expect(within(projectsList).getByText('KedaiKopi POS & Inventory')).toBeInTheDocument();
   });
 
   it('traps Tab focus inside CvModal and CommandPalette dialogs', () => {
@@ -301,5 +303,55 @@ describe('Portfolio React Application', () => {
     fireEvent.click(expandAllBtn);
     expect(expandAllBtn).toHaveAttribute('aria-pressed', 'false');
     expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(0);
+  });
+
+  it('auto-expands matching case study from ?study= deep link and beforeprint', () => {
+    window.history.replaceState(null, '', '/?study=quality-gate');
+    render(<App />);
+
+    const qualityCard = document.getElementById('case-card-quality-gate') as HTMLElement;
+    expect(qualityCard).toBeInTheDocument();
+    expect(qualityCard).toHaveAttribute('data-expanded', 'true');
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(1);
+
+    fireEvent(window, new Event('beforeprint'));
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(5);
+  });
+
+  it('searches case studies via Ctrl+K command palette and opens target card', () => {
+    render(<App />);
+
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    const dialog = screen.getByRole('dialog', { name: 'Command Menu' });
+    expect(dialog).toHaveClass('open');
+
+    const input = screen.getByPlaceholderText('Type a command or search a section');
+    fireEvent.change(input, { target: { value: 'Quality Gate' } });
+    fireEvent.keyDown(window, { key: 'Enter' });
+
+    expect(dialog).not.toHaveClass('open');
+    const qualityCard = document.getElementById('case-card-quality-gate') as HTMLElement;
+    expect(qualityCard).toHaveAttribute('data-expanded', 'true');
+    expect(window.location.search).toContain('study=quality-gate');
+  });
+
+  it('renders ErrorBoundary fallback UI cleanly when a child throws', () => {
+    function BrokenChild(): JSX.Element {
+      throw new Error('Simulated crash');
+    }
+
+    render(
+      <ErrorBoundary>
+        <BrokenChild />
+      </ErrorBoundary>
+    );
+
+    expect(screen.getByRole('alert')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /reload page/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'athaullahafizh@gmail.com' })).toBeInTheDocument();
+
+    // React logs caught errorBoundary exceptions to console.error; verify and reset spy cleanly.
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockClear();
   });
 });

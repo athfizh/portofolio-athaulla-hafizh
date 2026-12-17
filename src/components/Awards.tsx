@@ -42,6 +42,7 @@ export function Awards() {
                   <div className="exp-gallery">
                     {images.map((img) => {
                       const url = resolveAsset(img.src);
+                      if (!url) return null;
                       const caption = img.caption[lang] || `${data.title} (${award.event})`;
                       return (
                         <button

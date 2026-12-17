@@ -25,8 +25,8 @@ export function Preloader() {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.body.style.overflow = 'hidden';
 
-    const MIN_MS = reduced ? 200 : 450;
-    const CAP_MS = 1400;
+    const MIN_MS = reduced ? 60 : 160;
+    const CAP_MS = 750;
     const startedAt = performance.now();
 
     let target = 0;
@@ -135,7 +135,7 @@ export function Preloader() {
         className={`preloader-inner${fadingContent ? ' is-fading' : ''}`}
       >
         <p className="preloader-title">{portfolioData.profile.name}</p>
-        <p className="preloader-sub">Project Coordination · Frontend · Polinema</p>
+        <p className="preloader-sub">Project Coordination · Frontend &amp; Full-Stack · Polinema</p>
         <div className="preloader-counter-row">
           <span className="preloader-label">Loading</span>
           <span id="preloader-counter" className="preloader-counter">
