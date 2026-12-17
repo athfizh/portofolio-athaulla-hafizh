@@ -1,10 +1,10 @@
 module.exports = {
   ci: {
     collect: {
-      url: ['http://localhost:4173/portofolio-athaulla-hafizh/'],
-      startServerCommand: 'npm run preview -- --port 4173 --strictPort',
+      url: ['http://127.0.0.1:4173/portofolio-athaulla-hafizh/'],
+      startServerCommand: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
       startServerReadyPattern: '4173',
-      startServerReadyTimeout: 20000,
+      startServerReadyTimeout: 30000,
       numberOfRuns: 2,
       settings: {
         chromeFlags: '--headless=new --no-sandbox --disable-dev-shm-usage',

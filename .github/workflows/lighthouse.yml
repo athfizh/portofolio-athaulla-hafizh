@@ -32,6 +32,14 @@ jobs:
       - name: Build production bundle
         run: npm run build
 
+      - name: Install Chromium for Lighthouse CI
+        run: npx playwright install --with-deps chromium
+
+      - name: Set CHROME_PATH for Lighthouse CI
+        run: |
+          CHROME_BIN="$(node -e "const { chromium } = require('playwright'); console.log(chromium.executablePath());")"
+          echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
+
       - name: Run Google Lighthouse CI budget audit
         run: npm run test:lighthouse
 
