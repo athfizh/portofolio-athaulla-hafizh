@@ -6,7 +6,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'node_modules', 'coverage', 'playwright-report', 'test-results'],
+    ignores: ['dist', 'node_modules', 'coverage', 'playwright-report', 'test-results', '.lighthouseci', '.lighthouserc.cjs'],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

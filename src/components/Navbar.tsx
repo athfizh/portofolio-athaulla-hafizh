@@ -62,7 +62,7 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
               type="button"
               onClick={toggleLang}
               className="tool-btn tool-btn-text"
-              aria-label="Switch Language / Ganti Bahasa"
+              aria-label={lang === 'id' ? 'EN / ID Ganti Bahasa' : 'EN / ID Switch Language'}
               title={lang === 'id' ? 'Ganti Bahasa (EN / ID)' : 'Switch Language (EN / ID)'}
             >
               <span className={lang === 'en' ? 'lang-active' : 'lang-inactive'}>EN</span>
@@ -75,7 +75,7 @@ export function Navbar({ scrolled, progress, activeSection }: NavbarProps) {
               type="button"
               onClick={openCmd}
               className="tool-btn tool-btn-text tool-btn-mono"
-              aria-label={lang === 'id' ? 'Menu Perintah (Ctrl+K)' : 'Command Menu (Ctrl+K)'}
+              aria-label={lang === 'id' ? '⌘K Menu Perintah (Ctrl+K)' : '⌘K Command Menu (Ctrl+K)'}
               title={lang === 'id' ? 'Aksi Cepat (Ctrl+K)' : 'Quick Actions (Ctrl+K)'}
             >
               <span>⌘K</span>

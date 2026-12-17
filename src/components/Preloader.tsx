@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useApp } from '../context/AppContext';
 import { portfolioData } from '../data/portfolioData';
 
@@ -14,7 +14,8 @@ export function Preloader() {
   const [removed, setRemoved] = useState(alreadySeen);
   const [curtainUp, setCurtainUp] = useState(false);
   const [fadingContent, setFadingContent] = useState(false);
-  const [percent, setPercent] = useState(alreadySeen ? 100 : 0);
+  const counterRef = useRef<HTMLSpanElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (alreadySeen) {
@@ -99,7 +100,13 @@ export function Preloader() {
       shown += (target - shown) * 0.18;
       if (target === 1 && 1 - shown < 0.01) shown = 1;
 
-      setPercent(Math.round(shown * 100));
+      const pct = Math.round(shown * 100);
+      if (counterRef.current) {
+        counterRef.current.textContent = `${String(pct).padStart(2, '0')}%`;
+      }
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${Math.min(Math.max(shown, 0), 1)})`;
+      }
 
       const elapsed = performance.now() - startedAt;
       if (shown >= 1 && elapsed >= MIN_MS) {
@@ -138,16 +145,12 @@ export function Preloader() {
         <p className="preloader-sub">Project Coordination · Frontend &amp; Full-Stack · Polinema</p>
         <div className="preloader-counter-row">
           <span className="preloader-label">Loading</span>
-          <span id="preloader-counter" className="preloader-counter">
-            {String(percent).padStart(2, '0')}%
+          <span ref={counterRef} id="preloader-counter" className="preloader-counter">
+            00%
           </span>
         </div>
         <div className="preloader-track">
-          <div
-            id="preloader-bar"
-            className="preloader-bar"
-            style={{ width: `${percent}%` }}
-          />
+          <div ref={barRef} id="preloader-bar" className="preloader-bar" />
         </div>
       </div>
     </div>

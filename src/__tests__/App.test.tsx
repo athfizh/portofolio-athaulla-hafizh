@@ -40,7 +40,7 @@ describe('Portfolio React Application', () => {
     expect(screen.getByText('Roles & Experience')).toBeInTheDocument();
     expect(screen.getByText('How I deliver')).toBeInTheDocument();
 
-    const langBtn = screen.getByRole('button', { name: /switch language/i });
+    const langBtn = screen.getByRole('button', { name: /switch language|ganti bahasa/i });
     fireEvent.click(langBtn);
 
     expect(document.documentElement.getAttribute('lang')).toBe('id');
@@ -265,7 +265,7 @@ describe('Portfolio React Application', () => {
     fireEvent.click(within(caseFilterGroup).getByRole('button', { name: /semua/i }));
     expect(window.location.search).not.toContain('case=');
 
-    const langBtn = screen.getByRole('button', { name: /switch language/i });
+    const langBtn = screen.getByRole('button', { name: /switch language|ganti bahasa/i });
     fireEvent.click(langBtn);
     expect(window.location.search).toContain('lang=en');
   });

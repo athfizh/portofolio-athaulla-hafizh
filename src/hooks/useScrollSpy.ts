@@ -40,11 +40,19 @@ export function useScrollSpy(): ScrollState {
         }
       }
 
-      setState({
-        scrolled: scrollY > 10,
-        progress,
-        showBackToTop: scrollY > 350,
-        activeSection,
+      const scrolled = scrollY > 10;
+      const showBackToTop = scrollY > 350;
+
+      setState((prev) => {
+        if (
+          prev.scrolled === scrolled &&
+          prev.showBackToTop === showBackToTop &&
+          prev.activeSection === activeSection &&
+          Math.abs(prev.progress - progress) < 0.002
+        ) {
+          return prev;
+        }
+        return { scrolled, progress, showBackToTop, activeSection };
       });
       ticking = false;
     };
@@ -58,19 +66,19 @@ export function useScrollSpy(): ScrollState {
 
     let ro: ResizeObserver | null = null;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(update);
+      ro = new ResizeObserver(onScroll);
       ro.observe(document.documentElement);
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', update, { passive: true });
-    window.addEventListener('hashchange', update, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('hashchange', onScroll, { passive: true });
     update();
 
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', update);
-      window.removeEventListener('hashchange', update);
+      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('hashchange', onScroll);
       ro?.disconnect();
     };
   }, []);

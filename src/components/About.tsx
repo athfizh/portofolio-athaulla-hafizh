@@ -41,14 +41,15 @@ function StatValue({ value, appReady }: { value: string; appReady: boolean }) {
       let finished = false;
 
       const render = (v: number) => {
-        setDisplay(
-          places ? v.toFixed(places).replace('.', decSep) + plus : String(Math.round(v)) + plus
-        );
+        el.textContent = places
+          ? v.toFixed(places).replace('.', decSep) + plus
+          : String(Math.round(v)) + plus;
       };
 
       const settle = () => {
         if (finished) return;
         finished = true;
+        el.textContent = value;
         setDisplay(value);
       };
 
