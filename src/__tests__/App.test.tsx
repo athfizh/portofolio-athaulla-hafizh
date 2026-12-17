@@ -268,18 +268,27 @@ describe('Portfolio React Application', () => {
     expect(window.location.search).toContain('lang=en');
   });
 
-  it('opens Lightbox from verified case study documentation previews', () => {
+  it('supports collapsible case study cards and expand/collapse all toggle cleanly', () => {
     render(<App />);
 
     const caseList = document.getElementById('case-list') as HTMLElement;
-    const casePreviewBtns = within(caseList).getAllByRole('button', { name: /preview:/i });
-    expect(casePreviewBtns).toHaveLength(3);
+    const toggleBtns = within(caseList).getAllByRole('button', { name: /read breakdown/i });
+    expect(toggleBtns).toHaveLength(5);
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(0);
 
-    fireEvent.click(casePreviewBtns[0]);
-    const lightbox = screen.getByRole('dialog', { name: 'Image preview' });
-    expect(lightbox).toHaveClass('open');
+    fireEvent.click(toggleBtns[0]);
+    expect(toggleBtns[0]).toHaveAttribute('aria-expanded', 'true');
+    expect(toggleBtns[0]).toHaveTextContent(/hide breakdown/i);
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(1);
 
-    fireEvent.keyDown(window, { key: 'Escape' });
-    expect(lightbox).not.toHaveClass('open');
+    const expandAllBtn = screen.getByRole('button', { name: /expand all/i });
+    fireEvent.click(expandAllBtn);
+    expect(expandAllBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(expandAllBtn).toHaveTextContent(/collapse all/i);
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(5);
+
+    fireEvent.click(expandAllBtn);
+    expect(expandAllBtn).toHaveAttribute('aria-pressed', 'false');
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(0);
   });
 });

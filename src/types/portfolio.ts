@@ -90,6 +90,10 @@ export interface UiLocale {
     verify: string;
     viewLive: string;
     viewCode: string;
+    expandCase: string;
+    collapseCase: string;
+    expandAll: string;
+    collapseAll: string;
     cmdPlaceholder: string;
     noCmdResults: string;
     cvModalTitle: string;
@@ -157,6 +161,8 @@ export interface ExperienceItem {
 
 export interface CaseStudyLocale {
   title: string;
+  summary: string;
+  outcomeHighlight: string;
   context: string;
   scope: string;
   approach: string[];
@@ -173,7 +179,6 @@ export interface CaseStudyItem {
   role: BilingualText;
   focus: string[];
   link?: string;
-  preview?: GalleryImage;
   en: CaseStudyLocale;
   idLang: CaseStudyLocale;
 }

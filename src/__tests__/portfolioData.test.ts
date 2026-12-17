@@ -27,6 +27,10 @@ describe('portfolioData integrity & privacy', () => {
     for (const cs of portfolioData.caseStudies) {
       expect(cs.en.title).toBeTruthy();
       expect(cs.idLang.title).toBeTruthy();
+      expect(cs.en.summary).toBeTruthy();
+      expect(cs.idLang.summary).toBeTruthy();
+      expect(cs.en.outcomeHighlight).toBeTruthy();
+      expect(cs.idLang.outcomeHighlight).toBeTruthy();
       expect(cs.en.approach.length).toBeGreaterThan(0);
       expect(cs.idLang.approach.length).toBeGreaterThan(0);
       expect(cs.en.artifacts.length).toBeGreaterThan(0);
@@ -73,19 +77,15 @@ describe('portfolioData integrity & privacy', () => {
       ...portfolioData.awards,
     ];
 
+    const seenImageSources = new Set<string>([portfolioData.profile.photo]);
     for (const item of galleryItems) {
       for (const img of item.images ?? []) {
         expect(img.src).toMatch(/\.webp$/);
+        expect(seenImageSources.has(img.src)).toBe(false);
+        seenImageSources.add(img.src);
         const resolved = resolveAsset(img.src);
         expect(resolved).toBeTruthy();
         expect(resolved).not.toBe(resolveAsset(portfolioData.profile.photo));
-      }
-    }
-
-    for (const cs of portfolioData.caseStudies) {
-      if (cs.preview) {
-        expect(cs.preview.src).toMatch(/\.webp$/);
-        expect(resolveAsset(cs.preview.src)).toBeTruthy();
       }
     }
   });
