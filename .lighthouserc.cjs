@@ -3,11 +3,11 @@ module.exports = {
     collect: {
       url: ['http://127.0.0.1:4173/portofolio-athaulla-hafizh/'],
       startServerCommand: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort',
-      startServerReadyPattern: '4173',
-      startServerReadyTimeout: 30000,
+      startServerReadyPattern: 'Local:',
+      startServerReadyTimeout: 5000,
       numberOfRuns: 2,
       settings: {
-        chromeFlags: '--headless=new --no-sandbox --disable-dev-shm-usage',
+        chromeFlags: '--no-sandbox --disable-dev-shm-usage',
       },
     },
     assert: {

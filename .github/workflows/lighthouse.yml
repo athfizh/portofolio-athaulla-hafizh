@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - name: Install dependencies
@@ -41,7 +41,13 @@ jobs:
           echo "CHROME_PATH=$CHROME_BIN" >> "$GITHUB_ENV"
 
       - name: Run Google Lighthouse CI budget audit
-        run: npm run test:lighthouse
+        run: |
+          set -o pipefail
+          npm run test:lighthouse 2>&1 | tee lhci-output.log || {
+            SUMMARY=$(tail -n 20 lhci-output.log | tr '\n' ' ')
+            echo "::error title=Lighthouse CI failed::$SUMMARY"
+            exit 1
+          }
 
       - name: Upload Lighthouse reports
         if: always()
