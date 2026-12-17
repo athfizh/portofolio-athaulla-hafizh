@@ -87,10 +87,11 @@ test.describe('Portfolio Live E2E & Responsive QA', () => {
     await expect(page.locator('#mobile-menu')).not.toHaveClass(/is-open/);
 
     // 2. Language toggle + URL sync + Theme toggle
-    await page.getByRole('button', { name: /switch language/i }).click();
+    const langBtn = page.getByRole('button', { name: /switch language|ganti bahasa/i });
+    await langBtn.click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'id');
     expect(page.url()).toContain('lang=id');
-    await page.getByRole('button', { name: /switch language/i }).click();
+    await langBtn.click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 
     await page.getByRole('button', { name: /toggle theme/i }).click();
