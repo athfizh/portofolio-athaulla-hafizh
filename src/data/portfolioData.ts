@@ -195,7 +195,7 @@ export const portfolioData: PortfolioData = {
       education: {
         degree: 'D-IV Informatics Engineering (Applied Bachelor)',
         institution: 'Politeknik Negeri Malang (Polinema)',
-        gpa: '3.86 / 4.00',
+        gpa: '3.85 / 4.00',
         period: 'Aug 2024 to Present',
       },
     },
@@ -213,7 +213,7 @@ export const portfolioData: PortfolioData = {
       education: {
         degree: 'D-IV Teknik Informatika (Sarjana Terapan)',
         institution: 'Politeknik Negeri Malang (Polinema)',
-        gpa: '3,86 / 4,00',
+        gpa: '3,85 / 4,00',
         period: 'Agu 2024 - Sekarang',
       },
     },
@@ -224,13 +224,13 @@ export const portfolioData: PortfolioData = {
       { value: '6', label: 'Projects delivered' },
       { value: '6', label: 'Certifications' },
       { value: '2', label: 'Competition awards' },
-      { value: '3.86', label: 'GPA / 4.00' },
+      { value: '3.85', label: 'GPA / 4.00' },
     ],
     id: [
       { value: '6', label: 'Proyek diselesaikan' },
       { value: '6', label: 'Sertifikasi' },
       { value: '2', label: 'Penghargaan kompetisi' },
-      { value: '3,86', label: 'IPK / 4,00' },
+      { value: '3,85', label: 'IPK / 4,00' },
     ],
   },
 
