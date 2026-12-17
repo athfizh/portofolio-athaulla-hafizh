@@ -272,14 +272,25 @@ describe('Portfolio React Application', () => {
     render(<App />);
 
     const caseList = document.getElementById('case-list') as HTMLElement;
+    const cards = caseList.querySelectorAll<HTMLElement>('.case-card');
+    cards[0].classList.add('is-visible');
+
     const toggleBtns = within(caseList).getAllByRole('button', { name: /read breakdown/i });
     expect(toggleBtns).toHaveLength(5);
     expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(0);
 
     fireEvent.click(toggleBtns[0]);
+    expect(cards[0]).toHaveClass('is-visible');
+    expect(cards[0]).toHaveAttribute('data-expanded', 'true');
     expect(toggleBtns[0]).toHaveAttribute('aria-expanded', 'true');
     expect(toggleBtns[0]).toHaveTextContent(/hide breakdown/i);
     expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(1);
+
+    fireEvent.click(toggleBtns[0]);
+    expect(cards[0]).toHaveClass('is-visible');
+    expect(cards[0]).toHaveAttribute('data-expanded', 'false');
+    expect(toggleBtns[0]).toHaveAttribute('aria-expanded', 'false');
+    expect(document.querySelectorAll('#case-list .case-panel')).toHaveLength(0);
 
     const expandAllBtn = screen.getByRole('button', { name: /expand all/i });
     fireEvent.click(expandAllBtn);

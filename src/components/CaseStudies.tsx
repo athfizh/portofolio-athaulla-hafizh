@@ -86,7 +86,7 @@ export function CaseStudies() {
 
   useEffect(() => {
     revealPendingWithin(listRef.current);
-  }, [filter, lang]);
+  }, [filter, lang, expandedSlugs]);
 
   const renderPoints = (heading: string, items: string[], cls: string) =>
     items.length > 0 ? (
@@ -158,7 +158,8 @@ export function CaseStudies() {
               return (
                 <article
                   key={cs.slug}
-                  className={`case-card${isExpanded ? ' is-expanded' : ''}`}
+                  className="case-card"
+                  data-expanded={isExpanded ? 'true' : 'false'}
                   data-reveal
                   data-reveal-delay={Math.min(index * 60, 120)}
                 >

@@ -1096,7 +1096,7 @@ html.reveal-ready .stat-cell.is-visible::before { transform: scaleX(1); }
   transform: translateY(-2px);
 }
 
-.case-card.is-expanded {
+.case-card[data-expanded="true"] {
   border-color: var(--faint);
 }
 
